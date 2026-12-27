@@ -1,0 +1,91 @@
+/* =====================================================================
+   THÈME PARISLIFE — même style que la supérette (esx_shop)
+   Bleu nuit #0f2463, panneaux sombres plats, boutons noirs translucides.
+   Chargé APRÈS le CSS d'origine : il ne fait que surcharger les couleurs.
+   ===================================================================== */
+:root {
+  --prlf-blue: #0f2463;
+  --prlf-blue-hover: #163180;
+  /* Transparence identique à la supérette d'origine : rgba(2, 2, 2, 0.4) partout */
+  --prlf-panel: rgba(2, 2, 2, 0.4);
+  --prlf-btn: rgba(2, 2, 2, 0.4);
+  --prlf-btn-hover: rgba(2, 2, 2, 0.6);
+
+  /* couleurs d'origine remappées sur le bleu nuit */
+  --global-main-color: #0f2463 !important;
+  --global-main-color-60: rgba(15, 36, 99, .6) !important;
+  --global-main-color-dark-50: rgba(15, 36, 99, .55) !important;
+  --blue: #163180 !important;
+  --blue-40: rgba(15, 36, 99, .4) !important;
+  --dark-blue: rgba(15, 36, 99, .6) !important;
+  --dark-blue2: rgba(15, 36, 99, .6) !important;
+}
+
+/* Panneaux : fond sombre plat (plus de dégradé) */
+.logo,
+.nav_list {
+  background: var(--prlf-panel) !important;
+  border-radius: 5px !important;
+}
+.content {
+  background: var(--prlf-panel) !important;
+  background-image: none !important;
+  border-radius: 5px !important;
+}
+
+/* Onglets du menu de gauche */
+.nav_list li {
+  background: var(--prlf-btn) !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  transition: background .12s;
+}
+.nav_list li:hover { background: var(--prlf-btn-hover) !important; }
+.nav_list li.selected {
+  background: var(--prlf-blue) !important;
+  border-color: transparent !important;
+}
+
+/* Boutons de choix (sexe, etc.) */
+.sexe-btn {
+  background: var(--prlf-btn) !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+}
+.sexe-btn:hover { background: var(--prlf-btn-hover) !important; }
+.sexe-btn.selected { background: var(--prlf-blue) !important; border-color: transparent !important; }
+
+/* Champs */
+.content input,
+.content select,
+.content textarea {
+  background: var(--prlf-btn) !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  color: #fff !important;
+}
+.content input:focus,
+.content select:focus,
+.content textarea:focus {
+  border-color: var(--prlf-blue-hover) !important;
+  outline: none !important;
+}
+.content input::placeholder { color: rgba(255, 255, 255, 0.45) !important; }
+.content select option { background: #1b1d1b !important; color: #fff !important; }
+
+/* Boutons du bas : Réinitialiser / Annuler / Valider */
+button.submit {
+  background: var(--prlf-btn) !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  transition: background .12s;
+}
+button.submit:hover:not(.disabled) { background: var(--prlf-btn-hover) !important; }
+button.submit.valider:not(.disabled) { background: var(--prlf-blue) !important; }
+button.submit.valider:not(.disabled):hover { background: var(--prlf-blue-hover) !important; }
+button.submit.disabled { opacity: .45 !important; cursor: default !important; }
+
+/* Barres de défilement fines */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 3px; }
+

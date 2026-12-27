@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryze Menus & Custom UIs</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script type="module" crossorigin src="./apps/main_menu/main_menu.js"></script>
+
+  <script src="./apps/timerbars/script.js"></script>
+  <link rel="stylesheet" href="./apps/timerbars/style.css">
+
+  <!-- Menu auto-école (design supérette ParislifeRP : bleu nuit) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./apps/dmvmenu/style.css">
+  <script src="./apps/dmvmenu/script.js" defer></script>
+
+  <!-- Garde à vue (design lecteur PMMS) -->
+  <link rel="stylesheet" href="./apps/gav/style.css">
+  <script src="./apps/gav/script.js" defer></script>
+
+  <link rel="icon" type="image/svg+xml" href="./shared/favicon.svg">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .nui-iframe-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      background: transparent;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .nui-iframe-container iframe {
+      /* ParislifeRP : chaque interface prend tout l'écran, les unes PAR-DESSUS les autres.
+         (en position normale, elles s'empilaient les unes SOUS les autres : l'auto-école et le menu
+         étaient poussés hors de l'écran par le panneau de la zone AFK) */
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <div class="main-timerbars"></div>
+
+  <!-- Auto-école : bulle « E » et menu -->
+  <div id="dmvPrompt" class="dmv-prompt hidden"><div class="dmv-key" id="dmvKey">E</div><div class="dmv-ptext" id="dmvPLabel">Auto-école</div></div>
+  <div id="dmvMenu" class="dmv hidden" role="dialog" aria-labelledby="dmvTitle"></div>
+
+  <!-- Garde à vue : panneau policier, HUD du gardé à vue, bulle « E » -->
+  <div id="gavRoot"></div>
+
+  <div class="nui-iframe-container">
+    <!-- Zone AFK (panneau des gains, « ne pars pas ») : n'intercepte jamais la souris -->
+    <iframe id="afk-ui-iframe" src="./apps/afk/index.html" tabindex="-1" style="pointer-events: none;"></iframe>
+    <!-- Jeu d'empreinte (vidéos intro / réussite / échec + sons) -->
+    <iframe id="fp-ui-iframe" src="./apps/fingerprint/index.html" tabindex="-1" style="pointer-events: none; position: absolute; inset: 0;"></iframe>
+    <!-- GoFast (choix du niveau) : visible seulement quand le menu est ouvert -->
+    <iframe id="gofast-ui-iframe" src="./apps/gofast/index.html" style="display: none; position: absolute; inset: 0; z-index: 5;"></iframe>
+    <iframe id="dmv-ui-iframe" src="./apps/driveschool/index.html" style="display: none;"></iframe>
+    <iframe id="rageui-ui-iframe" src="./apps/menu/index.html" tabindex="-1" style="display: none;"></iframe>
+  </div>
+
+
+  <script>
+    window.addEventListener('message', function (event) {
+      const data = event.data;
+      if (!data) return;
+
+      // Zone AFK : panneau des gains, bulle « E », classement, « Ne pars pas »
+      const afkIframe = document.getElementById('afk-ui-iframe');
+      if (afkIframe && afkIframe.contentWindow) {
+        afkIframe.contentWindow.postMessage(data, '*');
+      }
+
+      const fpIframe = document.getElementById('fp-ui-iframe');
+      if (fpIframe && fpIframe.contentWindow && (data.type || data.transactionType)) {
+        fpIframe.contentWindow.postMessage(data, '*');
+      }
+
+      // GoFast : menu de choix du niveau
+      const gofastIframe = document.getElementById('gofast-ui-iframe');
+      if (gofastIframe && gofastIframe.contentWindow && (data.type === 'gofast:showUI' || data.type === 'gofast:hideUI' || data.action === 'gofast:playSound')) {
+        if (data.type === 'gofast:showUI') { gofastIframe.style.display = 'block'; gofastIframe.focus(); }
+        else if (data.type === 'gofast:hideUI') { gofastIframe.style.display = 'none'; }
+        gofastIframe.contentWindow.postMessage(data, '*');
+      }
+
+      const dmvIframe = document.getElementById('dmv-ui-iframe');
+      if (dmvIframe && dmvIframe.contentWindow) {
+        if (data.action === 'openTheory' || data.action === 'openTasks') {
+          dmvIframe.style.display = 'block';
+        } else if (data.action === 'closeTheory' || data.action === 'closeTasks') {
+          dmvIframe.style.display = 'none';
+        }
+        dmvIframe.contentWindow.postMessage(data, '*');
+      }
+
+      const rageuiFrame = document.getElementById('rageui-ui-iframe');
+      if (rageuiFrame && rageuiFrame.contentWindow) {
+        if (data.action === "openMenu") {
+          rageuiFrame.style.display = 'block';
+          rageuiFrame.focus();
+        } else if (data.action === "closeMenu") {
+          rageuiFrame.style.display = 'none';
+        }
+        rageuiFrame.contentWindow.postMessage(data, '*');
+      }
+    });
+  </script>
+
+</html>

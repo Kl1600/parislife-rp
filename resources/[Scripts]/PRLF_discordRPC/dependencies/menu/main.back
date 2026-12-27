@@ -1,0 +1,51 @@
+local listIndex      = 1
+local sliderValue    = 50
+local buttoncheckbox = false
+
+local mainMenu = Lib.CreateMenu("main", "Ryzee", "MENU PRINCIPAL")
+local testMenu = Lib.CreateSubMenu(mainMenu, "TestMenu", "Test Menu", "EXEMPLES")
+
+mainMenu.Closed = function()
+end
+
+Lib.RegisterMenu(mainMenu, function()
+    Lib.Button("Portefeuille", "Mes informations personnels", { icon = "" }, true, {
+        onSelected = function() end
+    })
+
+    Lib.Button("Vehicule", "Vehicule", { icon = "🎁" }, true, {
+        onSelected = function() end
+    })
+
+    Lib.Checkbox("Bouton Checkbox", "Bouton Checkbox", buttoncheckbox, { icon = "" }, {
+        onChecked   = function() buttoncheckbox = true  end,
+        onUnChecked = function() buttoncheckbox = false end,
+    })
+
+    Lib.Button("Sous Menu", "Exemples d'éléments Lib", { icon = "" }, true, {}, testMenu)
+end)
+
+Lib.RegisterMenu(testMenu, function()
+    Lib.Separator("Exemples")
+
+    Lib.List("Bouton Listes", { "Option 1", "Option 2", "Option 3", "Option 4" }, listIndex, "Bouton Listes", {}, {
+        onListChange = function(index, item)
+            listIndex = index
+        end
+    })
+
+    Lib.Slider("Bouton Volume", "Bouton Volume", 0, 100, 10, sliderValue, { suffix = "%" }, {
+        onSliderChange = function(value)
+            sliderValue = value
+        end
+    })
+end)
+
+
+RegisterCommand("menu", function()
+    if Lib.IsOpen() then
+        Lib.Close()
+    else
+        Lib.Open(mainMenu)
+    end
+end, false)

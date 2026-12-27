@@ -1,0 +1,80 @@
+/* Écran de pompe — même rendu que le lpFuel de la base */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+}
+
+.station {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16vw;
+    height: 35vh;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: .5vh;
+    text-align: center;
+    transition: opacity .4s ease;
+}
+body.off .station { opacity: 0; }
+
+.station-title {
+    margin: 1vw 0 2vw;
+    font-size: 2rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #fff;
+}
+
+.section-title {
+    margin: 1.5vw 0 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #fff;
+}
+
+.row { display: flex; justify-content: center; }
+
+.unit, .digit-box {
+    width: 40px;
+    height: 60px;
+    margin: 0 2px;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.unit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: rgba(128, 128, 128, 0.8);
+}
+
+.digit-box { position: relative; overflow: hidden; }
+
+.roller {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: top 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.roller span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #fff;
+}

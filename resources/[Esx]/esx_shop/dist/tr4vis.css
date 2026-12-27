@@ -1,0 +1,275 @@
+:root {
+  /* Transparence identique à la supérette d'origine : rgba(2, 2, 2, 0.4) partout */
+  --panel: rgba(2, 2, 2, 0.4);
+  --card: rgba(2, 2, 2, 0.4);
+  --card-hover: rgba(2, 2, 2, 0.4);
+  --strip: rgba(2, 2, 2, 0.4);
+  --btn: rgba(2, 2, 2, 0.4);
+  --btn-hover: rgba(2, 2, 2, 0.6);
+  --blue: #0f2463;       /* bleu foncé Parislife */
+  --blue-hover: #163180;
+  --green: #2fbf71;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  user-select: none;
+}
+
+
+.hidden { display: none !important; }
+
+button { font-family: inherit; color: inherit; border: 0; cursor: pointer; }
+
+/* ---------- Fenêtre ---------- */
+.shop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 75.8vw;
+  height: 73vh;
+  min-width: 960px;
+  min-height: 560px;
+  background: var(--panel);
+  border-radius: 5px;
+  display: flex;
+  padding: 16px;
+  gap: 58px;
+  animation: pop .18s ease-out;
+}
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -48%); } }
+
+/* ---------- Catégories ---------- */
+.side {
+  width: 135px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.cats { display: flex; flex-direction: column; gap: 8px; }
+.cat {
+  height: 41px;
+  padding: 0 8px;
+  text-align: left;
+  font-size: 13px;
+  background: var(--btn);
+  border-radius: 3px;
+  transition: background .12s;
+}
+.cat:hover { background: var(--btn-hover); }
+.cat.active { background: var(--blue); }
+
+.btn { height: 39px; font-size: 13px; background: var(--btn); border-radius: 3px; transition: background .12s; }
+.btn:hover { background: var(--btn-hover); }
+
+/* ---------- Zone principale ---------- */
+.main { flex: 1; display: flex; flex-direction: column; padding-top: 36px; min-width: 0; padding-right: 27px; }
+
+.head { display: flex; align-items: center; gap: 36px; margin-bottom: 8px; }
+.head h1 { font-size: 24px; font-weight: 700; white-space: nowrap; }
+.tab {
+  height: 41px;
+  padding: 0 34px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  background: var(--btn-hover);
+  border-radius: 3px;
+}
+.spacer { flex: 1; }
+.search, .sort {
+  height: 41px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--btn);
+  border: 0;
+  border-radius: 3px;
+  padding: 0 11px;
+  outline: none;
+}
+.search { width: 248px; margin-right: -21px; }
+.search::placeholder { color: var(--muted); }
+.sort { width: 173px; cursor: pointer; }
+.sort option { background: #1b1d1b; }
+
+.body { flex: 1; display: flex; gap: 24px; min-height: 0; }
+
+/* ---------- Articles ---------- */
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 146px);
+  grid-auto-rows: 146px;
+  gap: 8px;
+  align-content: start;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.item {
+  position: relative;
+  background: var(--card);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, transform .08s;
+}
+.item:hover { border-color: rgba(255, 255, 255, 0.5); }
+.item:active { transform: scale(0.97); }
+.item img {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  transform: translate(-50%, -50%);
+  max-width: 84px;
+  max-height: 84px;
+  pointer-events: none;
+  z-index: 1;
+}
+.item .price {
+  position: absolute;
+  left: 0;
+  right: 8px;
+  top: 43px;
+  height: 21px;
+  padding-right: 4px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--green);
+  background: var(--strip);
+  z-index: 2;
+}
+.item .name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  font-size: 12px;
+  background: var(--strip);
+  z-index: 2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+}
+
+/* ---------- Panier ---------- */
+.cart { width: 337px; display: flex; flex-direction: column; flex-shrink: 0; }
+.lines {
+  flex: 1;
+  background: var(--card);
+  border-radius: 3px 2px 0 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+.empty { margin: auto; font-size: 12px; color: var(--muted); text-align: center; }
+.line {
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 0 10px;
+  background: var(--strip);
+  border-radius: 3px;
+  font-size: 14px;
+}
+.line img { width: 30px; height: 30px; object-fit: contain; }
+.line .lname { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; }
+.qbtn {
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 14px;
+  background: var(--btn);
+  border-radius: 3px;
+}
+.qbtn:hover { background: var(--btn-hover); }
+.qty { width: 18px; text-align: center; font-size: 12px; color: var(--muted); }
+.lprice { width: 54px; text-align: right; font-size: 13px; font-weight: 500; color: var(--green); }
+.del { width: 22px; background: none; font-size: 13px; margin-left: 10px; opacity: .9; }
+.del:hover { color: var(--blue-hover); }
+
+.total {
+  height: 48px;
+  font-size: 13px;
+  background: var(--blue);
+  border-radius: 0 0 2px 2px;
+  transition: background .12s;
+}
+.total:hover:not(:disabled) { background: var(--blue-hover); }
+.total:disabled { cursor: default; opacity: .85; }
+.btn-method { margin-top: 20px; height: 43px; width: 100%; }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 3px; }
+
+/* ---------- Prompt « E » au-dessus du vendeur ---------- */
+.shopPrompt {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  background: rgba(18, 18, 20, 0.72);
+  border-radius: 10px;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+  z-index: 50;
+}
+.shopPrompt.hidden { display: inline-flex !important; opacity: 0; }
+.shopPromptKey {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shopPromptLabel { color: #e9e9ea; font-size: 16px; font-weight: 500; }
+
+/* ---------- Croix de fermeture (haut droite) ---------- */
+.shop { position: absolute; }
+.quit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  line-height: 30px;
+  background: var(--blue);
+  border-radius: 3px;
+  z-index: 5;
+  transition: background .12s, transform .08s;
+}
+.quit:hover { background: var(--blue-hover); }
+.quit:active { transform: scale(0.94); }

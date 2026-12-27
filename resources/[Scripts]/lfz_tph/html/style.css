@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600&family=Poppins:wght@500;600;700&display=swap');
+@font-face {
+	font-family: 'Technology';
+	src: url('assets/Technology.ttf');
+}
+/* ===== ParislifeRP : liste radio au design de l'HUD PRLF_HUDF =====
+   pastilles arrondies sombres, icône dans un rond bleu, Poppins */
+.radio-list-container {
+	--pl-panel: rgba(11, 11, 11, 0.5);
+	--pl-round: linear-gradient(180deg, #1d3c94 0%, #0f2463 100%);
+	position: absolute;
+	top: 5%;                           /* ParislifeRP : en haut à gauche */
+	left: 1.2vh;
+	font-size: 1.1111vh;               /* 12 px en 1080p, comme la barre du haut de l'HUD */
+	font-family: 'Poppins', 'Hind Madurai', Arial, sans-serif;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;           /* pastilles alignées sur le bord gauche */
+	gap: .55em;
+	user-select: none;
+}
+.radio-list-container:empty { display: none !important; }
+
+/* en-tête : même pastille que liquide / banque / métier */
+#radio-list-header {
+	display: flex;
+	align-items: center;
+	gap: .83em;
+	height: 2.5em;
+	padding: 0 .5em 0 0;
+	border-radius: 100px;
+	background: var(--pl-panel);
+	white-space: nowrap;
+}
+#radio-list-header .rl-ico {
+	flex: none;
+	width: 2.5em; height: 2.5em;
+	border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	background: var(--pl-round);
+}
+/* logo police : rond blanc pour que le bleu-blanc-rouge ressorte */
+#radio-list-header .rl-ico:has(.rl-img) { background: transparent; } /* logos : fond transparent */
+#radio-list-header .rl-ico .rl-img { width: 2.4em; height: 2.4em; object-fit: contain; display: block; filter: drop-shadow(0 0 .12em rgba(255,255,255,.55)); }
+/* logos en rectangle (gendarmerie, municipale) : pastille arrondie à la place du rond */
+#radio-list-header .rl-ico:has(.rl-wide) { width: auto; height: 2.5em; margin-left: .35em; background: transparent; }
+#radio-list-header .rl-ico .rl-img.rl-wide { width: auto; height: 1.55em; }
+#radio-list-header .rl-ico svg { width: 1.15em; height: 1.15em; fill: #fff; display: block; }
+#radio-list-header .rl-txt { display: flex; align-items: center; gap: .45em; }
+#radio-list-header .rl-sub { font-weight: 500; color: rgba(255, 255, 255, .7); }
+#radio-list-header .rl-name { font-weight: 700; white-space: nowrap; }
+#radio-list-header .rl-count {
+	margin-left: .4em;
+	height: 1.8em; line-height: 1.8em;
+	padding: 0 .75em;
+	border-radius: 100px;
+	background: var(--pl-round);
+	font-size: .9em; font-weight: 700;
+}
+
+/* joueurs : petites pastilles, l'ID dans un rond bleu */
+.rl-item {
+	display: flex;
+	align-items: center;
+	gap: .7em;
+	height: 2.1em;
+	margin-left: .2em;
+	padding: 0 1.1em 0 0;
+	border-radius: 100px;
+	background: var(--pl-panel);
+	font-weight: 600;
+	color: rgba(255, 255, 255, .78);
+	white-space: nowrap;
+	transition: color .15s, box-shadow .15s;
+}
+.rl-item .rl-id {
+	flex: none;
+	width: 2.1em; height: 2.1em;
+	border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	background: rgba(255, 255, 255, .1);
+	font-size: .85em; font-weight: 700;
+	color: #fff;
+	transition: background .15s, box-shadow .15s;
+}
+.rl-item .rl-pname { white-space: nowrap; } /* nom complet, jamais coupé */
+.rl-item { position: relative; }
+/* onde de parole : sortie de la pastille, collée à sa droite */
+.rl-item .rl-wave { display: none; gap: .2em; align-items: flex-end; height: 1.1em; position: absolute; left: calc(100% + .55em); top: 50%; transform: translateY(-50%); }
+.rl-item .rl-wave i { width: .22em; background: #fff; border-radius: .2em; animation: rlw .8s ease-in-out infinite; }
+.rl-item .rl-wave i:nth-child(2) { animation-delay: .15s; }
+.rl-item .rl-wave i:nth-child(3) { animation-delay: .3s; }
+@keyframes rlw { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+
+/* joueur qui parle : ID dans le rond bleu de l'HUD + onde */
+/* patron (grade boss) : nom en rouge */
+.rl-item.boss .rl-pname { color: #e0283c; }
+.rl-item.boss .rl-pname::after { content: ' 🌟'; } /* étoile à la fin du nom des patrons */
+.rl-item.talking { color: #2f56d6; }
+.rl-item.boss.talking .rl-pname { color: #2f56d6; } /* le texte passe en bleu foncé, sans contour */
+.rl-item.talking .rl-wave i { background: #2f56d6; }
+.rl-item.talking .rl-id { background: var(--pl-round); box-shadow: 0 0 .8em rgba(40, 80, 220, .8); }
+.rl-item.talking .rl-wave { display: flex; }
+
+.wrapper {
+	display: none;
+	user-select: none;
+}
+
+.container {
+	display: flex;
+	align-items: flex-end;
+	position: fixed;
+	height: 100%;
+	right: 2rem;
+	bottom: 0;
+}
+
+.radio-image {
+	height: 50%;
+}
+
+#join {
+	/* background: blue;
+	opacity: .1; */
+
+	cursor: pointer;
+	position: absolute;
+
+	padding: 5%;
+	right: 63%;
+	bottom: 2.3%;
+}
+
+#close {
+	/* background: blue;
+	opacity: .1; */
+
+	cursor: pointer;
+	position: absolute;
+	padding: 9%;
+	right: 25%;
+	bottom: 25.8%;
+}
+
+#preset_set {
+	/*background: cyan;
+	opacity: 1;*/
+	cursor: pointer;
+	position: absolute;
+	padding: 5%;
+	right: 50%;
+	bottom: 4%;
+}
+
+#leave {
+	cursor: pointer;
+	position: absolute;
+	padding: 5%;
+	right: 25%;
+	bottom: 2.3%;
+}
+
+#volume_mute {
+	/* background: purple;
+	opacity: .1; */
+
+	cursor: pointer;
+	position: absolute;
+	padding: 5%;
+	right: 87%;
+	bottom: 11%;
+}
+
+#volume_up {
+	/* background: lime;
+	opacity: .1; */
+
+	cursor: pointer;
+	position: absolute;
+	padding: 13%;
+	right: 55%;
+	bottom: 28%;
+}
+
+#volume_down {
+	/* background: green;
+	opacity: .1; */
+
+	cursor: pointer;
+	position: absolute;
+	padding: 13%;
+	right: 70%;
+	bottom: 28%;
+}
+#preset_one {
+	cursor: pointer;
+	position: absolute;
+	padding: 5%;
+	right: 63%;
+	bottom: 5.7%;
+}
+
+#preset_two {
+	cursor: pointer;
+	position: absolute;
+	padding: 5%;
+	right: 25%;
+	bottom: 5.7%;
+}
+.channel-input {
+	position: absolute;
+	width: 35%;
+	height: 5.1%;
+	right: 32%;
+	bottom: 13.8%;
+}
+
+.channel-input input {
+	height: 100%;
+	width: 90%;
+	padding: 0;
+	outline: none;
+	border: none;
+	padding-left: 10%;
+
+	appearance: none;
+	background: #ffffff00;
+	border-radius: 5px;
+	color: #21381e;
+	font-family: 'Technology';
+	font-size: 2rem;
+}
+
+.channel-input input::placeholder {
+	color: #5b6938;
+}
+
+.button:before {
+	position: absolute;
+	content: attr(tooltip);
+	opacity: 0;
+
+	transition: all .3s;
+	padding: 10%;
+	border-radius: 3px;
+	font-family: 'Rubik', sans-serif;
+	font-weight: 600;
+	font-size: .8rem;
+	color: #2d2427;
+	white-space: nowrap;
+}
+
+.button:hover:before {
+	opacity: 0.6;
+	background: #eee;
+}
+
+[tooltip]:not([dummy]):before {
+	pointer-events: none;
+}

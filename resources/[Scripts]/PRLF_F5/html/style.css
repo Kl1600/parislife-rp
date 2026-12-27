@@ -1,0 +1,246 @@
+@import url("https://fonts.googleapis.com/css?family=Poppins:200,400,500,600,700");
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: transparent;
+}
+
+#menu {
+    position: absolute;
+    top: 26px;
+    left: 30px;
+    width: 408px;
+}
+
+#menu-header {
+    background: linear-gradient(to top, rgba(125, 0, 0, 0.5), rgba(0, 0, 0, 0.4));
+    padding: 25px;
+    text-align: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: white;
+    border-radius: 5px 5px 0 0;
+    position: relative;
+}
+
+#menu-subbar {
+    position: absolute;
+    top: 103px;
+    left: 0;
+    width: 95%;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: white;
+    border-radius: 0 0 3px 3px;
+    z-index: 5;
+}
+
+#menu-pagination {
+    font-size: 16px;
+    margin: 0;
+    padding-right: 18px;
+}
+
+.menu-space {
+    height: 9px;
+}
+
+#menu-box {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 5px;
+    margin-top: 40px;
+    border-radius: 2px 2px 2px 2px;
+}
+
+
+
+#menu-elements {
+    list-style: none;
+    margin: 0;
+    padding: 8px 8px 5px 8px;
+    font-size: 15px;
+    max-height: 361px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;     
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+#menu-elements::-webkit-scrollbar {
+    width: 0px;       
+}
+
+#menu-elements::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+#menu-elements::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+
+#menu-elements li {
+    padding: 8px 8px;
+    margin-bottom: 2.5px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+}
+
+#menu-elements li.selected {
+    background: rgba(16, 38, 104, 1);   /* ParislifeRP : bleu foncé de l'HUD */
+}
+
+#menu-description {
+    font-family: "Poppins", sans-serif;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-item .right {
+    font-size: 14px;
+}
+
+.menu-item.disabled {
+    color: grey !important;
+}
+
+.menu-item.disabled .right {
+    color: grey !important;
+}
+
+.separator {
+    padding: 5px 10px;
+    font-size: 17px;
+    opacity: 1.0;
+    pointer-events: none;
+    background: transparent !important;
+    margin-bottom: 2px;
+}
+
+.align-left {
+    text-align: left;
+}
+
+.align-center {
+    text-align: center;
+}
+.align-right {
+    text-align: right;
+}
+
+.checkbox {
+    width: 19px;
+    height: 19px;
+    border: 1px solid white;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: white;
+    margin-right: 7px;
+}
+
+.checkbox.checked {
+    color: white;
+}
+
+.slider-container {
+    width: 100px;
+    height: 6px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.slider-bar {
+    width: 100%;
+    height: 6px;
+    background:rgba(0, 0, 0, 0.9);
+    border-radius: 3px;
+    position: relative;
+}
+
+.slider-thumb {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 100%;
+    position: absolute;
+    top: -2.8px;
+    transform: translateX(-50%);
+    transition: left 0.1s ease;
+}
+
+.right .chevrons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    margin-right: 8px;
+    letter-spacing: 0.065em;
+}
+
+#rui-image {
+    position: absolute;
+    top: 18%;
+    right: -420px;
+    transform: translateY(-50%);
+    width: 400px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.gta-r { color: #f33c3c; }
+.gta-g { color: #68b868; }
+.gta-b { color: #5db6e5; }
+.gta-y { color: #d9b549; }
+.gta-o { color: #d16f48; }
+.gta-p { color: #8466e2; }
+.gta-w, .gta-s { color: #fff; }
+.gta-u { color: #000; }
+.gta-h { font-weight: 400; }
+
+/* ParislifeRP : bannière photo à la place du titre texte */
+#menu-header {
+    background: url('banner.jpg') center / cover no-repeat !important;
+    height: 103px;
+    padding: 0 !important;
+    font-size: 0 !important;      /* titre (Parislife, Portefeuille...) masqué */
+    color: transparent !important;
+}
+
+/* ParislifeRP : fond noir (comme la lib d'origine sur fond sombre) */
+#menu-box { background: rgba(0, 0, 0, 0.88); }
+#menu-elements li { background: rgba(14, 14, 16, 0.95); }
+#menu-subbar { background: rgba(0, 0, 0, 0.88); }
+#menu-description { background: rgba(0, 0, 0, 0.88); }
+
+/* ParislifeRP : barre de défilement en bleu foncé */
+#menu-elements { scrollbar-color: rgb(16, 38, 104) rgba(255, 255, 255, 0.06); }
+#menu-elements::-webkit-scrollbar { width: 6px; }
+#menu-elements::-webkit-scrollbar-thumb { background-color: rgb(16, 38, 104); border-radius: 3px; }
+#menu-elements::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 3px; }

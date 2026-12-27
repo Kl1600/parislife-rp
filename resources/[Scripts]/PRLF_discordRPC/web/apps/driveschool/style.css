@@ -1,0 +1,263 @@
+/* =====================================================================
+   AUTO-ÉCOLE — code de la route et étapes de conduite
+   Même design que la supérette (esx_shop) : bleu nuit #0f2463,
+   fond rgba(2, 2, 2, 0.4), Poppins, coins 5px / 3px
+   ===================================================================== */
+:root {
+	--blue: #0f2463;
+	--blue-hover: #163180;
+	--bg: rgba(2, 2, 2, 0.4);
+	--bg-hover: rgba(2, 2, 2, 0.6);
+	--green: #2fbf71;
+	--red: #c33131;
+	--muted: rgba(255, 255, 255, 0.55);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	user-select: none;
+	font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+html, body {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: transparent;
+	color: #fff;
+}
+
+/* ---------- Fenêtre du code ---------- */
+.theory-menu {
+	display: none;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	translate: -50% -50%;
+	width: 78vh;
+	height: auto;
+	min-height: 62vh;
+	max-height: 96vh;
+	padding: 2.4vh 2.6vh 2.4vh;
+	background: var(--bg);
+	border-radius: 5px;
+	color: #fff;
+	overflow: hidden;
+}
+
+.good-result-menu,
+.bad-result-menu { display: none; min-height: 57vh; padding-bottom: 7vh; }
+
+.question-menu { display: none; font-size: 1.6vh; }
+
+/* Photo de la question : pleine largeur, 16:9, image entière */
+.theory-image {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	max-height: 40vh;
+	border-radius: 3px;
+	background: var(--bg);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+.theory-image > img { width: 100%; height: 100%; object-fit: contain; }
+.theory-image.no-photo { display: none; }
+
+/* Progression */
+.theory-progress { margin-top: 2vh; }
+.theory-questions-info {
+	font-size: 1.5vh;
+	font-weight: 500;
+	color: var(--muted);
+	margin-bottom: 0.8vh;
+}
+.theory-questions-info .current { color: #fff; font-weight: 600; }
+.theory-progress-bar {
+	width: 100%;
+	height: 0.7vh;
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 3px;
+	overflow: hidden;
+}
+.theory-progress-done {
+	width: 0%;
+	height: 100%;
+	background: var(--blue-hover);
+	border-radius: 3px;
+	transition: width .3s ease;
+}
+
+/* Question */
+.theory-question {
+	font-size: 2vh;
+	font-weight: 600;
+	line-height: 1.4;
+	margin-block: 2vh 1.6vh;
+}
+
+/* Réponses */
+#question-form { display: flex; flex-direction: column; gap: 0.8vh; }
+#question-form > div {
+	display: flex;
+	align-items: center;
+	gap: 1.2vh;
+	min-height: 5vh;
+	padding: 1vh 1.4vh;
+	font-size: 1.55vh;
+	background: var(--bg);
+	border: 1px solid transparent;
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background .12s, border-color .12s;
+}
+#question-form > div:hover { background: var(--bg-hover); }
+#question-form > div.selected { background: var(--blue); border-color: var(--blue-hover); }
+#question-form label { flex: 1; cursor: pointer; line-height: 1.35; }
+
+input {
+	appearance: none;
+	flex: 0 0 auto;
+	width: 1.8vh;
+	height: 1.8vh;
+	border-radius: 3px;
+	border: 0.2vh solid rgba(255, 255, 255, 0.6);
+	cursor: pointer;
+	transition: background .12s, border-color .12s;
+}
+input:checked {
+	border-color: #fff;
+	background: #fff;
+	box-shadow: inset 0 0 0 0.3vh var(--blue);
+}
+
+/* Bouton « Question suivante » */
+.theory-bottom {
+	margin-top: 2vh;
+	display: flex;
+	justify-content: flex-end;
+}
+.theory-bottom > .theory-next {
+	display: flex;
+	align-items: center;
+	gap: 1vh;
+	height: 4.6vh;
+	padding: 0 2.4vh;
+	font-size: 1.5vh;
+	font-weight: 500;
+	background: var(--blue);
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background .12s;
+}
+.theory-bottom > .theory-next:hover { background: var(--blue-hover); }
+.theory-bottom > .theory-next > svg { width: 1.9vh; height: 1.9vh; }
+
+/* ---------- Résultat ---------- */
+.result-icon {
+	margin: 9vh auto 3.5vh;
+	width: 14vh;
+	height: 14vh;
+	border-radius: 5px;
+	font-size: 6.5vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.result-icon svg { width: 7vh; height: 7vh; color: #fff; }
+.good-result { background: var(--green); }
+.bad-result { background: var(--red); }
+
+.result-title { text-align: center; font-size: 3.6vh; font-weight: 700; }
+.result-percentage { text-align: center; font-size: 2.2vh; font-weight: 500; margin-top: 0.6vh; }
+.result-percentage #score { font-weight: 700; }
+.result-description {
+	text-align: center;
+	font-size: 1.5vh;
+	color: var(--muted);
+	max-width: 75%;
+	margin: 1.6vh auto 0;
+	line-height: 1.5;
+}
+
+.good-result-close,
+.bad-result-close {
+	position: absolute;
+	left: 2.6vh;
+	right: 2.6vh;
+	bottom: 2.4vh;
+	height: 4.6vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.5vh;
+	font-weight: 500;
+	background: var(--blue);
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background .12s;
+}
+.good-result-close:hover,
+.bad-result-close:hover { background: var(--blue-hover); }
+
+/* ---------- Étapes de la conduite (à droite de l'écran) ---------- */
+.tasks-menu {
+	position: absolute;
+	display: none;
+	top: 20vh;
+	right: 3vh;
+	width: 34vh;
+	padding: 1vh;
+	color: #fff;
+	background: var(--bg);
+	border-radius: 5px;
+	font-size: 1.45vh;
+}
+
+.top-bar {
+	display: flex;
+	align-items: center;
+	gap: 1.2vh;
+	padding: 1vh 1.2vh;
+	background: var(--blue);
+	border-radius: 3px;
+}
+.top-bar img { width: 4.6vh; height: 4.6vh; object-fit: contain; }
+.top-bar-info { flex: 1; min-width: 0; }
+.top-bar-info > .title-infos { font-weight: 600; font-size: 1.5vh; }
+
+.bar-percentage {
+	height: 0.6vh;
+	width: 100%;
+	margin-top: 0.8vh;
+	background: rgba(255, 255, 255, 0.18);
+	border-radius: 3px;
+	overflow: hidden;
+}
+.done-percentage {
+	width: 0%;
+	height: 100%;
+	background: #fff;
+	border-radius: 3px;
+	transition: width .3s ease;
+}
+
+.tasks-list { display: flex; flex-direction: column; gap: 0.5vh; margin-top: 0.8vh; }
+.tasks-list > div {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1vh;
+	min-height: 3.6vh;
+	padding: 0.6vh 1.2vh;
+	background: var(--bg);
+	border-radius: 3px;
+}
+
+.task-done { color: var(--muted) !important; text-decoration: line-through !important; }
+.task-value svg { width: 2vh; height: 2vh; display: block; }
+.task-done-icon > svg { color: var(--green); }
+.task-todo-count > svg { color: rgba(255, 255, 255, 0.25); }

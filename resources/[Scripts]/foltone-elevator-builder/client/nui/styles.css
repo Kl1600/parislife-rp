@@ -1,0 +1,124 @@
+@font-face {
+    font-family: digital-7;
+    src: url(fonts/digital-7.ttf) format("truetype");
+}
+
+body {
+    background: none!important;
+}
+
+#container {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translate(0, -50%);
+    height: 800px;
+    width: 400px;
+    background-color: rgb(150, 150, 150);
+    text-align: center;
+    border-radius: 20px;
+}
+
+#affichage {
+    position: relative;
+    font-family: digital-7, sans-serif;
+    font-size: 120px;
+    letter-spacing: 3px;
+    top: 50px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    background: black;
+    width: 250px;
+    cursor: none;
+}
+
+#affichage h1 {
+    padding: 5px 50px 5px 50px;
+    color: rgb(255, 255, 255);
+}
+
+#affichage .back {
+    position: absolute;
+    background:  black;
+    color: rgba(117, 117, 117, 0.38);
+    border-radius: 10px;
+}
+
+#affichage .remplace {
+    position: absolute;
+    color: rgba(255, 0, 0, 0.8);
+    text-shadow: 0 0 0.1em rgba(255, 0, 0, 0.5), 0 0 0.1em rgba(255, 0, 0, 0.5);
+}
+
+#etages {
+    margin-top: 200px;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.btn {
+    position: relative;
+    font-family: sans-serif;
+    background-color: rgba(100, 100, 100, 0.8);
+    border-radius: 50%;
+    border: 5px solid #fff;
+    margin: 20px;
+    height: 70px;
+    width: 70px;
+}
+
+.btn:hover {
+    cursor: pointer;
+    box-shadow: 0 0 .2rem #fff,
+    0 0 .2rem #fff,
+    0 0 2rem #fe1313,
+    inset 0 0 0.8rem #fe1313;
+}
+
+.btn:hover, .btn:hover>p {
+    cursor: pointer;
+    color: #fe1313;
+    text-shadow: 0 0 7px #fe1313;
+}
+
+.btn>p {
+    left: 50%;
+    top: 50%;
+    transform: translate(0, 50%);
+    font-size: 35px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 7px rgba(255, 255, 255, 1);
+}
+
+#lastbtn {
+    position: relative;
+    margin: 50px auto;
+}
+
+#lastbtn>.btn2{
+    position: relative;
+    background-color: rgba(100, 100, 100, 0.8);
+    border-radius: 50%;
+    border: 5px solid #fff;
+    padding: 16px;
+    margin: 20px;
+    text-align: center;
+    display: inline-block;
+}
+
+#lastbtn>.btn2>img{
+    height: 35px;
+    width: 35px;
+}
+
+#lastbtn>.btn2:hover {
+    cursor: pointer;
+    background-color: rgba(100, 100, 100, 1);
+    box-shadow: 0 0 .2rem #fff,
+    0 0 .2rem #fff,
+    0 0 2rem #fe1313,
+    inset 0 0 0.8rem #fe1313;
+}

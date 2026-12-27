@@ -1,0 +1,6 @@
+set prlf_webhook_disconnect "https://discord.com/api/webhooks/1229293877874262036/Qp-EJ2L-FLgUuuPeWCwgR7i4fahr76JaOSA9V5VQAhcHVgzxKVahS4qEDAVAv9-ce6St"
+set prlf_webhook_jobs "https://discord.com/api/webhooks/1502336639375114364/oiVrhkHU19HcbyeyqgiGBAh5Rqjxm38yn3dIzBwi-P4qdUVwopkzHX06zJc0F-zydt5r"
+set prlf_webhook_twt "https://discord.com/api/webhooks/1454304579167453184/FAZCKq0_fTLXDb02GI3bWqCDGRN78FaXozfF6oA_bKo3ARopBXBGly9hJbI_d_nJpc-y"
+set prlf_webhook_kidnapping "https://discord.com/api/webhooks/1491910796869898482/bkg-WqKtnkcmXxuCWYHABEVVipvpVGA4Rd8ma7HJmeTGj6FSI4wCaF9ZPNfZfZJzvkkW"
+set prlf_webhook_atmrobbery "https://discord.com/api/webhooks/1229269749217759312/P89IZy9Qw1V0a-E36CmlJZP-blSou50badMvxiAoxF0A1MsNbef_odfGf2alznLRY-Qs"
+set prlf_webhook_ltdrobbery "https://discord.com/api/webhooks/1318387268024668263/YM-B_VrhaTz-xAgnty7zzIDx7R0wCdEllAXcYEya5ym3d-adecNc567eIZD9MIuHS6qj"

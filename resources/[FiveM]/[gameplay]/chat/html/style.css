@@ -1,0 +1,25 @@
+.hrp-window {
+  position: absolute;
+  top: 5%;
+  left: 1%;
+  width: 30%;
+  max-width: 600px;
+  background-color: rgba(255, 0, 0, 0.2); /* Rouge transparent */
+  border-radius: 12px;
+  color: white;
+  padding: 10px;
+  font-size: 1rem;
+  z-index: 999;
+  overflow-y: auto;
+  max-height: 30%;
+}
+
+.hrp-message {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  font-style: italic;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+}

@@ -1,0 +1,370 @@
+/* =====================================================================
+   GARDE À VUE — même design que le lecteur PMMS
+   noir transparent (jamais de flou), bordures blanches fines,
+   anneau bleu #3b82f6, Segoe UI / Inter
+   ===================================================================== */
+#gavRoot {
+	--gav-panel: rgba(0, 0, 0, 0.38);
+	--gav-panel-border: rgba(255, 255, 255, 0.06);
+	--gav-surface: rgba(0, 0, 0, 0.42);
+	--gav-surface-hover: rgba(0, 0, 0, 0.55);
+	--gav-surface-solid: rgba(0, 0, 0, 0.48);
+	--gav-ctrl-bg: rgba(0, 0, 0, 0.4);
+	--gav-ctrl-border: rgba(255, 255, 255, 0.08);
+	--gav-text: rgba(255, 255, 255, 0.95);
+	--gav-muted: rgba(255, 255, 255, 0.5);
+	--gav-dim: rgba(255, 255, 255, 0.28);
+	--gav-track: rgba(55, 55, 62, 0.72);
+	--gav-blue: #3b82f6;
+	--gav-blue-soft: #60a5fa;
+	--gav-red: #dc2626;
+	--gav-radius: 8px;
+	--gav-radius-sm: 6px;
+	--gav-radius-xs: 4px;
+	--gav-ctrl-h: 2.65rem;
+	--gav-font: "Segoe UI", Inter, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+
+	position: fixed;
+	inset: 0;
+	z-index: 1002;
+	pointer-events: none;
+	font-family: var(--gav-font);
+	font-size: clamp(11px, 1.65vh, 15px);
+	color: var(--gav-text);
+	user-select: none;
+}
+#gavRoot *, #gavRoot *::before, #gavRoot *::after { box-sizing: border-box; }
+#gavRoot [hidden] { display: none !important; }
+
+#gavRoot button {
+	font-family: inherit;
+	font-size: inherit;
+	color: var(--gav-text);
+	background: var(--gav-surface);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: var(--gav-radius-sm);
+	cursor: pointer;
+	transition: background .15s ease, border-color .15s ease, opacity .15s ease, color .15s ease;
+}
+#gavRoot button:hover:enabled { background: var(--gav-surface-hover); border-color: rgba(255, 255, 255, 0.2); }
+#gavRoot button:active:enabled { opacity: .92; }
+#gavRoot button:disabled { color: var(--gav-dim); border-color: rgba(255, 255, 255, 0.08); cursor: default; }
+
+/* ---------------------------------------------------------------------
+   Panneau policier
+   --------------------------------------------------------------------- */
+.gav-panel {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(820px, 96vw);
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px 18px;
+	background: var(--gav-panel);
+	border: 1px solid var(--gav-panel-border);
+	border-radius: var(--gav-radius);
+	box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+	pointer-events: auto;
+	animation: gavIn .16s ease-out;
+}
+@keyframes gavIn { from { opacity: 0; transform: translate(-50%, -48.5%); } }
+
+/* petite étiquette au-dessus du panneau (comme « PMMS ») */
+.gav-tag {
+	position: absolute;
+	left: 2px;
+	bottom: calc(100% + 6px);
+	font-size: .68rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.7);
+	white-space: nowrap;
+}
+.gav-tag span { color: var(--gav-muted); font-weight: 600; }
+
+/* En-tête : sélecteurs + action */
+.gav-header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 24px;
+}
+.gav-header-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
+
+.gav-select {
+	flex: 1 1 0;
+	min-width: 0;
+	max-width: 230px;
+	height: var(--gav-ctrl-h);
+	padding: .42rem 1.45rem .42rem .6rem;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 500;
+	color: #fff;
+	background-color: var(--gav-ctrl-bg);
+	border: 1px solid var(--gav-ctrl-border);
+	border-radius: var(--gav-radius-xs);
+	-webkit-appearance: none;
+	appearance: none;
+	cursor: pointer;
+	text-overflow: ellipsis;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 10 16'%3E%3Cpath fill='%23a8a8a8' d='M5 1.2L8.2 5H1.8L5 1.2zm0 13.6L1.8 11h6.4L5 14.8z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right .45rem center;
+	background-size: 8px 12px;
+}
+.gav-select:hover { border-color: rgba(255, 255, 255, 0.14); }
+.gav-select:focus { outline: none; border-color: rgba(255, 255, 255, 0.22); }
+.gav-select.empty { color: rgba(255, 255, 255, 0.62); }
+.gav-select option { background: #141416; color: #fff; }
+.gav-select option:disabled { color: #6b6b70; }
+
+#gavRoot .gav-btn-main {
+	height: var(--gav-ctrl-h);
+	display: inline-flex;
+	align-items: center;
+	gap: .5em;
+	padding: .42rem 1.1rem;
+	font-size: 1rem;
+	font-weight: 500;
+	white-space: nowrap;
+	background: var(--gav-ctrl-bg);
+	border: 1px solid var(--gav-ctrl-border);
+	border-radius: var(--gav-radius-xs);
+}
+#gavRoot .gav-btn-main:hover:enabled { background: var(--gav-ctrl-bg); border-color: var(--gav-blue); }
+#gavRoot .gav-btn-main:disabled { opacity: .45; background: rgba(0, 0, 0, .38); border-color: rgba(255, 255, 255, .06); cursor: not-allowed; }
+
+/* Zone centrale (comme les contrôles de lecture) */
+.gav-shell { display: flex; flex-direction: column; gap: 4px; }
+
+.gav-transport {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(36px, 7vw, 52px);
+	padding: 10px 0 8px;
+}
+#gavRoot .gav-tx {
+	min-width: 2.5em;
+	min-height: 2.5em;
+	padding: .4em;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.15em;
+	font-weight: 600;
+	background: transparent;
+	border: none;
+	color: #fff;
+}
+#gavRoot .gav-tx:hover:enabled { background: transparent; color: rgba(255, 255, 255, .8); }
+#gavRoot .gav-tx:disabled { background: transparent; color: var(--gav-dim); }
+
+.gav-dial {
+	width: 5.6em;
+	height: 5.6em;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.42);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+.gav-dial b { font-size: 2.1em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gav-dial small { margin-top: .25em; font-size: .78em; color: var(--gav-muted); letter-spacing: .04em; }
+
+.gav-seek {
+	display: grid;
+	grid-template-columns: auto auto 1fr auto auto;
+	align-items: center;
+	gap: 10px 14px;
+	padding: 4px 0 2px;
+}
+#gavRoot .gav-seek-btn {
+	width: 2.35em;
+	height: 2.35em;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent;
+	border: none;
+	color: #fff;
+}
+#gavRoot .gav-seek-btn:hover:enabled { background: transparent; color: rgba(255, 255, 255, .8); }
+#gavRoot .gav-seek-btn { font-size: 1em; font-weight: 600; }
+.gav-time {
+	min-width: 3.4em;
+	font-size: .9em;
+	font-weight: 500;
+	letter-spacing: .02em;
+	font-variant-numeric: tabular-nums;
+	color: #fff;
+}
+.gav-time.l { text-align: right; }
+
+/* Curseur : piste fine, remplissage bleu, pouce sombre + anneau bleu */
+.gav-range {
+	--pct: 0%;
+	width: 100%;
+	height: 1.5em;
+	margin: 0;
+	background: transparent;
+	-webkit-appearance: none;
+	appearance: none;
+	cursor: pointer;
+}
+.gav-range:focus { outline: none; }
+.gav-range::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #2563eb 0%, var(--gav-blue) var(--pct), var(--gav-track) var(--pct), var(--gav-track) 100%);
+}
+.gav-range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 15px;
+	height: 15px;
+	margin-top: -5.5px;
+	border-radius: 50%;
+	background: rgba(42, 42, 48, 0.98);
+	border: 2.5px solid var(--gav-blue);
+	cursor: pointer;
+}
+.gav-range::-webkit-slider-thumb:hover { border-color: var(--gav-blue-soft); }
+
+/* Durées rapides (Code Pénal) */
+.gav-presets { display: flex; justify-content: center; gap: 4px; padding-top: 6px; }
+#gavRoot .gav-chip {
+	min-width: 4.4em;
+	padding: .38em .7em;
+	font-size: .85em;
+	font-weight: 500;
+	background: var(--gav-ctrl-bg);
+	border: 1px solid var(--gav-ctrl-border);
+	border-radius: var(--gav-radius-xs);
+}
+#gavRoot .gav-chip:hover:enabled { background: var(--gav-ctrl-bg); border-color: rgba(255, 255, 255, .2); }
+#gavRoot .gav-chip.on { border-color: var(--gav-blue); color: #fff; }
+
+.gav-msg { min-height: 1.2em; text-align: center; font-size: .82rem; color: #fca5a5; }
+
+/* Liste des personnes en cellule (comme la file d'attente) */
+.gav-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-height: 34vh;
+	overflow-y: auto;
+	padding: 2px 2px 2px 0;
+}
+.gav-list::-webkit-scrollbar { width: 3px; }
+.gav-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 3px; }
+.gav-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	font-size: .9rem;
+	background: rgba(0, 0, 0, 0.45);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: var(--gav-radius-sm);
+}
+.gav-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gav-row-name small { margin-left: 6px; color: var(--gav-muted); }
+.gav-row-cell { color: var(--gav-muted); white-space: nowrap; }
+.gav-row-time { min-width: 4.5em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#gavRoot .gav-row-btn { padding: .35em .8em; font-size: .85em; font-weight: 500; }
+#gavRoot .gav-row-btn:hover:enabled { border-color: var(--gav-red); background: var(--gav-surface); }
+.gav-empty { padding: 14px; text-align: center; font-size: .88rem; color: var(--gav-muted); }
+
+/* Pied de panneau */
+.gav-footer {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 12px;
+	margin-top: 2px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+#gavRoot .gav-text-btn {
+	height: 2.5em;
+	padding: 0 1em;
+	display: inline-flex;
+	align-items: center;
+	gap: .5em;
+	font-weight: 500;
+	color: rgba(255, 255, 255, .85);
+	border-color: rgba(255, 255, 255, .1);
+	white-space: nowrap;
+}
+#gavRoot .gav-text-btn:hover:enabled { color: #fff; }
+#gavRoot .gav-text-btn.on { color: #fff; border-color: var(--gav-blue); }
+.gav-count { font-weight: 700; color: var(--gav-blue-soft); font-variant-numeric: tabular-nums; }
+#gavRoot .gav-close { padding: .65em 1.25em; font-weight: 500; border-color: rgba(255, 255, 255, 0.18); }
+#gavRoot .gav-close:hover:enabled { border-color: var(--gav-red); background: var(--gav-surface); }
+
+/* ---------------------------------------------------------------------
+   HUD de la personne en garde à vue
+   --------------------------------------------------------------------- */
+.gav-hud {
+	position: absolute;
+	top: 3.2vh;
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(360px, 90vw);
+	padding: 10px 14px 12px;
+	background: var(--gav-panel);
+	border: 1px solid var(--gav-panel-border);
+	border-radius: var(--gav-radius);
+	box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+	animation: gavHudIn .2s ease-out;
+}
+@keyframes gavHudIn { from { opacity: 0; transform: translate(-50%, -6px); } }
+.gav-hud .gav-tag { position: static; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.gav-hud .gav-tag span { margin-left: auto; }
+.gav-hud-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.gav-hud-bar .gav-time { min-width: 0; font-size: .95em; }
+.gav-hud-bar .gav-time.big { font-size: 1.25em; font-weight: 600; }
+.gav-progress { height: 4px; border-radius: 999px; background: var(--gav-track); overflow: hidden; }
+.gav-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, var(--gav-blue)); transition: width 1s linear; }
+
+/* ---------------------------------------------------------------------
+   Bulle « E » devant le bureau
+   --------------------------------------------------------------------- */
+.gav-prompt {
+	position: absolute;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 14px 6px 6px;
+	background: var(--gav-panel);
+	border: 1px solid var(--gav-panel-border);
+	border-radius: var(--gav-radius-sm);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+	transform: translate(-50%, -100%);
+	white-space: nowrap;
+	transition: opacity .12s ease;
+}
+.gav-prompt.off { opacity: 0; }
+.gav-key {
+	min-width: 1.9em;
+	height: 1.9em;
+	padding: 0 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	background: var(--gav-ctrl-bg);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: var(--gav-radius-xs);
+}
+.gav-prompt-txt { font-size: 1rem; font-weight: 500; }

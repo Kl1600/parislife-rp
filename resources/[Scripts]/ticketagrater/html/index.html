@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket à Gratter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container" class="hidden">
+        <div id="ticket-wrapper">
+            <!-- HEADER -->
+            <div id="ticket-header">
+                <h1 id="ticket-title">TICKET À GRATTER</h1>
+                <p id="ticket-subtitle">Grattez pour découvrir votre gain</p>
+            </div>
+            
+            <!-- ZONE DE GRATTAGE -->
+            <div id="ticket-body">
+                <canvas id="scratchCanvas"></canvas>
+                
+                <!-- AFFICHAGE DE LA RÉCOMPENSE -->
+                <div id="reward-display" class="hidden">
+                    <div id="reward-content">
+                        <div id="reward-icon">🎁</div>
+                        <h2 id="reward-title">FÉLICITATIONS !</h2>
+                        <p id="reward-text">VOUS AVEZ GAGNÉ</p>
+                        <div id="reward-amount">0$</div>
+                        <button id="close-btn">FERMER</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FOOTER -->
+            <div id="ticket-footer">
+                <div id="scratch-progress">
+                    <div id="progress-bar"></div>
+                </div>
+                <p id="scratch-hint">Cliquez et glissez pour gratter</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script_patterns.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

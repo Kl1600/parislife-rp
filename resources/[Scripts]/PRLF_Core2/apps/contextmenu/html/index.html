@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+<script>
+/* PRLF_Core2 : cette interface tourne dans une page commune.
+   Les appels vers « https://<ressource>/<callback> » sont redirigés vers PRLF_Core2 (callback préfixé). */
+(function () {
+  var APP = 'contextmenu', RES = 'PRLF_Core2';
+  window.GetParentResourceName = function () { return RES; };
+  function fix(u) {
+    if (typeof u !== 'string') return u;
+    var m = u.match(/^https?:\/\/([^\/]+)\/(.*)$/);
+    if (!m) return u;
+    var host = m[1];
+    if (host.indexOf('.') !== -1 || host.indexOf('cfx-nui') === 0) return u; // vrai site / fichier local
+    return 'https://' + RES + '/' + APP + '__' + m[2];
+  }
+  var f = window.fetch;
+  window.fetch = function (u, o) { return f.call(this, fix(u), o); };
+  var op = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (meth, u) {
+    var a = Array.prototype.slice.call(arguments); a[1] = fix(u);
+    return op.apply(this, a);
+  };
+})();
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context Menu</title>
+  <style>
+    html,
+    body {
+      background: transparent !important;
+    }
+
+    #menu-root {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="menu-root" class="is-hidden"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

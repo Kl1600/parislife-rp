@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
+.container-progressCircle {
+    font-family: 'Oswald', sans-serif;
+    color: #ffffff;
+    /* Ensure it overlays correctly */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.wrapper-progressCircle {
+    position: absolute;
+    bottom: 10%;
+    /* Adjusted for better visibility */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.title-progressCircle {
+    font-size: 19px;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin-top: 0;
+}
+
+.progress-bar-progressCircle {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    /* Solid track to match regular progress bar */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    margin: 0 auto;
+}
+
+.progress-progressCircle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--ox-progress-color, #84cc16);
+    filter: drop-shadow(0 0 10px var(--ox-progress-glow, rgba(132, 204, 22, 0.8)));
+    -webkit-mask-image: conic-gradient(#000 var(--percent, 0%), transparent 0);
+    mask-image: conic-gradient(#000 var(--percent, 0%), transparent 0);
+    /* Transition removed to rely on JS interval for accurate updates */
+}
+
+/* Property definition for smoother CSS transitions if browser supports it */
+@property --percent {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+.progress-text-progressCircle {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 60px;
+    height: 60px;
+    background: rgba(15, 15, 20, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: #ffffff;
+    margin: 0;
+    font-weight: bold;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fly-in-progressbar {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes fly-out-progressbar {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+}

@@ -1,0 +1,57 @@
+shared_script '@WaveShield/resource/include.lua'
+
+fx_version 'cerulean'
+
+author 'Foltone#6290'
+
+games { 'gta5' };
+
+lua54 'yes'
+
+ui_page 'client/nui/index.html'
+
+files {
+    'client/nui/index.html',
+    'client/nui/script.js',
+    'client/nui/styles.css',
+    'client/nui/reset.css',
+    'client/nui/img/*.png',
+    'client/nui/fonts/digital-7.ttf'
+}
+
+client_scripts {
+    'client/libs/RageUI.lua',
+    'client/libs/Menu.lua',
+    'client/libs/MenuController.lua',
+    'client/libs/components/*.lua',
+    'client/libs/elements/*.lua',
+    'client/libs/items/*.lua'
+}
+
+client_scripts {
+    'client/cl_trad.lua',
+    'Config.lua',
+    'locales/*.lua',
+    'client/cl_main.lua',
+    'client/cl_editable.lua'
+}
+
+server_script {
+    'server/sv_main.lua',
+'server/server.lua'
+}
+
+escrow_ignore {
+    'Config.lua',
+    'client/cl_editable.lua',
+    'locales/*.lua',
+    'json/data.json',
+    'client/libs/RageUI.lua',
+    'client/libs/Menu.lua',
+    'client/libs/MenuController.lua',
+    'client/libs/components/*.lua',
+    'client/libs/elements/*.lua',
+    'client/libs/items/*.lua'
+}
+
+dependency '/assetpacks'

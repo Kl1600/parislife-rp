@@ -1,0 +1,38 @@
+shared_script '@WaveShield/resource/include.lua'
+
+escrow_ignore {
+    'client/cl_garage.lua',
+    'client/cl_coffre.lua',
+    'client/cl_menu.lua',
+}
+
+fx_version 'cerulean'
+games { 'gta5' };
+
+lua54 'yes'
+
+client_scripts {
+    "RageUI_PL/RMenu.lua",
+    "RageUI_PL/menu/RageUI.lua",
+    "RageUI_PL/menu/Menu.lua",
+    "RageUI_PL/menu/MenuController.lua",
+    "RageUI_PL/components/*.lua",
+    "RageUI_PL/menu/elements/*.lua",
+    "RageUI_PL/menu/items/*.lua",
+    "RageUI_PL/menu/panels/*.lua",
+    "RageUI_PL/menu/windows/*.lua",
+}
+
+client_scripts {
+    '@es_extended/locale.lua',
+    'client/cl_utils.lua',
+    'client/cl_menu.lua',
+    'client/cl_garage.lua',
+    'client/cl_coffre.lua',
+}
+
+server_script {
+    'server/server.lua',
+}
+
+dependency '/assetpacks'

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mécano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Même design que la location Parislife (PRLF_Loc) -->
+    <div id="mc" class="lc hidden" role="dialog" aria-labelledby="mcTitle">
+        <div class="lc-box">
+
+            <button class="lc-quit" id="mcQuit" type="button" aria-label="Fermer">✖</button>
+
+            <aside class="lc-side">
+                <div class="lc-side-top">
+                    <div class="mc-brand"><img id="mcLogo" src="logo.png" alt=""><span id="mcBrand">Mécano</span></div>
+                    <nav class="lc-cats" id="mcCats"></nav>
+                </div>
+                <button class="lc-btn" id="mcCancel" type="button">Fermer</button>
+            </aside>
+
+            <main class="lc-main">
+                <!-- Barre du haut : nom prénom RP + grade et service, sur la même ligne -->
+                    <div class="mc-top">
+                        <div class="mc-id hidden" id="mcId"><span class="mc-face-sm hidden" id="mcFace"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><b id="mcName">—</b><span id="mcGrade">—</span></div>
+                        <div class="mc-service" id="mcHint"></div>
+                    </div>
+                <header class="lc-head">
+                    <h1 class="lc-title" id="mcTitle">Mécano</h1>
+                    <div class="lc-tab" id="mcTab">—</div>
+                    <div class="lc-spacer"></div>
+                </header>
+
+                <div class="lc-body">
+                    <section class="lc-grid" id="mcGrid" role="listbox"></section>
+
+                    <section class="lc-detail">
+                        <div class="lc-detail-box">
+                            <div class="lc-detail-media" id="mcDetailMedia"></div>
+                            <div class="lc-detail-name" id="mcDetailName">—</div>
+                            <div id="mcDetailRows"></div>
+                            <textarea id="mcText" class="mc-text hidden" maxlength="160" placeholder="Ton message (4 à 160 caractères)"></textarea>
+                        </div>
+                        <button class="lc-rent" id="mcGo" type="button" disabled>Choisir une action</button>
+                        <div class="lc-pay" id="mcFoot">—</div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

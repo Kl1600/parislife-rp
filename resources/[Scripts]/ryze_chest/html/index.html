@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Code du coffre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100vw; height: 100vh; background: transparent; overflow: hidden;
+        font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; user-select: none; }
+    button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+
+    /* Style « carte boutique » : noir transparent + bleu foncé */
+    :root {
+        --blue: #1d4fbf;
+        --blue-2: #0f2f7a;
+        --blue-light: #4f86ff;
+    }
+
+    .pin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-size: clamp(13px, 0.85vw, 20px); color: #ffffff; transition: opacity 0.2s ease; }
+    .pin.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+
+    .glass { width: 20em; padding: 1.4em 1.1em 1.1em; display: flex; flex-direction: column; align-items: stretch; gap: 0.9em;
+        background: rgba(0, 0, 0, 0.62); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0.5em;
+        box-shadow: 0 1.5em 4em rgba(0, 0, 0, 0.55);
+        animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(1em) scale(0.97); } to { opacity: 1; transform: none; } }
+    .glass.shake { animation: shake 0.35s ease; }
+    @keyframes shake { 20%, 60% { transform: translateX(-0.5em); } 40%, 80% { transform: translateX(0.5em); } }
+
+    /* Emblème en haut, comme les icônes de grade */
+    .top { display: flex; flex-direction: column; align-items: center; gap: 0.5em; text-align: center; }
+    .icon { width: 4.6em; height: 4.6em; display: flex; align-items: center; justify-content: center; }
+    .icon svg { width: 100%; height: 100%; filter: drop-shadow(0 0.4em 0.8em rgba(29, 79, 191, 0.55)); }
+    .top h2 { font-size: 1.2em; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
+    .top small { font-size: 0.78em; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
+
+    .display { height: 3.3em; display: flex; align-items: center; gap: 0.6em; padding: 0 0.5em 0 1em;
+        border-radius: 0.4em; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 0.25em solid var(--blue); }
+    .display.error { border-color: rgba(255, 80, 80, 0.7); border-left-color: #e33; }
+    .value { flex: 1; min-width: 0; font-size: 1.5em; font-weight: 800; letter-spacing: 0.25em; white-space: nowrap; overflow: hidden; }
+    .value .ph { font-size: 0.55em; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, 0.4); }
+    .eye { width: 2.2em; height: 2.2em; border-radius: 0.35em; background: rgba(255, 255, 255, 0.07); font-size: 1em; }
+    .eye:hover { background: rgba(79, 134, 255, 0.3); }
+
+    .pad { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 3.5em; gap: 0.4em; }
+    .key { height: 100%; font-size: 1.2em; font-weight: 700; border-radius: 0.4em;
+        background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.07) !important;
+        transition: background 0.1s, border-color 0.1s, transform 0.08s; }
+    .key:hover { background: rgba(29, 79, 191, 0.25); border-color: rgba(79, 134, 255, 0.5) !important; }
+    .key:active, .key.pressed { transform: scale(0.95); background: rgba(29, 79, 191, 0.5); }
+    .key.small { font-size: 0.85em; font-weight: 600; color: rgba(255, 255, 255, 0.75); }
+    .key.del:hover { background: rgba(255, 70, 70, 0.22); border-color: rgba(255, 90, 90, 0.5) !important; }
+
+    .actions { display: flex; flex-direction: column; gap: 0.45em; }
+    .btn { height: 3em; border-radius: 0.4em; font-weight: 800; font-size: 1.05em; display: flex; align-items: center; justify-content: center; gap: 0.5em; }
+    .btn.primary { color: #fff; background: linear-gradient(180deg, var(--blue) 0%, var(--blue-2) 100%);
+        box-shadow: 0 0.3em 1em rgba(29, 79, 191, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+    .btn.primary:hover { background: linear-gradient(180deg, #2a62e0 0%, #143c96 100%); }
+    .btn.primary svg { width: 1.1em; height: 1.1em; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .btn.ghost { height: 2.4em; font-size: 0.9em; font-weight: 600; color: rgba(255, 255, 255, 0.65); background: transparent; }
+    .btn.ghost:hover { color: #fff; }
+    .hint { text-align: center; font-size: 0.7em; color: rgba(255, 255, 255, 0.4); }
+</style>
+</head>
+<body>
+<div class="pin hidden" id="pin">
+    <div class="glass" id="glass">
+        <div class="top">
+            <div class="icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#0f2f7a"/></linearGradient></defs>
+                    <path d="M32 4 56 14v18c0 14-10 23-24 28C18 55 8 46 8 32V14z" fill="url(#g)" stroke="#4f86ff" stroke-width="2"/>
+                    <rect x="22" y="29" width="20" height="15" rx="2.5" fill="#0a1a44" stroke="#9dbcff" stroke-width="2"/>
+                    <path d="M26 29v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#9dbcff" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="32" cy="36" r="2.2" fill="#9dbcff"/>
+                </svg>
+            </div>
+            <h2 id="title">Code du coffre</h2>
+            <small id="subtitle">Entrez le code</small>
+        </div>
+
+        <div class="display" id="display">
+            <div class="value" id="value"></div>
+            <button class="eye" id="eye" type="button" title="Afficher / masquer">👁</button>
+        </div>
+
+        <div class="pad" id="pad">
+            <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+            <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+            <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+            <button class="key small" data-k="clear">Effacer</button><button class="key" data-k="0">0</button><button class="key small del" data-k="del">⌫</button>
+        </div>
+
+        <div class="actions">
+            <button class="btn primary" id="ok" type="button">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Valider
+            </button>
+            <button class="btn ghost" id="cancel" type="button">Annuler</button>
+        </div>
+        <div class="hint">Entrée pour valider · Échap pour annuler</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const pin = document.getElementById('pin');
+    const valueEl = document.getElementById('value');
+    let code = '', max = 20, visible = false, digitsOnly = false, minLen = 1;
+
+    function res() { return typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'ryze_chest'; }
+    function post(name, body) {
+        fetch(`https://${res()}/${name}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).catch(() => {});
+    }
+
+    function render() {
+        if (!code) { valueEl.innerHTML = '<span class="ph">Tapez le code…</span>'; return; }
+        valueEl.textContent = visible ? code : '•'.repeat(code.length);
+    }
+
+    function add(ch) {
+        if (code.length >= max) { shake(); return; }
+        code += ch;
+        document.getElementById('display').classList.remove('error');
+        render();
+    }
+
+    function shake() {
+        const g = document.getElementById('glass');
+        g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+        document.getElementById('display').classList.add('error');
+    }
+
+    function close() { pin.classList.add('hidden'); code = ''; render(); }
+    function submit() {
+        if (!code || code.length < minLen) { shake(); return; }
+        const c = code;
+        close();
+        post('pin_submit', { code: c });
+    }
+    function cancel() { if (pin.classList.contains('hidden')) return; close(); post('pin_cancel'); }
+
+    document.getElementById('pad').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-k]'); if (!b) return;
+        const k = b.dataset.k;
+        if (k === 'del') { code = code.slice(0, -1); render(); }
+        else if (k === 'clear') { code = ''; render(); }
+        else add(k);
+    });
+    document.getElementById('eye').addEventListener('click', () => { visible = !visible; render(); });
+    document.getElementById('ok').addEventListener('click', submit);
+    document.getElementById('cancel').addEventListener('click', cancel);
+
+    document.addEventListener('keydown', (e) => {
+        if (pin.classList.contains('hidden')) return;
+        if (e.key === 'Enter') { e.preventDefault(); submit(); return; }
+        if (e.key === 'Escape') { cancel(); return; }
+        if (e.key === 'Backspace') { code = code.slice(0, -1); render(); return; }
+        if (e.key.length === 1 && (digitsOnly ? /[0-9]/ : /[0-9A-Za-z]/).test(e.key)) {
+            add(e.key);
+            const btn = document.querySelector(`[data-k="${e.key}"]`);
+            if (btn) { btn.classList.add('pressed'); setTimeout(() => btn.classList.remove('pressed'), 100); }
+        }
+    });
+
+    window.addEventListener('message', (e) => {
+        const d = e.data;
+        if (!d || d.action !== 'pinOpen') return;
+        document.getElementById('title').textContent = d.title || 'Code du coffre';
+        document.getElementById('subtitle').textContent = d.subtitle || 'Entrez le code';
+        max = d.max || 20; code = ''; visible = false;
+        digitsOnly = d.digitsOnly === true; minLen = digitsOnly ? 4 : 1;
+        document.getElementById('display').classList.remove('error');
+        render();
+        pin.classList.remove('hidden');
+        const g = document.getElementById('glass'); g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
+        window.focus();
+    });
+    render();
+})();
+</script>
+</body>
+</html>

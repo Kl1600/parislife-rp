@@ -1,0 +1,186 @@
+/* =====================================================================
+   SOCIÉTÉ (farm) — reprend la banque (../bank/style.css), seuls les
+   éléments propres au farm sont ajoutés ici.
+   ===================================================================== */
+
+/* Lignes cliquables (joueurs) */
+.row.pick { cursor: pointer; transition: background .12s; text-align: left; }
+.row.pick:hover { background: var(--bg-60); }
+.row.pick.sel { background: var(--blue); }
+.row.pick.sel .ico { background: rgba(255, 255, 255, 0.18); }
+
+/* Icônes par type de point */
+.row .ico.havrest { background: var(--green-40); }
+.row .ico.transform { background: rgba(214, 160, 40, 0.45); }
+.row .ico.sell { background: var(--blue); }
+.row .tag { font-size: 1.1vh; color: var(--white-70); width: 10vh; text-align: center; }
+.row .dist { font-size: 1.15vh; color: var(--white-70); min-width: 7vh; text-align: right; }
+
+/* Annonces */
+.ann {
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    padding: 1.3vh 1.4vh;
+    text-align: left;
+    background: var(--bg);
+    border-radius: 3px;
+    transition: background .15s;
+}
+.ann:hover:not(:disabled) { background: var(--blue); }
+.ann:disabled { opacity: .45; cursor: default; }
+.ann .ico { width: 3.6vh; height: 3.6vh; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.ann .ico svg { width: 1.9vh; height: 1.9vh; }
+.ann .ico.green { background: var(--green-40); }
+.ann .ico.red { background: var(--red-40); }
+.ann .ico.blue { background: var(--blue); }
+.ann:hover:not(:disabled) .ico.blue { background: rgba(255, 255, 255, 0.18); }
+.ann div { display: flex; flex-direction: column; }
+.ann b { font-size: 1.35vh; font-weight: 500; }
+.ann small { font-size: 1.1vh; color: var(--white-70); }
+
+.ann-preview { display: flex; flex-direction: column; gap: 1.2vh; padding: 1.6vh; background: var(--bg); border-radius: 3px; }
+.ann-top { display: flex; align-items: center; gap: 1.2vh; }
+.ann-top img { height: 3.6vh; }
+.ann-top div { display: flex; flex-direction: column; }
+.ann-top b { font-size: 1.4vh; font-weight: 600; }
+.ann-top small { font-size: 1.05vh; color: var(--white-70); }
+.ann-msg { font-size: 1.25vh; line-height: 1.8vh; color: rgba(255, 255, 255, 0.85); white-space: pre-line; min-height: 5.4vh; }
+
+.cd-box { display: flex; flex-direction: column; gap: 0.8vh; margin-top: auto; }
+.cd-label { font-size: 1.2vh; color: var(--white-70); }
+.cd-bar { height: 0.6vh; background: var(--bg); border-radius: 0.3vh; overflow: hidden; }
+.cd-bar span { display: block; height: 100%; width: 100%; background: var(--green-60); transition: width 1s linear; }
+.cd-bar.wait span { background: var(--red-60); }
+
+/* Badge « En cours » de la mission */
+.badge.live { background: var(--green-60); padding: 0 0.8vh; }
+
+/* Accueil : boutons d'action sur toute la largeur */
+.actions-box .act { width: 100%; }
+.actions-box .act:disabled { opacity: .45; cursor: default; filter: none; }
+
+.form-col .act, .col > .act { margin-top: auto; }
+.act span { pointer-events: none; }
+
+/* Carte professionnelle : deux infos seulement, on laisse plus de place au nom */
+.bank-card .bc-bottom label { max-width: 13vh; }
+
+/* Croix bleue tout en haut à droite de la fenêtre + bouton Quitter en bleu foncé */
+.farm-win { position: relative; }
+.x-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: 3.2vh;
+    height: 3.2vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue);
+    border-radius: 0 0.5vh 0 0.5vh;
+    transition: background .15s;
+}
+.x-close svg { width: 1.5vh; height: 1.5vh; stroke-width: 2.4; }
+.x-close:hover { background: var(--blue-hover); }
+.side .side-quit { background: var(--blue); }
+.side .side-quit:hover { background: var(--blue-hover); }
+
+/* Société */
+.kv b.pos { color: var(--green); }
+.kv b.neg { color: var(--red); }
+#page-society .cards-box { gap: 1vh; }
+#page-society .actions-box .balance b { font-size: 2.2vh; font-weight: 600; }
+
+/* Employés */
+.st-sum { margin-left: auto; display: flex; gap: 1vh; }
+.st-sum div {
+    min-width: 13vh;
+    padding: 0.5vh 1.4vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--bg);
+    border-radius: 3px;
+}
+.st-sum small { font-size: 1.05vh; color: var(--white-70); }
+.st-sum b { font-size: 1.4vh; font-weight: 600; }
+.st-cols, #staffList .row { display: grid; grid-template-columns: 3.2vh 1fr 12vh 12vh 13vh; align-items: center; gap: 1.4vh; }
+.st-cols { padding: 0 2.2vh 0 1.6vh; font-size: 1.1vh; color: var(--white-70); flex-shrink: 0; }
+.st-cols span:first-child { grid-column: 1 / 3; padding-left: 0; }
+.st-cols span:not(:first-child), #staffList .num { text-align: right; }
+#staffList .num { font-size: 1.25vh; color: var(--white-70); white-space: nowrap; }
+#staffList .amount { min-width: 0; }
+#staffList .ico { font-weight: 600; font-size: 1.3vh; }
+#staffList .ico.gold { background: rgba(214, 170, 50, 0.55); }
+#staffList .ico.silver { background: rgba(190, 196, 205, 0.4); }
+#staffList .ico.bronze { background: rgba(176, 110, 60, 0.5); }
+#staffList .row.former { opacity: .6; }
+.dot { display: inline-block; width: 0.8vh; height: 0.8vh; border-radius: 50%; margin-right: 0.6vh; background: rgba(255, 255, 255, 0.25); vertical-align: middle; }
+.dot.on { background: var(--green); }
+#staffList .amount.zero { color: var(--white-50); }
+
+/* Pastille « En ligne » après le nom */
+.online {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5vh;
+    margin-left: 1vh;
+    padding: 0.2vh 0.8vh 0.2vh 0.7vh;
+    border-radius: 1vh;
+    background: rgba(43, 173, 110, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(43, 173, 110, 0.45);
+    color: #4fd08f;
+    font-size: 0.95vh;
+    font-weight: 600;
+    vertical-align: middle;
+}
+.online::before {
+    content: '';
+    width: 0.65vh;
+    height: 0.65vh;
+    border-radius: 50%;
+    background: #4fd08f;
+    box-shadow: 0 0 0.6vh #4fd08f;
+    animation: onlinePulse 1.8s ease-in-out infinite;
+}
+@keyframes onlinePulse { 50% { opacity: .35; } }
+
+/* Logo du métier à côté du badge métier / grade */
+.head-job { display: flex; align-items: center; gap: 1vh; }
+.hd-logo {
+    width: 5.6vh;
+    height: 5.6vh;
+    object-fit: cover;
+    border-radius: 2px;
+    background: var(--bg);
+}
+
+/* Prise de service */
+.side-bottom { display: flex; flex-direction: column; gap: 0.8vh; }
+.side .side-duty {
+    height: auto;
+    padding: 1vh 1.2vh;
+    align-items: center;
+    text-align: left;
+    background: var(--red-40);
+    box-shadow: inset 0 0 0 1px rgba(195, 49, 49, 0.55);
+    transition: background .15s, box-shadow .15s;
+}
+.side .side-duty:hover { background: var(--red-60); }
+.side .side-duty.on { background: rgba(43, 173, 110, 0.25); box-shadow: inset 0 0 0 1px rgba(43, 173, 110, 0.6); }
+.side .side-duty.on:hover { background: var(--green-40); }
+.side .side-duty span { display: flex; flex-direction: column; }
+.side .side-duty b { font-size: 1.3vh; font-weight: 600; }
+.side .side-duty small { font-size: 1vh; color: var(--white-70); }
+.side .side-duty.on svg { color: #4fd08f; }
+.side .side-duty:disabled { opacity: .6; cursor: default; }
+
+.duty-warn { display: flex; align-items: center; justify-content: space-between; gap: 1.4vh; flex-shrink: 0; }
+.duty-warn .ghost { flex-shrink: 0; }
+.btn:disabled, .act:disabled { opacity: .45; cursor: default; filter: none; }
+
+/* Connecté mais hors service */
+.online.idle { background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); color: var(--white-70); }
+.online.idle::before { background: var(--white-50); box-shadow: none; animation: none; }

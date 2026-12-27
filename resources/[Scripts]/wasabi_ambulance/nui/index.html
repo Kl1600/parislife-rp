@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- HearBeat -->
+    <script type="module" crossorigin src="./assets/index.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index.css">
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <div class="container" id="container">
+        <!-- Voile sombre / vignette rouge -->
+        <div class="ds-vignette"></div>
+
+        <!-- Logos service (conservés depuis l'ancien design) -->
+        <div class="ds-ems-status" id="ds-ems-status"></div>
+        <div class="ds-badges">
+            <img src="./css/SSP.png" class="ds-badge">
+            <img src="./css/BSPP.png" class="ds-badge">
+        </div>
+
+        <!-- ECG en haut -->
+        <div class="ds-ecg" id="ds-ecg-panel">
+            <div class="ds-ecg-header">
+                <span class="ds-ecg-tag">ECG</span>
+                <span class="ds-ecg-mode" id="ds-ecg-mode">—</span>
+            </div>
+            <svg viewBox="0 0 340 80" class="ds-ecg-svg">
+                <g id="ecg-scroll">
+                    <polyline class="ecg-wave" id="ecg-line" points="0,55 340,55"></polyline>
+                    <polyline class="ecg-wave" id="ecg-line2" points="340,55 680,55"></polyline>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Timer centré -->
+        <div class="ds-timer-block">
+            <div class="ds-timer-label" id="ds-timer-label">CRITIQUE</div>
+            <div class="ds-timer" id="ds-timer">05:00</div>
+        </div>
+
+        <!-- Titre principal -->
+        <div class="ds-headline">
+            <h1 class="ds-headline-status" id="ds-headline-status">Chargement...</h1>
+
+            <div class="ds-actions">
+                <button class="ds-action-btn call" id="ds-btn-call-ems">
+                    <span class="ds-btn-icon">🚑</span>
+                    <span id="ds-btn-call-ems-label">APPELER LES SECOURS</span>
+                </button>
+                <button class="ds-action-btn hospital" id="ds-btn-go-hospital" disabled>
+                    <span class="ds-btn-icon">🏥</span>
+                    ALLER À L'HÔPITAL
+                </button>
+            </div>
+
+            <div class="ds-death-info">
+                <div class="ds-death-line">Raison : <strong id="ds-death-reason">Inconnue</strong></div>
+                <div class="ds-death-line">Tueur (ID Session) : <strong id="ds-death-killer">Aucun</strong></div>
+            </div>
+
+            <div class="ds-report-warning">
+                Vous ne pouvez pas effectuer de report en étant mort.<br>
+                Si vous avez été victime d'un freekill, merci de vous mettre en BDA
+                avec un rec ainsi que l'ID du tueur.
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <!-- ParislifeRP : bulle « E » au-dessus du PNJ de l'hôpital (même style que la location) -->
+    <style>
+        .prlf-prompt {
+            position: fixed;
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px 8px 8px;
+            background: rgba(18, 18, 20, 0.72);
+            border-radius: 10px;
+            transform: translate(-50%, -100%);
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            pointer-events: none;
+            transition: opacity 0.12s ease;
+        }
+        .prlf-prompt.hidden { opacity: 0; }
+        .prlf-prompt .prlf-key {
+            min-width: 26px;
+            height: 26px;
+            padding: 0 6px;
+            background: #0f2463; /* ParislifeRP : même touche que la location */
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .prlf-prompt .prlf-text { color: #e9e9ea; font-size: 16px; font-weight: 500; letter-spacing: 0.2px; }
+    </style>
+    <div class="prlf-prompt hidden" id="prlfPrompt">
+        <div class="prlf-key" id="prlfPromptKey">E</div>
+        <div class="prlf-text" id="prlfPromptLabel">Vérifier sa santé</div>
+    </div>
+    <style>
+        /* ParislifeRP : accueil de l'hôpital — même verre fumé que la location / l'armurerie */
+        .prlf-hm {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            font-size: clamp(12px, 0.78vw, 20px);
+            color: #f2f3f5;
+            transition: opacity 0.25s ease;
+        }
+        .prlf-hm.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+        .prlf-hm * { box-sizing: border-box; }
+        .prlf-hm button { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; border: 0; }
+        .prlf-hm-glass {
+            width: 54em;
+            padding: 0.8em;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6em;
+            background: rgba(18, 20, 26, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.9em;
+            box-shadow: 0 1.5em 4em rgba(0, 0, 0, 0.45);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+            animation: prlfHmRise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        @keyframes prlfHmRise { from { opacity: 0; transform: translateY(1em) scale(0.98); } to { opacity: 1; transform: none; } }
+
+        .prlf-hm-top { display: flex; justify-content: space-between; gap: 0.6em; }
+        .prlf-hm-pill { display: inline-flex; align-items: center; gap: 0.6em; height: 2.6em; padding: 0 1.1em; font-weight: 600;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.55em; }
+        .prlf-hm-pill span { font-size: 1.2em; line-height: 1; }
+        .prlf-hm-x { width: 2.6em; height: 2.6em; display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.07) !important; border: 1px solid rgba(255,255,255,0.06) !important; border-radius: 0.55em; }
+        .prlf-hm-x svg { width: 1.2em; height: 1.2em; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+        .prlf-hm-x:hover { background: rgba(255, 90, 90, 0.25) !important; }
+
+        .prlf-hm-body { display: grid; grid-template-columns: 1fr 1.3fr; gap: 0.6em; }
+        .prlf-hm-card { display: flex; flex-direction: column; gap: 0.7em; padding: 1.1em;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.7em; }
+        .prlf-hm-head { display: flex; align-items: center; gap: 0.8em; }
+        .prlf-hm-icon { flex: 0 0 3em; height: 3em; display: flex; align-items: center; justify-content: center;
+            border-radius: 0.6em; background: rgba(59,140,255,0.2); font-size: 1.4em; }
+        .prlf-hm-icon.green { background: rgba(31,157,85,0.22); }
+        .prlf-hm-head h3 { margin: 0; font-size: 1.2em; font-weight: 700; }
+        .prlf-hm-head small { font-size: 0.85em; color: rgba(242,243,245,0.6); }
+        .prlf-hm-card p { margin: 0; font-size: 0.92em; line-height: 1.45; color: rgba(242,243,245,0.72); }
+
+        .prlf-hm-btn { height: 3.2em; margin-top: auto; border-radius: 0.55em; font-weight: 600;
+            background: #2f7bf5 !important; color: #fff !important; transition: background 0.15s; }
+        .prlf-hm-btn:hover { background: #4a8dff !important; }
+        .prlf-hm-btn.ghost { margin-top: 0; background: rgba(255,255,255,0.09) !important; border: 1px solid rgba(255,255,255,0.08) !important; }
+        .prlf-hm-btn.ghost:hover { background: rgba(255,255,255,0.15) !important; }
+
+        .prlf-hm-list { display: flex; flex-direction: column; gap: 0.4em; }
+        .prlf-hm-row { display: flex; align-items: center; gap: 0.8em; min-height: 3.6em; padding: 0.4em 0.5em 0.4em 1em;
+            border-radius: 0.55em; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.06); }
+        .prlf-hm-row .who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .prlf-hm-row .who b { font-size: 1.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .prlf-hm-row .who small { font-size: 0.8em; color: #ff8a8a; }
+        .prlf-hm-pay { height: 2.6em; padding: 0 1.1em; border-radius: 0.5em; font-weight: 600;
+            background: #1f9d55 !important; color: #fff !important; white-space: nowrap; transition: background 0.15s; }
+        .prlf-hm-pay:hover { background: #26b864 !important; }
+        .prlf-hm-empty { padding: 1.2em; text-align: center; font-size: 0.9em; line-height: 1.5; color: rgba(242,243,245,0.6);
+            border-radius: 0.55em; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.12); }
+
+        .prlf-hm-empty.ems { color: #ffd0d0; background: rgba(255, 90, 90, 0.1); border: 1px solid rgba(255, 90, 90, 0.35); }
+
+        .prlf-hm-info { display: flex; align-items: center; gap: 0.7em; padding: 0.75em 1em; font-size: 0.92em;
+            color: rgba(242,243,245,0.8); background: rgba(59,140,255,0.12); border: 1px solid rgba(59,140,255,0.25); border-radius: 0.55em; }
+    </style>
+    <div class="prlf-hm hidden" id="prlfHm">
+        <div class="prlf-hm-glass">
+            <div class="prlf-hm-top">
+                <div class="prlf-hm-pill"><span>🏥</span>Accueil de l'hôpital</div>
+                <button class="prlf-hm-x" data-hm-close type="button" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+
+            <div class="prlf-hm-body">
+                <div class="prlf-hm-card">
+                    <div class="prlf-hm-head">
+                        <div class="prlf-hm-icon">🩺</div>
+                        <div><h3>Me faire soigner</h3><small>Pour vous-même</small></div>
+                    </div>
+                    <p>Un médecin s'occupe de vous et vous remet sur pied.</p>
+                    <button class="prlf-hm-btn" id="prlfHmSelf" type="button">Me faire soigner</button>
+                </div>
+
+                <div class="prlf-hm-card">
+                    <div class="prlf-hm-head">
+                        <div class="prlf-hm-icon green">🚑</div>
+                        <div><h3>Frais d'hospitalisation</h3><small>Pour une personne inconsciente devant l'accueil</small></div>
+                    </div>
+                    <div class="prlf-hm-list" id="prlfHmPatients"></div>
+                </div>
+            </div>
+
+            <div class="prlf-hm-info">ℹ️ <span>Paiement possible uniquement si aucun ambulancier n'est en service. Le patient est réanimé sur place, avec des béquilles.</span></div>
+
+            <button class="prlf-hm-btn ghost" data-hm-close type="button">Fermer</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var hm = document.getElementById('prlfHm');
+            function res() { return (typeof GetParentResourceName === 'function') ? GetParentResourceName() : 'wasabi_ambulance'; }
+            function post(name, body) {
+                fetch('https://' + res() + '/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).catch(function () {});
+            }
+            function close(notify) {
+                if (hm.classList.contains('hidden')) return;
+                hm.classList.add('hidden');
+                if (notify) post('prlf_hospital_close');
+            }
+            hm.addEventListener('click', function (e) { if (e.target.closest('[data-hm-close]')) close(true); });
+            document.getElementById('prlfHmSelf').addEventListener('click', function () { hm.classList.add('hidden'); post('prlf_hospital_self'); });
+            var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+            document.getElementById('prlfHmPatients').addEventListener('click', function (e) {
+                var b = e.target.closest('[data-pay]');
+                if (!b) return;
+                hm.classList.add('hidden');
+                post('prlf_hospital_friend', { id: Number(b.getAttribute('data-pay')) });
+            });
+            document.addEventListener('keydown', function (e) {
+                if (hm.classList.contains('hidden')) return;
+                if (e.key === 'Escape') close(true);
+            });
+            window.addEventListener('message', function (e) {
+                var d = e.data;
+                if (!d || d.action !== 'prlfHospitalMenu') return;
+                var fmt = function (n) { return Number(n || 0).toLocaleString('fr-FR') + ' €'; };
+                document.getElementById('prlfHmSelf').textContent = d.selfPrice ? 'Me faire soigner · ' + fmt(d.selfPrice) : 'Me faire soigner';
+                var box = document.getElementById('prlfHmPatients');
+                var list = d.patients || [];
+                box.innerHTML = (d.emsOnline > 0)
+                    ? '<div class="prlf-hm-empty ems">🚑 Le CHU est en service (' + d.emsOnline + ' ambulancier' + (d.emsOnline > 1 ? 's' : '') + ').<br>Appelez un ambulancier pour prendre en charge la personne.</div>'
+                    : list.length
+                    ? list.map(function (p) {
+                        return '<div class="prlf-hm-row"><div class="who"><b>' + esc(p.name) + '</b><small>Inconscient · réanimation sur place</small></div>'
+                            + '<button class="prlf-hm-pay" data-pay="' + p.id + '" type="button">Payer · ' + fmt(d.friendPrice) + '</button></div>';
+                    }).join('')
+                    : '<div class="prlf-hm-empty">Aucune personne inconsciente devant l\'accueil (10 m).<br>Amenez-la devant le médecin pour payer ses frais.</div>';
+                hm.classList.remove('hidden');
+                var g = hm.querySelector('.prlf-hm-glass'); g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
+                window.focus();
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            // ParislifeRP : une bulle par id (accueil, pharmacie...) pour qu'elles ne se cachent pas entre elles
+            var tpl = document.getElementById('prlfPrompt');
+            var prompts = { checkin: tpl };
+            function getPrompt(id) {
+                id = id || 'checkin';
+                if (!prompts[id]) {
+                    var el = tpl.cloneNode(true);
+                    el.removeAttribute('id');
+                    el.classList.add('hidden');
+                    tpl.parentNode.appendChild(el);
+                    prompts[id] = el;
+                }
+                return prompts[id];
+            }
+            window.addEventListener('message', function (e) {
+                var d = e.data;
+                if (!d || d.action !== 'prlfPrompt') return;
+                var el = getPrompt(d.id);
+                if (!d.show) { el.classList.add('hidden'); return; }
+                el.querySelector('.prlf-key').textContent = d.key || 'E';
+                el.querySelector('.prlf-text').textContent = d.label || '';
+                el.style.left = (d.x * 100) + '%';
+                el.style.top = (d.y * 100) + '%';
+                el.classList.remove('hidden');
+            });
+        })();
+    </script>
+</body>
+
+</html>

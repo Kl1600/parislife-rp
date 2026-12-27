@@ -1,0 +1,18 @@
+Photos des véhicules du menu garage
+===================================
+Mets ici une image par véhicule, nommée avec le NOM DU MODÈLE (celui de config/garage.lua) :
+
+    flatbed.png
+    towtruck.png
+    ambulancemc5.png
+    cam7.png
+
+- format .png (fond transparent conseillé), environ 500 x 250 pixels
+- nom en minuscules, exactement comme dans « model = "..." »
+- le nom affiché marche aussi (label = "..."), à l'identique : « Paris.M - Remorque.png »
+
+Le menu cherche l'image dans cet ordre :
+  1. img = "..." dans la ligne du véhicule (config/garage.lua), si tu en as mis un
+  2. ce dossier : assets/vehicules/<modèle>.png, puis <nom affiché>.png
+  3. la photo officielle GTA (docs.fivem.net, véhicules de base uniquement)
+  4. l'image « En cours » (assets/en-cours.svg)

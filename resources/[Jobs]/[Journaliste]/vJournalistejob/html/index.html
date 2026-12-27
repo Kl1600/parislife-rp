@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Le Parisien</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="ad-card" class="hidden">
+
+        <div class="card-header">
+            <div class="brand">
+                <i class="fa-solid fa-feather-pointed"></i> LE PARISIEN
+            </div>
+            <div class="badge-live">
+                <span class="dot"></span> EN DIRECT
+            </div>
+        </div>
+
+        <div class="card-content">
+            <h1 id="display-title">Titre de l'annonce</h1>
+            <p id="display-message">Contenu du message...</p>
+        </div>
+
+        <div id="media-container" class="hidden">
+            <img id="display-img" src="" alt="Visuel">
+            <video id="display-video" src="" muted loop></video>
+        </div>
+
+        <div class="key-hint">
+            <i class="fa-regular fa-eye-slash"></i> Touche <b>H</b> pour masquer
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <div id="creator-modal" class="hidden">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-pen-nib"></i> Rédaction</h2>
+            <button id="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="modal-body">
+            <div class="input-group">
+                <label>Gros Titre</label>
+                <input type="text" id="input-title" placeholder="Ex: Inauguration..." maxlength="35">
+            </div>
+            <div class="input-group">
+                <label>Votre Article</label>
+                <textarea id="input-message" rows="3" placeholder="Contenu..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Média (URL)</label>
+                <div class="url-input-wrapper">
+                    <i class="fa-solid fa-link"></i>
+                    <input type="text" id="input-url" placeholder="https://...">
+                </div>
+            </div>
+            <div class="radio-group">
+                <label class="radio-box">
+                    <input type="radio" name="mediatype" value="image" checked>
+                    <span class="radio-card"><i class="fa-regular fa-image"></i> Photo</span>
+                </label>
+                <label class="radio-box">
+                    <input type="radio" name="mediatype" value="video">
+                    <span class="radio-card"><i class="fa-solid fa-film"></i> Vidéo</span>
+                </label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="btn-preview" class="btn btn-ghost">Prévisualiser</button>
+            <button id="btn-publish" class="btn btn-primary">Publier</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

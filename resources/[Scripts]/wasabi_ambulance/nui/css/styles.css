@@ -1,0 +1,257 @@
+:root {
+    --accent-r: 231;
+    --accent-g: 67;
+    --accent-b: 79;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    background: transparent;
+    cursor: default;
+}
+
+.container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    font-family: 'Inter', sans-serif;
+}
+
+.container.visible,
+.container[style*="flex"] {
+    display: block;
+}
+
+/* ============ Vignette sombre / rouge ============ */
+.ds-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 100% 80% at 0% 50%, rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse 100% 80% at 100% 50%, rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse 100% 60% at 50% 100%, rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.32) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(6,6,10,0.55) 0%, rgba(4,4,8,0.75) 100%);
+}
+
+/* ============ Logos service ============ */
+.ds-badges {
+    position: absolute;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+.ds-badge {
+    height: 46px;
+    width: auto;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+    opacity: 0.9;
+}
+
+/* ============ Timer ============ */
+.ds-timer-block {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+.ds-timer-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.ds-timer {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: rgb(var(--accent-r), var(--accent-g), var(--accent-b));
+    line-height: 1;
+    text-shadow: 0 0 32px rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.55);
+}
+
+/* ============ Titre central ============ */
+.ds-headline {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -46%);
+    text-align: center;
+    width: 96%;
+    max-width: none;
+}
+.ds-headline-status {
+    margin: 0;
+    font-size: clamp(20px, 3.6vw, 46px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 36px rgba(255,255,255,0.18), 0 2px 8px rgba(0,0,0,0.6);
+    line-height: 1.05;
+    white-space: nowrap;
+}
+.ds-ems-status {
+    position: absolute;
+    bottom: 210px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* ============ Boutons d'action ============ */
+.ds-actions {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    pointer-events: auto;
+}
+.ds-action-btn {
+    min-width: 220px;
+    padding: 16px 22px;
+    border-radius: 8px;
+    border: 1px solid rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.35);
+    background: linear-gradient(135deg, rgba(var(--accent-r), var(--accent-g), var(--accent-b), 1) 0%, rgba(20, 20, 24, 1) 130%);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 20px rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.ds-btn-icon { font-size: 15px; }
+.ds-action-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.5);
+    border-color: rgba(255,255,255,0.4);
+}
+.ds-action-btn:active:not(:disabled) { transform: translateY(1px); }
+.ds-action-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+    box-shadow: none;
+    transform: none !important;
+}
+.ds-action-btn.dispatched {
+    background: linear-gradient(135deg, #2ecc71 0%, #1e8a4d 100%);
+    border-color: rgba(46,204,113,0.4);
+    box-shadow: 0 4px 20px rgba(46,204,113,0.3);
+    cursor: default;
+}
+.ds-action-btn.dispatched:hover { transform: none; box-shadow: 0 4px 20px rgba(46,204,113,0.3); }
+
+/* ============ Raison / Tueur + avertissement report ============ */
+.ds-death-info {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.ds-death-line {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: rgb(var(--accent-r), var(--accent-g), var(--accent-b));
+}
+.ds-death-line strong {
+    color: #fff;
+    font-weight: 800;
+}
+
+.ds-report-warning {
+    pointer-events: auto;
+    margin: 14px auto 0;
+    max-width: 460px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.35);
+    background: rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.12);
+    color: rgba(255,255,255,0.85);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ============ ECG ============ */
+.ds-ecg {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.ds-ecg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.ds-ecg-tag {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: rgba(53,245,138,0.75);
+    text-transform: uppercase;
+}
+.ds-ecg-mode {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+}
+.ds-ecg-svg {
+    width: 100%;
+    height: 90px;
+    overflow: hidden;
+    display: block;
+    border-bottom: 1px solid rgba(53,245,138,0.18);
+}
+#ecg-scroll { animation: ecgScroll 2.6s linear infinite; }
+#ecg-scroll.paused { animation-play-state: paused; }
+@keyframes ecgScroll {
+    from { transform: translateX(0px); }
+    to { transform: translateX(-340px); }
+}
+.ecg-wave {
+    fill: none;
+    stroke: #35f58a;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgba(53,245,138,0.85));
+}
+.ecg-wave.flatline {
+    stroke: rgb(var(--accent-r), var(--accent-g), var(--accent-b));
+    filter: drop-shadow(0 0 6px rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.8));
+}

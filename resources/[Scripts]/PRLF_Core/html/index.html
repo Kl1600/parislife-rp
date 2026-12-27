@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Location</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ================= PROMPT « E » ================= -->
+    <div id="prompt" class="prompt hidden">
+        <div class="key" id="promptKey">E</div>
+        <div class="text" id="promptLabel">Location de Véhicules</div>
+    </div>
+
+    <!-- ================= MENU DE LOCATION (même design que la supérette) ================= -->
+    <div id="locMenu" class="lc hidden" role="dialog" aria-labelledby="lcTitle">
+        <div class="lc-box">
+            <button class="lc-quit" id="lcQuit" type="button" aria-label="Fermer">✖</button>
+
+            <aside class="lc-side">
+                <nav class="lc-cats" id="lcCats"></nav>
+                <button class="lc-btn" id="lcCancel" type="button">Fermer</button>
+            </aside>
+
+            <main class="lc-main">
+                <header class="lc-head">
+                    <h1 class="lc-title" id="lcTitle">Location</h1>
+                    <div class="lc-tab">Location</div>
+                    <div class="lc-spacer"></div>
+                    <div class="lc-hint">Le véhicule t'attend juste à côté</div>
+                </header>
+
+                <div class="lc-body">
+                    <section class="lc-grid" id="lcGrid" role="listbox"></section>
+
+                    <section class="lc-detail">
+                        <div class="lc-detail-box">
+                            <div class="lc-detail-media" id="lcDetailMedia"></div>
+                            <div class="lc-detail-name" id="lcDetailName">—</div>
+                            <div class="lc-detail-row"><span>Prix de la location</span><b id="lcDetailPrice">0 €</b></div>
+                            <div class="lc-detail-row"><span>Catégorie</span><b id="lcDetailCat">—</b></div>
+                        </div>
+                        <button class="lc-rent" id="lcRent" type="button">Louer</button>
+                        <div class="lc-pay">Paiement par carte</div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= ARMURERIE (module ammu) ================= -->
+    <div id="ammu" class="menu ammu hidden" role="dialog" aria-labelledby="amTitle">
+        <div class="glass am-glass">
+            <div class="topbar">
+                <div class="pill"><span class="emoji" aria-hidden="true">🔫</span><span id="amTitle">Ammunation</span><small id="amSub" class="am-sub"></small></div>
+                <button class="square close" id="amX" type="button" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+
+            <div class="am-body">
+                <nav class="am-cats" id="amCats" aria-label="Catégories"></nav>
+                <div class="am-items" id="amItems" role="listbox"></div>
+                <aside class="am-detail" id="amDetail"></aside>
+            </div>
+
+            <button id="amClose" class="am-close" type="button">Fermer</button>
+        </div>
+    </div>
+
+    <!-- ================= PÔLE EMPLOI (module pole) ================= -->
+    <div id="pole" class="pl hidden" role="dialog" aria-labelledby="plTitle">
+        <div class="pl-glass">
+            <div class="pl-top">
+                <div class="pl-pill"><span class="pl-emoji" aria-hidden="true">💼</span><span id="plTitle">Pôle Emploi</span></div>
+                <button class="pl-x" data-close type="button" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+
+            <div class="pl-current">
+                <div><small>Ton métier</small><b id="plJob">—</b></div>
+                <div><small>Cité / Groupe</small><b id="plJob2">—</b></div>
+            </div>
+
+            <div class="pl-section">MÉTIERS DISPONIBLES <span>sans candidature</span></div>
+            <div class="pl-jobs" id="plJobs"></div>
+
+            <div class="pl-section">DÉMISSIONNER</div>
+            <div class="pl-quits">
+                <button class="pl-quit" data-quit="1" type="button">Quitter mon métier</button>
+                <button class="pl-quit" data-quit="2" type="button">Quitter ma cité / mon groupe</button>
+            </div>
+
+            <button class="pl-btn ghost" data-close type="button">Fermer</button>
+        </div>
+    </div>
+
+    <!-- ================= BOUTIQUE (module boutique) ================= -->
+    <iframe id="boutiqueFrame" class="module-frame" src="boutique/index.html" title="Boutique"></iframe>
+
+    <!-- ================= COIFFEUR ET TATOUAGE (modules barber / tattoo) ================= -->
+    <iframe id="barberFrame" class="module-frame" src="barber/index.html" title="Coiffeur"></iframe>
+    <iframe id="tattooFrame" class="module-frame" src="tattoo/index.html" title="Salon de tatouage"></iframe>
+
+    <!-- ================= BANQUE (module bank) ================= -->
+    <iframe id="bankFrame" class="module-frame" src="bank/index.html" title="Banque"></iframe>
+
+    <!-- ================= SOCIÉTÉ / MÉTIERS DE FARM (module farm, même design que la banque) ================= -->
+    <iframe id="farmFrame" class="module-frame" src="farm/index.html" title="Société"></iframe>
+
+    <!-- ================= GARAGE DES MÉTIERS (design fb-garage) ================= -->
+    <iframe id="garageFrame" class="module-frame" src="garage/index.html" title="Garage"></iframe>
+
+    <!-- ================= TAZE : dashboard staff (données wolf-admin) ================= -->
+    <iframe id="staffdashFrame" class="module-frame" src="staffdash/index.html" title="TAZE"></iframe>
+
+    <!-- ================= LTD : tablette F6, fournisseur, historique (design tablette mécano) ================= -->
+    <iframe id="ltdFrame" class="module-frame" src="ltd/index.html" title="LTD"></iframe>
+
+    <script src="script.js"></script>
+</body>
+</html>

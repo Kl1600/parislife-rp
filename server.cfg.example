@@ -1,0 +1,173 @@
+# === PARISLIFE RP - server.cfg EXEMPLE ===
+# Copiez ce fichier en "server.cfg" et remplissez vos vraies valeurs
+
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+set net_tcpConnLimit 65535
+set mumble_maxClientsPerIP 1024
+set sv_requestParanoia 3
+sv_endpointPrivacy true
+
+set onesync_population true
+set mysql_connection_string "server=VOTRE_IP;uid=VOTRE_USER;database=VOTRE_BDD;password=VOTRE_MDP"
+set mysql_ui true
+set sv_enforceGameBuild 3095
+
+setr inventory:slots 51
+setr ox:locale fr
+
+sv_tebexSecret VOTRE_CLE_TEBEX
+
+set ryze_vip_discord_token "VOTRE_TOKEN_DISCORD"
+set prlf_wype_webhook "VOTRE_WEBHOOK"
+set prlf_discord_bot_token "VOTRE_TOKEN_DISCORD"
+set prlf_staffvocal_bot_token "VOTRE_TOKEN_DISCORD"
+set prlf_unban_token "VOTRE_TOKEN_DISCORD"
+set prlf_txadmin_url "http://VOTRE_IP:40120"
+
+set chat_showJoins 0
+set chat_showQuits 0
+
+## Ajouter des administrateurs système - Parislife RP
+add_ace resource.WaveShield command allow
+add_ace group.admin command allow
+add_ace group.admin command.quit deny
+add_ace group.mod "WaveShield.Bypass" allow
+add_ace group.admin "WaveShield.Bypass" allow
+add_ace group.admin "WaveShield.Commands" allow
+add_ace resource.ox_lib command.add_ace allow
+add_ace resource.ox_lib command.remove_ace allow
+add_ace resource.ox_lib command.add_principal allow
+add_ace resource.ox_lib command.remove_principal allow
+add_principal group.admin group.user
+add_ace resource.es_extended command.add_ace allow
+add_ace resource.es_extended command.add_principal allow
+add_ace resource.es_extended command.remove_principal allow
+add_ace resource.es_extended command.stop allow
+add_ace group.admin ls_image_placer.Admin allow
+add_unsafe_child_process_permission "WaveShield"
+add_unsafe_child_process_permission internal
+add_ace group.admin ox_target.admin allow
+add_ace group.mod ox_target.staff allow
+add_ace group.admin command.wypereset allow
+add_ace resource.PRLF_DiscordUnban command.waveshield allow
+
+set rateLimiter_stateBagFlood_rate 300
+set rateLimiter_stateBag_rate 300
+set rateLimiter_stateBag_burst 400
+set sv_kick_players_cnl_verbose 3
+set sv_heartbeatKick 0
+
+block_net_game_event "SCRIPT_WORLD_STATE_EVENT"
+
+## FiveM - Parislife RP
+ensure WaveShield
+ensure oxmysql
+ensure ox_lib
+ensure es_extended
+ensure chat
+ensure sessionmanager
+
+## Legacy - Parislife RP
+ensure ox_target
+ensure ox_inventory
+ensure cron
+ensure skinchanger
+ensure bulletin
+ensure instance
+ensure bob74_ipl
+ensure jsfour-idcard
+ensure esx_menu_default
+ensure esx_menu_dialog
+ensure esx_menu_list
+ensure esx_skin
+ensure esx_society
+
+## Divers - Parislife RP
+ensure wasabi_bridge
+ensure [Esx]
+ensure [Base]
+ensure [Secours]
+ensure [Stream]
+ensure [Voice]
+ensure [Hud]
+ensure [Map]
+ensure cfx-nteam-mrpd
+ensure prlf_mrpd_fix
+ensure cfx-nteam-mapdata
+ensure [Illegal]
+ensure [Scripts]
+ensure [Ox]
+ensure [Modding]
+ensure [eats]
+ensure [vehiculeboutique]
+ensure [vehicule]
+ensure [vetements]
+ensure [Razed-Mods]
+ensure [phone]
+ensure [tablet]
+ensure [feu]
+ensure PRLF_creator
+ensure drp-soundpack
+
+## Jobs - Parislife RP
+ensure vLivreurjob
+ensure vConcessjob
+ensure vAvocatjob
+ensure vTaxijob
+ensure vJournalistejob
+ensure vPrefetjob
+
+### Information du serveur - PARISLIFE RP ###
+sv_hostname "Parislife RP"
+sets sv_projectName "Mon Serveur FiveM"
+sets sv_projectDesc "Serveur heberge par HebergTonServ.com"
+
+### Paramètres du serveur - PARISLIFE RP ###
+set steam_webApiKey none
+sv_licenseKey "VOTRE_CLE_LICENCE"
+sv_maxclients 10
+sets banner_detail "https://i.imgur.com/QQo2UBQ.png"
+sets banner_connecting "https://i.imgur.com/QQo2UBQ.png"
+sets tags "fr, france, free access, paris, police, pompier, drogue, urgence, rp, economie, discord, cité, job, seriousrp, french, qc, belge, frrp, marseille, esx, panam, pompiers, freeaccess, list, cars, Economy, addons, optimisation, roleplay, import"
+sets locale "fr-FR"
+sets 🌐 "discord.gg/parislife"
+sets 🎊 "Des événements programmés chaque jour !"
+sets 👖 "Un large choix de tenues optimisées, adaptées aussi bien aux femmes qu'aux hommes."
+sets 🚗 "Une sélection de véhicules uniques, entièrement personnalisés pour une expérience différente."
+sets 🛒 "parisliferp.tebex.io"
+sets 🥰 "Rencontres, liens et histoires à vivre."
+sets 🦸 "Une équipe présente, réactive et à votre écoute."
+load_server_icon hallo.png
+sv_scriptHookAllowed 0
+setr inventory:weaponmismatch false
+
+## PMA VOICE ##
+setr voice_useNativeAudio true
+setr voice_use2dAudio false
+setr voice_use3dAudio false
+setr voice_useSendingRangeOnly true
+setr voice_enableUi 1
+setr voice_enableProximityCycle 1
+setr voice_defaultCycle 'F11'
+setr voice_defaultVolume 0.3
+setr voice_defaultVoiceMode 2
+setr voice_defaultRadioVolume 30
+setr voice_defaultPhoneVolume 60
+setr voice_enableRadios 1
+setr voice_enablePhones 1
+setr voice_enableSubmix 1
+setr voice_syncData 1
+setr voice_enableRadioAnim 1
+setr voice_defaultRadio 'LMENU'
+setr voice_refreshRate 200
+
+setr sv_enforceStreaming true
+setr sv_maxStreamedEntities 2048
+
+set prlf_webhook_disconnect "VOTRE_WEBHOOK"
+set prlf_webhook_jobs "VOTRE_WEBHOOK"
+set prlf_webhook_twt "VOTRE_WEBHOOK"
+set prlf_webhook_kidnapping "VOTRE_WEBHOOK"
+set prlf_webhook_atmrobbery "VOTRE_WEBHOOK"
+set prlf_webhook_ltdrobbery "VOTRE_WEBHOOK"

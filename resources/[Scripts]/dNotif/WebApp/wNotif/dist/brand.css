@@ -1,0 +1,84 @@
+/* Notification « Parislife RP » (ajout dNotif) */
+#brandNotifContainer {
+    position: fixed;
+    left: 1.9rem;
+    bottom: 13.4rem;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    pointer-events: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.brandNotif {
+    width: 270px;
+    background: rgba(10, 12, 20, 0.82);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    animation: brandIn 0.35s ease-out;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.brandNotif.out {
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+@keyframes brandIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.brandNotifTimer {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.brandNotifTimerBar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #0a2d9c, #1f4fd6);
+    transition-property: width;
+    transition-timing-function: linear;
+}
+
+.brandNotifBody {
+    padding: 9px 12px 11px;
+}
+
+.brandNotifHeader {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+}
+
+.brandNotifLogo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brandNotifTitle {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.brandNotifSubtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.brandNotifText {
+    color: #fff;
+    font-size: 12.5px;
+    line-height: 1.35;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    word-wrap: break-word;
+}

@@ -1,0 +1,189 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: Poppins, Arial, sans-serif; }
+
+/* bulle « E Zone AFK » (même design que PRLF_Core) */
+.prompt {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    background: rgba(18, 18, 20, 0.72);
+    border-radius: 10px;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.12s ease;
+}
+
+.prompt.hidden { opacity: 0; }
+
+.key {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    background: #0f2463;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text {
+    color: #e9e9ea;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+
+/* =================== Zone AFK : design des menus farm (F6) =================== */
+:root {
+    --blue: #0f2463;
+    --bg: rgba(2, 2, 2, 0.4);
+    --bg-60: rgba(2, 2, 2, 0.6);
+    --green: rgb(43, 173, 110);
+    --white-70: rgba(255, 255, 255, 0.7);
+    --white-50: rgba(255, 255, 255, 0.5);
+}
+.afk-hud { position: fixed; right: 2vh; top: 50%; transform: translateY(-50%); width: 30vh; z-index: 9999; overflow: visible;
+    background: var(--bg); border-radius: .5vh; color: #fff; font-family: Poppins, sans-serif;
+    display: flex; flex-direction: column; }
+.afk-hud.hidden { display: none; }
+.afk-head { display: flex; align-items: center; gap: 1vh; height: 4.6vh; padding: 0 1.6vh; background: var(--blue); font-size: 1.45vh; }
+.afk-head b { font-weight: 600; }
+.afk-dot { width: .8vh; height: .8vh; border-radius: 50%; background: var(--green); box-shadow: 0 0 .8vh var(--green); animation: afkPulse 1.8s ease-in-out infinite; }
+@keyframes afkPulse { 50% { opacity: .35; } }
+.afk-time { margin-left: auto; font-size: 1.2vh; color: var(--white-70); }
+.afk-mult, .afk-bar, .afk-sub, .afk-grid, .afk-foot { margin: 0 1.6vh; }
+.afk-mult { display: flex; align-items: baseline; justify-content: space-between; margin-top: 1.4vh; padding: 1.2vh 1.4vh; border-radius: .5vh; background: var(--bg); }
+.afk-mult span { font-size: 1.15vh; color: var(--white-70); }
+.afk-mult b { font-size: 2.8vh; font-weight: 700; color: var(--green); }
+.afk-bar { margin-top: 1vh; height: .6vh; border-radius: .3vh; background: var(--bg-60); overflow: hidden; }
+.afk-bar span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .6s; }
+.afk-sub { margin-top: .6vh; font-size: 1.05vh; color: var(--white-70); }
+.afk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8vh; margin-top: 1.2vh; }
+.afk-grid > div { padding: 1.1vh 1.2vh; border-radius: .5vh; background: var(--bg); display: flex; flex-direction: column; gap: .35vh; }
+.afk-grid small { font-size: 1.05vh; color: var(--white-70); }
+.afk-grid b { font-size: 1.75vh; font-weight: 600; }
+.afk-grid b.money { color: var(--green); }
+.afk-grid i { font-style: normal; font-size: .95vh; color: var(--white-50); }
+.afk-foot { margin-top: 1.2vh; margin-bottom: 1.4vh; font-size: 1vh; color: var(--white-50); text-align: center; }
+.afk-foot.cap { color: #ff8a8a; }
+.afk-paid { position: absolute; top: -4vh; right: 0; padding: .5vh 1.2vh; border-radius: .5vh; background: var(--green);
+    font-weight: 700; font-size: 1.35vh; animation: afkPaid 3s ease forwards; }
+.afk-paid.hidden { display: none; }
+@keyframes afkPaid { 0% { opacity: 0; transform: translateY(-.6vh); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-.6vh); } }
+.afk-head { border-radius: .5vh .5vh 0 0; }
+
+/* montant au-dessus de la tête : même design que la bulle « E Zone AFK » */
+#afkTags { position: fixed; inset: 0; pointer-events: none; }
+.afk-tag { position: absolute; transform: translate(-50%, -100%); display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px 6px 6px; border-radius: 10px; background: rgba(18, 18, 20, 0.72); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    white-space: nowrap; font-family: Poppins, Arial, sans-serif; }
+.afk-tag .m { min-width: 26px; height: 24px; padding: 0 7px; border-radius: 5px; background: #0f2463; color: #fff;
+    font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.afk-tag .v { color: rgb(79, 208, 143); font-weight: 700; font-size: 15px; letter-spacing: .2px; }
+
+.afk-tag { padding: 6px 12px 6px 8px; gap: 6px; }
+.afk-tag .e { font-size: 17px; line-height: 1; }
+
+/* étiquette 🤑 en bleu foncé Parislife */
+.afk-tag { background: #0f2463; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
+.afk-tag .v { color: #ffffff; }
+
+/* en-tête : logo Parislife à la place du point vert */
+.afk-logo { width: 2.6vh; height: 2.6vh; object-fit: contain; filter: drop-shadow(0 0 .3vh rgba(0,0,0,.5)); }
+.afk-mult { align-items: center; }
+.afk-mult > div { display: flex; flex-direction: column; gap: .3vh; }
+.afk-mult small { font-size: 1.05vh; color: var(--green); font-weight: 600; }
+.afk-grid { grid-template-columns: 1fr 1fr; }
+.afk-lines { margin: 1.1vh 1.6vh 0; padding: .9vh 1.2vh; border-radius: .5vh; background: var(--bg); display: flex; flex-direction: column; gap: .5vh; }
+.afk-lines div { display: flex; justify-content: space-between; font-size: 1.05vh; }
+.afk-lines span { color: var(--white-70); }
+.afk-lines b { font-weight: 600; }
+.afk-logo { width: 3.4vh; height: 3.4vh; margin-left: -.4vh; }
+
+/* =================== Classement de la semaine (même design) =================== */
+.afk-board { right: auto; left: 2vh; width: 36vh; }
+.board-sub { margin-top: 1.1vh; }
+.board-rewards { display: flex; gap: .6vh; margin: .9vh 1.6vh 0; }
+.board-rewards div { flex: 1; padding: .7vh .4vh; border-radius: .5vh; background: var(--bg); text-align: center; font-size: 1.05vh; }
+.board-rewards b { display: block; font-size: 1.45vh; color: #f3c646; font-weight: 700; margin-top: .2vh; }
+.board-cols { display: grid; grid-template-columns: 3.4vh 1fr 7vh 7.6vh; gap: .8vh; margin: 1.1vh 1.6vh .4vh; padding: 0 1vh; font-size: 1vh; color: var(--white-50); }
+.board-cols span:nth-child(3), .board-cols span:nth-child(4) { text-align: right; }
+.board-list { display: flex; flex-direction: column; gap: .45vh; margin: 0 1.6vh; }
+.board-row { display: grid; grid-template-columns: 3.4vh 1fr 7vh 7.6vh; gap: .8vh; align-items: center; padding: .75vh 1vh; border-radius: .5vh; background: var(--bg); font-size: 1.2vh; }
+.board-row .r { font-weight: 700; color: var(--white-70); text-align: center; }
+.board-row .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.board-row .n small { display: inline-block; margin-left: .5vh; padding: .1vh .5vh; border-radius: .3vh; background: rgba(243,198,70,.18); color: #f3c646; font-size: .9vh; font-weight: 700; }
+.board-row .t { text-align: right; color: var(--white-70); }
+.board-row .e { text-align: right; color: var(--green); font-weight: 600; }
+.board-row.top1 { background: linear-gradient(90deg, rgba(243,198,70,.22), var(--bg)); }
+.board-row.top2 { background: linear-gradient(90deg, rgba(200,205,215,.18), var(--bg)); }
+.board-row.top3 { background: linear-gradient(90deg, rgba(205,127,50,.2), var(--bg)); }
+.board-row.top1 .r, .board-row.top2 .r, .board-row.top3 .r { font-size: 1.6vh; }
+.board-row.mine { box-shadow: inset 0 0 0 1px rgba(143,176,255,.55); }
+.board-empty { padding: 1.2vh; text-align: center; font-size: 1.1vh; color: var(--white-50); border-radius: .5vh; background: var(--bg); }
+.board-me { margin: 1vh 1.6vh 1.4vh; padding: .9vh 1.2vh; border-radius: .5vh; background: var(--blue); font-size: 1.15vh; display: flex; justify-content: space-between; }
+.board-me b { font-weight: 700; }
+.afk-board { width: 38vh; }
+
+/* pièce GoldCoins (remplace « GC ») */
+.gc-ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; margin-left: .25em;
+    background: url('data:image/png;base64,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') center/contain no-repeat; }
+
+/* =================== « Ne pars pas ! » =================== */
+.afk-quit { position: fixed; top: 4vh; left: 50%; transform: translateX(-50%); width: 64vh; z-index: 10000; color: #fff;
+    font-family: Poppins, sans-serif; border-radius: .8vh; overflow: hidden; background: rgba(8, 12, 26, .94);
+    box-shadow: 0 1.5vh 5vh rgba(0,0,0,.6), 0 0 0 1px rgba(143,176,255,.25); animation: qIn .35s ease; }
+.afk-quit.hidden, .afk-offer.hidden { display: none; }
+@keyframes qIn { from { opacity: 0; transform: translate(-50%, -2vh); } to { opacity: 1; transform: translate(-50%, 0); } }
+.q-head { display: flex; align-items: center; gap: 1.2vh; padding: 1.4vh 2vh; background: #0f2463; font-size: 2vh; }
+.q-head img { width: 4vh; height: 4vh; object-fit: contain; }
+.q-head b { font-weight: 700; }
+.q-body { padding: 2vh 2.4vh 2.2vh; text-align: center; }
+.q-big { font-size: 2.1vh; font-weight: 600; color: rgba(255,255,255,.85); }
+.q-big span { color: #fff; font-weight: 800; background: #d61f2c; padding: .1vh .8vh; border-radius: .4vh; }
+.q-amount { margin-top: .8vh; font-size: 7.4vh; font-weight: 800; line-height: 1; color: #4fd08f; text-shadow: 0 0 3vh rgba(79,208,143,.45); }
+.q-sub { margin-top: .6vh; font-size: 1.8vh; color: rgba(255,255,255,.8); }
+.q-grid { margin-top: 2vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1vh; }
+.q-grid div { padding: 1.2vh 1vh; border-radius: .6vh; background: rgba(255,255,255,.06); }
+.q-grid small { display: block; font-size: 1.15vh; color: rgba(255,255,255,.65); }
+.q-grid b { display: block; margin-top: .4vh; font-size: 1.8vh; font-weight: 700; }
+.q-how { margin-top: 2vh; font-size: 1.5vh; color: rgba(255,255,255,.85); }
+.k { display: inline-flex; align-items: center; justify-content: center; min-width: 2.6vh; height: 2.6vh; padding: 0 .6vh; margin: 0 .3vh;
+    border-radius: .4vh; background: #0f2463; color: #fff; font-weight: 800; font-size: 1.4vh; vertical-align: middle; }
+.afk-offer { position: fixed; bottom: 14vh; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; align-items: center; gap: 1.2vh;
+    padding: 1.2vh 2vh 1.2vh 1.2vh; border-radius: .8vh; background: rgba(8, 12, 26, .92); color: #fff; font-family: Poppins, sans-serif;
+    box-shadow: 0 1vh 3vh rgba(0,0,0,.5), 0 0 0 1px rgba(143,176,255,.25); animation: qPulse 1.6s ease-in-out infinite; }
+.afk-offer .k { min-width: 4vh; height: 4vh; font-size: 2vh; margin: 0; }
+.afk-offer b { display: block; font-size: 1.8vh; }
+.afk-offer small { font-size: 1.2vh; color: #4fd08f; font-weight: 600; }
+@keyframes qPulse { 50% { box-shadow: 0 1vh 3vh rgba(0,0,0,.5), 0 0 0 .3vh rgba(79,208,143,.55); } }
+/* plus compact : l'écran « Retourner sous Windows » du jeu a son titre au milieu */
+.afk-quit { top: 2.4vh; width: 66vh; }
+.q-head { padding: 1vh 1.8vh; font-size: 1.8vh; }
+.q-head img { width: 3.2vh; height: 3.2vh; }
+.q-body { padding: 1.3vh 2vh 1.4vh; }
+.q-big { font-size: 1.8vh; }
+.q-amount { margin-top: .5vh; font-size: 5.6vh; }
+.q-sub { margin-top: .3vh; font-size: 1.5vh; }
+.q-grid { margin-top: 1.2vh; gap: .8vh; }
+.q-grid div { padding: .8vh .8vh; }
+.q-grid b { font-size: 1.55vh; margin-top: .2vh; }
+.q-how { margin-top: 1.2vh; font-size: 1.35vh; }
+
+/* plus de tableau à gauche : le classement est sur l'écran géant */
+#afkBoard { display: none !important; }
+
+/* « Ne pars pas ! » : même design que les autres menus (noir transparent + en-tête bleu foncé) */
+.afk-quit { background: rgba(2, 2, 2, 0.4); border-radius: .5vh; box-shadow: none; }
+.q-head { background: #0f2463; }
+.q-grid div { background: rgba(2, 2, 2, 0.4); border-radius: .5vh; }
+.afk-offer { background: rgba(2, 2, 2, 0.4); border-radius: .5vh; box-shadow: none; animation: none; }
+.afk-offer small { color: rgb(43, 173, 110); }
+.q-amount { color: rgb(43, 173, 110); text-shadow: none; }

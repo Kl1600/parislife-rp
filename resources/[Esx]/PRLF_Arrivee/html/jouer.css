@@ -1,0 +1,47 @@
+/* ParislifeRP : écran « Jouer » (verre sombre, détails bleu foncé) */
+#jouer { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+#jouer.on { display: flex; }
+#jouer .j-box { width: 430px; padding: 34px 34px 28px; border-radius: 14px; color: #f2f4f8;
+  background: rgba(10, 13, 22, .78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5); animation: jpop .35s ease-out; }
+@keyframes jpop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+#jouer .j-logo { display: block; width: 74px; height: 74px; object-fit: contain; margin: 0 auto 10px; }
+#jouer .j-title { text-align: center; font-size: 17px; font-weight: 600; margin: 0 0 18px; }
+#jouer .j-title b { color: #6f93ff; font-weight: 700; letter-spacing: .5px; }
+#jouer .j-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 10px;
+  background: rgba(30, 58, 138, .28); border: 1px solid #1e3a8a; }
+#jouer .j-avatar { width: 54px; height: 54px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #1d3c94, #0f2463) center / cover no-repeat; background-size: cover; font-size: 21px; font-weight: 700; color: #fff; }
+#jouer .j-name { font-size: 21px; font-weight: 700; line-height: 1.15; }
+#jouer .j-acc { font-size: 11.5px; color: rgba(235, 238, 245, .6); margin-top: 3px; }
+#jouer .j-online { display: flex; align-items: center; gap: 9px; margin: 22px 2px 12px; font-size: 13px; color: rgba(235, 238, 245, .85); }
+#jouer .j-dot { width: 10px; height: 10px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+#jouer .j-play { margin-top: 22px; width: 100%; padding: 15px; border: 1px solid #2f5fd0; border-radius: 10px; cursor: pointer;
+  background: linear-gradient(180deg, #2a55c4, #163180); color: #fff; font-family: inherit; font-size: 20px; font-weight: 700; letter-spacing: .5px;
+  transition: transform .12s, filter .12s; }
+#jouer .j-play:hover { filter: brightness(1.12); transform: translateY(-1px); }
+#jouer .j-play:active { transform: none; }
+#jouer .j-info { margin-top: 16px; font-size: 12.5px; color: rgba(235, 238, 245, .7); line-height: 1.9; }
+#jouer .j-info b { color: #f2f4f8; font-weight: 600; }
+/* survol bien visible : le bouton s'éclaire, grossit un peu et une flèche apparaît */
+#jouer .j-play { position: relative; overflow: hidden; transition: transform .15s, box-shadow .15s, background .15s, border-color .15s; }
+#jouer .j-play::after { content: '›'; position: absolute; right: 22px; top: 50%; transform: translate(-8px, -54%); opacity: 0;
+  font-size: 30px; font-weight: 400; transition: opacity .15s, transform .15s; }
+#jouer .j-play:hover { background: linear-gradient(180deg, #3b6ff0, #1f45b0); border-color: #6f93ff; transform: scale(1.025);
+  box-shadow: 0 0 0 3px rgba(111, 147, 255, .25), 0 8px 24px rgba(47, 95, 208, .45); filter: none; }
+#jouer .j-play:hover::after { opacity: 1; transform: translate(0, -54%); }
+#jouer .j-play:active { transform: scale(.99); }
+/* « PARISLIFE RP » en bleu foncé Parislife (léger halo pour rester lisible sur le fond sombre) */
+#jouer .j-title b { color: #1f45b0; text-shadow: 0 0 10px rgba(47, 95, 208, .55); }
+/* le body de PRLF_Arrivee bloque la souris (pointer-events: none) : l'écran « Jouer » la réactive */
+#jouer.on { pointer-events: auto; z-index: 10000; }
+#jouer .j-play { pointer-events: auto; cursor: pointer; }
+
+/* petite phrase de fidélité en bas */
+#jouer .j-phrase { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid rgba(30, 58, 138, .6);
+  text-align: center; font-size: 13px; font-style: italic; color: rgba(235, 238, 245, .85); line-height: 1.5; }
+#jouer .j-logo { width: 110px; height: 110px; margin-bottom: 6px; }
+/* pas de flèche sur le bouton Jouer */
+#jouer .j-play::after { content: none; display: none; }
+/* carte du joueur sans fond ni contour : juste la photo et les textes */
+#jouer .j-card { background: none; border: none; padding: 4px 0; }

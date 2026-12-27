@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Blanchiment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" class="hidden">
+  <div class="panel">
+
+    <!-- ÉTAT : Accueil -->
+    <div id="view-home" class="view">
+      <div class="panel-header">
+        <span class="dot"></span>
+        <h1>Blanchiment d'argent</h1>
+        <button id="btn-close" class="close-btn">✕</button>
+      </div>
+
+      <p class="panel-description">
+        Faites disparaître votre argent sale ici, sans laisser de trace bancaire.
+      </p>
+
+      <div class="danger-banner">
+        <span class="danger-icon">☠️</span>
+        <span>
+          <strong>Zone de non-droit.</strong> Le kill est autorisé à l'extérieur du point,
+          et n'importe qui peut se faire voler ici. Vous entrez à vos risques.
+        </span>
+      </div>
+
+      <div class="panel-body">
+        <div class="balance-info">
+          Solde disponible : <span id="balance-amount">0 €</span>
+        </div>
+
+        <div class="money-row">
+          <div class="money-card dirty">
+            <span class="money-label">Argent sale</span>
+            <span id="dirty-amount" class="money-value">0 €</span>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="money-card clean">
+            <span class="money-label">Argent propre</span>
+            <span id="clean-amount" class="money-value">0 €</span>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <input type="range" id="amount-slider" min="0" max="0" step="1000" value="0" />
+          <div class="slider-labels">
+            <span id="slider-min">0 €</span>
+            <span id="slider-max">0 €</span>
+          </div>
+        </div>
+
+        <div class="cut-info">
+          <span id="cut-percent">0%</span> prélevés au passage
+        </div>
+
+        <div id="required-warning" class="warning hidden">
+          Il faut au moins <span id="required-amount">0 €</span> d'argent sale pour blanchir ici.
+        </div>
+
+        <button id="btn-start" class="btn-primary">
+          <span class="icon">💵</span>
+          Lancer le blanchiment
+        </button>
+      </div>
+    </div>
+
+    <!-- ÉTAT : Traitement en cours -->
+    <div id="view-processing" class="view hidden">
+      <div class="panel-header">
+        <span class="dot processing"></span>
+        <h1>Blanchiment en cours</h1>
+      </div>
+
+      <div class="panel-body processing-body">
+        <div class="cash-stack">
+          <div class="bill b1">💵</div>
+          <div class="bill b2">💵</div>
+          <div class="bill b3">💵</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <p id="processing-label" class="processing-label">Transfert des fonds...</p>
+      </div>
+    </div>
+
+    <!-- ÉTAT : Résultat -->
+    <div id="view-result" class="view hidden">
+      <div class="panel-header">
+        <span id="result-dot" class="dot success"></span>
+        <h1 id="result-title">Blanchiment réussi</h1>
+      </div>
+
+      <div class="panel-body">
+        <div id="result-icon" class="result-icon">✅</div>
+        <p id="result-message" class="result-message">Vous avez reçu votre argent propre.</p>
+        <button id="btn-close-result" class="btn-primary">Fermer</button>
+      </div>
+    </div>
+
+    <!-- ÉTAT : Contrôle policier -->
+    <div id="view-police" class="view hidden">
+      <div class="panel-header">
+        <span class="dot police"></span>
+        <h1>Contrôle policier</h1>
+        <button id="btn-close-police" class="close-btn">✕</button>
+      </div>
+
+      <p class="panel-description">
+        Point identifié : <strong id="police-point-label">Point de blanchiment</strong>
+      </p>
+
+      <div class="panel-body">
+        <div class="danger-banner police-banner">
+          <span class="danger-icon">🚔</span>
+          <span>
+            Démanteler ce point le rendra inaccessible pendant
+            <strong id="police-duration">5h</strong>. Cette action est irréversible.
+            Opération autorisée uniquement à partir de <strong>20h</strong> (heure de Paris).
+          </span>
+        </div>
+
+        <div class="police-count-info">
+          <span id="police-count-text">Policiers en ligne : 0 / 10</span>
+        </div>
+
+        <div class="police-actions">
+          <button id="btn-cancel-dismantle" class="btn-secondary">Annuler</button>
+          <button id="btn-confirm-dismantle" class="btn-danger">
+            <span class="icon">🚨</span>
+            Démanteler le point
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉTAT : Démantèlement en cours -->
+    <div id="view-police-processing" class="view hidden">
+      <div class="panel-header">
+        <span class="dot police"></span>
+        <h1>Opération en cours</h1>
+      </div>
+
+      <div class="panel-body processing-body">
+        <div class="cash-stack">
+          <div class="bill b1">🚔</div>
+          <div class="bill b2">🚨</div>
+          <div class="bill b3">🚔</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="police-progress-fill" class="progress-fill police-progress-fill"></div>
+        </div>
+
+        <p id="police-processing-label" class="processing-label">Sécurisation de la zone...</p>
+      </div>
+    </div>
+
+    <!-- ÉTAT : Résultat policier -->
+    <div id="view-police-result" class="view hidden">
+      <div class="panel-header">
+        <span id="police-result-dot" class="dot success"></span>
+        <h1 id="police-result-title">Point démantelé</h1>
+      </div>
+
+      <div class="panel-body">
+        <div id="police-result-icon" class="result-icon">🚧</div>
+        <p id="police-result-message" class="result-message">Ce point est désormais inaccessible.</p>
+        <button id="btn-close-police-result" class="btn-primary">Fermer</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

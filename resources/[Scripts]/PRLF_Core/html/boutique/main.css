@@ -1,0 +1,3313 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@font-face {
+  font-family: "AkrobatBlack";
+  src: url(./font/Akrobat-Black.otf);
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "AkrobatBold";
+  src: url(./font/Akrobat-Bold.otf);
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "AkrobatSBold";
+  src: url(./font/Akrobat-SemiBold.otf);
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+  outline: none;
+}
+
+*:focus,
+*:active {
+  outline: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+}
+
+/* ==================== LAYOUT PRINCIPAL ==================== */
+
+.menuBox {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  width: 77.0833vw;
+  height: 75.6%;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(58, 160, 255, 0.08) 0%, rgba(0, 0, 0, 0) 55%),
+    radial-gradient(67.13% 67.13% at 50% 50%, rgba(21, 21, 21, 0.97) 0%, #090909 100%);
+  border-radius: 0.9375vw;
+  border: 0.0521vw solid rgba(255, 255, 255, 0.06);
+}
+
+.bgeffect {
+  display: none;
+}
+
+/* ==================== SIDEBAR ==================== */
+
+.sidebar {
+  z-index: 2;
+  width: 15.625vw;
+  min-width: 15.625vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;
+  padding: 1.5625vw 1.0417vw;
+  background: rgba(255, 255, 255, 0.025);
+  border-right: 0.0521vw solid rgba(255, 255, 255, 0.07);
+}
+
+.titleSide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7292vw;
+}
+
+.titleBox {
+  align-items: center;
+  display: flex;
+  gap: 0.7292vw;
+}
+
+.titleimg {
+  width: 2.6vw;
+  height: 2.6vw;
+  object-fit: contain;
+}
+
+.titleBox h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1vw;
+  font-family: "AkrobatBlack";
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1.5vw;
+  line-height: 95%;
+  color: #ffffff;
+}
+
+.titleBox h1 p {
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.0417vw;
+  line-height: 95%;
+  color: #3aa0ff;
+}
+
+.titleDiscription {
+  display: none;
+}
+
+.titleLine {
+  display: none;
+}
+
+.topRightSide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7292vw;
+}
+
+.statusSide {
+  width: 100%;
+  display: flex;
+  gap: 0.4688vw;
+  flex-direction: column;
+}
+
+.statusBox {
+  align-items: center;
+  padding-left: 0.6771vw;
+  padding-right: 0.6771vw;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 2.0313vw;
+  border-radius: 0.5729vw;
+}
+
+.storecode {
+  border: 0.0521vw solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.8333vw;
+  line-height: 109.5%;
+  text-align: right;
+  color: #ffffff;
+}
+
+.storecode .statusName {
+  align-items: center;
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.7292vw;
+  line-height: 109.5%;
+  color: rgba(255, 255, 255, 0.55);
+  gap: 0.3125vw;
+  display: flex;
+}
+
+.storecode .statusName i {
+  font-size: 0.75vw;
+  color: #ffffff;
+}
+
+.creditsay {
+  background: rgba(58, 160, 255, 0.1);
+  border: 0.0521vw solid rgba(58, 160, 255, 0.45);
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.8854vw;
+  line-height: 109.5%;
+  text-align: right;
+  color: #ffc700;
+}
+
+.creditsay .statusName {
+  align-items: center;
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.7292vw;
+  line-height: 109.5%;
+  color: rgba(255, 255, 255, 0.55);
+  gap: 0.3125vw;
+  display: flex;
+}
+
+.creditsay .statusName i {
+  font-size: 0.75vw;
+  color: #ffc700;
+}
+
+.vipStatus {
+  background: rgba(168, 85, 247, 0.1);
+  border: 0.0521vw solid rgba(168, 85, 247, 0.45);
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.8854vw;
+  line-height: 109.5%;
+  text-align: right;
+  color: #c084fc;
+}
+
+.vipStatus .statusName {
+  align-items: center;
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.7292vw;
+  line-height: 109.5%;
+  color: rgba(255, 255, 255, 0.55);
+  gap: 0.3125vw;
+  display: flex;
+}
+
+.vipStatus .statusName i {
+  font-size: 0.75vw;
+  color: #c084fc;
+}
+
+.promoBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Barlow";
+  font-weight: 600;
+  font-size: 0.7292vw;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.promoButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4167vw;
+  width: 100%;
+  height: 2.0833vw;
+  border: 0.0521vw solid #22c55e;
+  border-radius: 0.6771vw;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.8333vw;
+  line-height: 109.5%;
+  color: #22c55e;
+  transition: 200ms;
+}
+
+.promoButton:hover {
+  cursor: pointer;
+  color: #000;
+  background: #22c55e;
+}
+
+/* -------- Navigation catégories (sidebar) -------- */
+
+.homePage {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5729vw;
+  width: 100%;
+  overflow-y: auto;
+  padding-right: 0.2vw;
+}
+
+.categorystyle {
+  overflow: hidden;
+  padding: 1.0417vw 1.0417vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5208vw;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 0.0729vw solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.8333vw;
+  transition: 250ms ease;
+  z-index: 1;
+  width: 100%;
+}
+
+.categoryIcon {
+  display: none;
+}
+
+.categorystyle:hover {
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-color: rgba(58, 160, 255, 0.35);
+  transform: translateY(-0.1042vw);
+}
+
+.categorystyle.active {
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(58, 160, 255, 0.12) 0%, rgba(58, 160, 255, 0.03) 100%);
+  border-color: rgba(58, 160, 255, 0.6);
+  box-shadow: 0 0 1.2vw rgba(58, 160, 255, 0.12);
+}
+
+.categoryTitle {
+  display: block;
+  width: 100%;
+  order: 1;
+  text-align: center;
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.9375vw;
+  letter-spacing: 0.06em;
+  line-height: 120%;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.categoryTitle p {
+  display: none;
+}
+
+.categoryDescription {
+  width: 100%;
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.7292vw;
+  line-height: 130%;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 0.15vw;
+}
+
+.categoryDescription>*:not(p) {
+  display: none;
+}
+
+/* ==================== CONTENU PRINCIPAL ==================== */
+
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5625vw 1.875vw;
+  gap: 1.0417vw;
+  overflow: hidden;
+}
+
+.topSide {
+  display: none;
+}
+
+.quickBuyCoins {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5208vw;
+  width: 100%;
+  height: 2.2917vw;
+  background: #ffc700;
+  border-radius: 0.6771vw;
+  font-family: "Barlow";
+  font-weight: 700;
+  font-size: 0.8333vw;
+  color: #06210f;
+  transition: 200ms;
+}
+
+.quickBuyCoins:hover {
+  cursor: pointer;
+  box-shadow: 0 0 1.5vw rgba(255, 199, 0, 0.45);
+  filter: brightness(1.05);
+}
+
+.quickBuyVip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5208vw;
+  width: 100%;
+  height: 2.2917vw;
+  background: #a855f7;
+  border-radius: 0.6771vw;
+  font-family: "Barlow";
+  font-weight: 700;
+  font-size: 0.8333vw;
+  color: #ffffff;
+  transition: 200ms;
+}
+
+.quickBuyVip:hover {
+  cursor: pointer;
+  box-shadow: 0 0 1.5vw rgba(168, 85, 247, 0.5);
+  filter: brightness(1.1);
+}
+
+/* ==================== GRILLE DE PRODUITS ==================== */
+
+.productPage {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.0417vw;
+  height: 100%;
+  overflow: hidden;
+}
+
+.productTitleBox:hover {
+  cursor: pointer;
+  transform: translateX(-0.5vw);
+}
+
+.productTitleBox {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.8333vw;
+  font-family: "AkrobatBlack";
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1.5625vw;
+  line-height: 90%;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.backBox {
+  width: 1.5vw;
+  height: 1.5vw;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.4688vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backBox i {
+  font-size: 0.7vw;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.vipHeroBanner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5729vw;
+  width: 100%;
+  min-height: 8.5vw;
+  padding: 1.6667vw 2.0833vw;
+  margin-bottom: 0.2vw;
+  border-radius: 0.9375vw;
+  border: 0.0521vw solid rgba(168, 85, 247, 0.3);
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(168, 85, 247, 0.25) 0%, rgba(168, 85, 247, 0) 55%),
+    radial-gradient(90% 140% at 0% 100%, rgba(58, 160, 255, 0.12) 0%, rgba(58, 160, 255, 0) 60%),
+    linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+.vipHeroBanner .heroSparkle1 {
+  top: 1vw;
+  right: 3vw;
+  font-size: 2vw;
+  color: rgba(168, 85, 247, 0.45);
+}
+
+.vipBadge {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #c084fc;
+}
+
+.promoInfoBar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625vw;
+  width: 100%;
+  padding: 0.7292vw 1.0417vw;
+  margin-bottom: 0.2vw;
+  background: rgba(88, 101, 242, 0.1);
+  border: 0.0521vw solid rgba(88, 101, 242, 0.35);
+  border-radius: 0.625vw;
+  font-family: "Barlow";
+  font-weight: 500;
+  font-size: 0.8333vw;
+  line-height: 130%;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.promoInfoBar i {
+  font-size: 1.1vw;
+  color: #5865f2;
+  flex-shrink: 0;
+  margin-top: 0.15vw;
+}
+
+.promoInfoBar>span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2vw;
+}
+
+.promoLine {
+  display: block;
+}
+
+.promoInfoBar strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.promoGold {
+  color: #ffc700;
+  font-weight: 700;
+}
+
+.promoVip {
+  color: #c084fc;
+  font-weight: 700;
+}
+
+.promoBlue {
+  color: #3aa0ff;
+  font-weight: 700;
+}
+
+.promoDiscordLink {
+  color: #5865f2;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15vw;
+  cursor: pointer;
+}
+
+.promoDiscordLink:hover {
+  color: #7289fc;
+}
+
+.newHeroBanner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5729vw;
+  width: 100%;
+  min-height: 8.5vw;
+  padding: 1.6667vw 2.0833vw;
+  margin-bottom: 0.2vw;
+  border-radius: 0.9375vw;
+  border: 0.0521vw solid rgba(58, 160, 255, 0.25);
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(58, 160, 255, 0.22) 0%, rgba(58, 160, 255, 0) 55%),
+    radial-gradient(90% 140% at 0% 100%, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0) 60%),
+    linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+.heroSparkle {
+  position: absolute;
+  color: rgba(58, 160, 255, 0.35);
+  font-size: 1.5vw;
+}
+
+.heroSparkle1 {
+  top: 1vw;
+  right: 3vw;
+  font-size: 1.8vw;
+  color: rgba(58, 160, 255, 0.5);
+}
+
+.heroSparkle2 {
+  bottom: 1.2vw;
+  right: 8vw;
+  font-size: 1vw;
+  color: rgba(34, 197, 94, 0.4);
+}
+
+.heroBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.3646vw;
+  padding: 0.3125vw 0.8333vw;
+  background: rgba(58, 160, 255, 0.15);
+  border: 0.0521vw solid rgba(58, 160, 255, 0.5);
+  border-radius: 1.25vw;
+  font-family: "Barlow";
+  font-weight: 700;
+  font-size: 0.7292vw;
+  letter-spacing: 0.08em;
+  color: #3aa0ff;
+  z-index: 1;
+}
+
+.heroBadge i {
+  font-size: 0.7vw;
+}
+
+.heroTitle {
+  z-index: 1;
+  font-family: "AkrobatBlack";
+  font-weight: 900;
+  font-size: 2vw;
+  line-height: 100%;
+  color: #ffffff;
+}
+
+.heroSubtitle {
+  z-index: 1;
+  font-family: "Barlow";
+  font-weight: 500;
+  font-size: 0.9375vw;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.productList {
+  scroll-behavior: smooth;
+  gap: 1.0417vw;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5vw, 1fr));
+  align-content: flex-start;
+  padding-bottom: 0.5vw;
+  padding-right: 0.3vw;
+}
+
+.productBox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.8333vw;
+  padding-top: 2.5vw;
+  min-height: 14.5vw;
+  border-radius: 0.8854vw;
+  overflow: hidden;
+  border: 0.0521vw solid rgba(255, 255, 255, 0.08);
+  transition: 250ms ease;
+}
+
+.productBox:hover {
+  transform: translateY(-0.25vw);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.productList .productBox:nth-child(6n+1) {
+  background: linear-gradient(165deg, #2b6fc7 0%, #0e2c52 100%);
+}
+
+.productList .productBox:nth-child(6n+2) {
+  background: linear-gradient(165deg, #2fa35a 0%, #0f3a20 100%);
+}
+
+.productList .productBox:nth-child(6n+3) {
+  background: linear-gradient(165deg, #8a4de0 0%, #2c1454 100%);
+}
+
+.productList .productBox:nth-child(6n+4) {
+  background: linear-gradient(165deg, #e0a13a 0%, #5c3a0a 100%);
+}
+
+.productList .productBox:nth-child(6n+5) {
+  background: linear-gradient(165deg, #d8484a 0%, #501313 100%);
+}
+
+.productList .productBox:nth-child(6n+6) {
+  background: linear-gradient(165deg, #4a5568 0%, #181c22 100%);
+}
+
+.productName {
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.1vw;
+  font-family: "AkrobatBold";
+  font-style: normal;
+  font-weight: 800;
+  font-size: 1.0417vw;
+  line-height: 105%;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 0.1vw 0.4vw rgba(0, 0, 0, 0.5);
+  margin-top: 0.6vw;
+}
+
+.productName p {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.625vw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 90%;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.productimg {
+  position: absolute;
+  top: 0.6vw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 6.5vw;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 0.3vw 0.6vw rgba(0, 0, 0, 0.4));
+}
+
+.productButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 1.875vw;
+  margin-top: 0.6vw;
+  background: #22c55e;
+  border-radius: 0.5208vw;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.8333vw;
+  line-height: 90%;
+  color: #06210f;
+  transition: 200ms;
+}
+
+.productButton:hover {
+  cursor: pointer;
+  filter: brightness(1.08);
+  box-shadow: 0 0 1vw rgba(34, 197, 94, 0.4);
+}
+
+.productBox .productButton:first-of-type:nth-last-of-type(2) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.productBox .productButton:first-of-type:nth-last-of-type(2):hover {
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: none;
+}
+
+.productPrice {
+  position: absolute;
+  top: 0.6vw;
+  right: 0.6vw;
+  display: flex;
+  align-items: center;
+  gap: 0.2604vw;
+  padding: 0.25vw 0.5208vw;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  border-radius: 1.25vw;
+  border: 0.0521vw solid rgba(255, 199, 0, 0.4);
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.7292vw;
+  line-height: 90%;
+  color: #ffc700;
+}
+
+.productPrice i,
+.productPrice img {
+  font-size: 0.75vw;
+  color: #ffc700;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 0.3vw;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0.2291666666666666vw;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 0.7291666666666666vw;
+}
+
+/* ==================== VUE DETAIL VEHICULE / HELICO ==================== */
+
+.vehicleViewPage {
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.vehicleViewBox {
+  position: relative;
+  display: flex;
+  gap: 4.5vw;
+  padding: 2.1875vw;
+  background: radial-gradient(67.13% 67.13% at 50% 50%, rgba(21, 21, 21, 0.98) 0%, #090909 100%);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25vw;
+}
+
+.vehicleViewName {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4167vw;
+  font-family: "AkrobatBlack";
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1.5396vw;
+  line-height: 90%;
+  color: #ffffff;
+}
+
+.vehicleViewName p {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.8333vw;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 90%;
+  color: #3aa0ff;
+}
+
+.vehicleViewLeftSide {
+  display: flex;
+  flex-direction: column;
+  gap: 2vw;
+}
+
+.vehicleViewImg {
+  width: 15.5vw;
+  height: 7.5vw;
+  object-fit: contain;
+}
+
+.vehicleViewPriceBox {
+  display: flex;
+  gap: 0.5vw;
+  flex-direction: column;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.8333vw;
+  line-height: 90%;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.vehicleViewPriceBox div i {
+  font-size: 1.3vw;
+  color: #ffc700;
+}
+
+.vehicleViewPriceBox div {
+  display: flex;
+  gap: 0.625vw;
+  align-items: center;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.6391vw;
+  line-height: 90%;
+  color: #ffc700;
+}
+
+.vehicleViewRightSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 1.5021vw;
+}
+
+.vehicleInformationBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vw;
+}
+
+.vehicleInformation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4688vw;
+}
+
+.vehicleInfoLine {
+  width: 15vw;
+  height: 0.4vw;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1.7708vw;
+}
+
+.vehicleInfoLines {
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(270deg, #3aa0ff 0%, rgba(58, 160, 255, 0) 100%);
+  border-radius: 1.7708vw;
+}
+
+.vehicleInfoTitle {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.9375vw;
+  line-height: 90%;
+  color: #ffffff;
+}
+
+.vehicleInfoTitle p {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.8333vw;
+  line-height: 90%;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.checkbox {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.1458vw;
+  height: 1.1458vw;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 0.2604vw;
+  transition: 200ms;
+}
+
+.checkbox-text {
+  margin-right: 1.6667vw;
+  line-height: 1.25vw;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.8333vw;
+  color: #ffffff;
+}
+
+.checkbox-input:checked~.checkbox-label {
+  background: rgba(58, 160, 255, 0.38);
+}
+
+.checkbox-input:checked~.checkbox-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.5208vw;
+  height: 0.5208vw;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.checkbox-label::after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-input:checked~.checkbox-label::after {
+  display: block;
+}
+
+.vehicleViewButtonBox {
+  display: flex;
+  gap: 0.5729vw;
+}
+
+.testButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5vw;
+  height: 2.1vw;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0.6771vw;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.8333vw;
+  line-height: 90%;
+  color: rgba(255, 255, 255, 0.55);
+  transition: 200ms;
+}
+
+.testButton:hover {
+  cursor: pointer;
+  background: #2b8fd6;
+  color: #ffffff;
+}
+
+.vehicleBuyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 11vw;
+  height: 2.1vw;
+  background: #22c55e;
+  border-radius: 0.6771vw;
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.8333vw;
+  line-height: 90%;
+  color: #06210f;
+  transition: 200ms;
+}
+
+.vehicleBuyButton:hover {
+  cursor: pointer;
+  box-shadow: 0 0 1.5vw rgba(34, 197, 94, 0.45);
+}
+
+.exitBox {
+  z-index: 5;
+  position: absolute;
+  right: 1.25vw;
+  top: 1.25vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5vw;
+  height: 1.5vw;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.5208vw;
+  transition: 200ms;
+}
+
+.exitBox i {
+  font-size: 0.8vw;
+  color: rgba(255, 255, 255, 0.6);
+  transition: 200ms;
+}
+
+.exitBox:hover {
+  cursor: pointer;
+  background: #d8484a;
+  border-color: #d8484a;
+}
+
+.exitBox:hover i {
+  color: #ffffff;
+}
+
+/* Bouton fermeture générale de la boutique (enfant direct de menuBox) */
+.menuBox>.exitBox {
+  z-index: 20;
+}
+
+/* ==================== OUVERTURE DE CAISSE ==================== */
+
+.caseOpeningPage {
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.caseOpeningBox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vw;
+  width: 90%;
+  padding: 2vw;
+  background: radial-gradient(67.13% 67.13% at 50% 50%, rgba(21, 21, 21, 0.98) 0%, #090909 100%);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25vw;
+  overflow: hidden;
+}
+
+.caseOpeningTitle {
+  font-family: "AkrobatBlack";
+  font-weight: 900;
+  font-size: 1.5vw;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.casePrizeList,
+.casePrizeList2 {
+  display: flex;
+  gap: 0.5vw;
+  height: 8vw;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.casePrize {
+  min-width: 6vw;
+  width: 6vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4vw;
+  padding: 0.5vw;
+  background: rgba(255, 255, 255, 0.05);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.6vw;
+  text-align: center;
+}
+
+.casePrizeName {
+  font-family: "Barlow";
+  font-weight: 700;
+  font-size: 0.65vw;
+  color: #ffffff;
+}
+
+.casePrizeName p {
+  font-family: "Barlow";
+  font-weight: 400;
+  font-size: 0.55vw;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.casePrizeImg {
+  width: 3.5vw;
+  height: 3.5vw;
+  object-fit: contain;
+}
+
+.caseOpeningArrow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5vw;
+  z-index: 2;
+}
+
+/* ==================== CONFIRMATIONS D'ACHAT ==================== */
+
+.productConfirmationPage,
+.productConfirmationPage2 {
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.productConfirmationBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6667vw;
+  background: radial-gradient(67.13% 67.13% at 50% 50%, rgba(21, 21, 21, 0.98) 0%, #090909 100%);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25vw;
+  padding: 2.1875vw 2.6vw;
+}
+
+.productConfirmationBox h2 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7813vw;
+  width: 24vw;
+  font-family: "AkrobatBlack";
+  font-weight: 900;
+  font-size: 1.6vw;
+  line-height: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.productConfirmationBox h2 p {
+  font-family: "Barlow";
+  font-weight: 400;
+  font-size: 0.9375vw;
+  line-height: 130%;
+  text-transform: none;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.productConfirmationButtonBox {
+  display: flex;
+  gap: 0.8333vw;
+  width: 100%;
+}
+
+.productConfirmationCancelButton,
+.productConfirmationBuyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 2.6vw;
+  border-radius: 0.7813vw;
+  font-family: "Barlow";
+  font-weight: 700;
+  font-size: 0.9375vw;
+  transition: 200ms;
+}
+
+.productConfirmationCancelButton {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.productConfirmationBuyButton {
+  background: #22c55e;
+  color: #06210f;
+}
+
+.productConfirmationBuyButton:hover {
+  cursor: pointer;
+  box-shadow: 0 0 1.6vw rgba(34, 197, 94, 0.4);
+}
+
+.productConfirmationCancelButton:hover {
+  cursor: pointer;
+  background: #d8484a;
+  color: #ffffff;
+}
+
+/* ==================== CODE PROMO ==================== */
+
+.promoCodePage {
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.promoCodeBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1.6667vw;
+  background: radial-gradient(67.13% 67.13% at 50% 50%, rgba(21, 21, 21, 0.98) 0%, #090909 100%);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25vw;
+  padding: 2.4479vw 3.125vw;
+}
+
+.promoCodeTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7813vw;
+  width: 26vw;
+  font-family: "AkrobatBlack";
+  font-weight: 900;
+  font-size: 1.6vw;
+  line-height: 110%;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.promoCodeTitle p {
+  font-family: "Barlow";
+  font-weight: 400;
+  font-size: 0.9375vw;
+  line-height: 120%;
+  text-transform: none;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.input-container {
+  text-align: center;
+}
+
+.input-container input {
+  width: 30vw;
+  height: 3vw;
+  font-family: "Barlow";
+  font-weight: 400;
+  font-size: 1.1vw;
+  outline: none;
+  color: #ffffff;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.7813vw;
+}
+
+.input-container input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.promoCodeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30vw;
+  height: 3vw;
+  background: #22c55e;
+  border-radius: 0.9vw;
+  font-family: "Barlow";
+  font-weight: 700;
+  font-size: 1.1vw;
+  color: #06210f;
+  transition: 200ms;
+}
+
+.promoCodeButton:hover {
+  cursor: pointer;
+  box-shadow: 0 0 2vw rgba(34, 197, 94, 0.4);
+}
+
+/* ==================== ACHAT GOLDCOINS (TEBEX) ==================== */
+
+.creditBuyPage {
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.creditBuyBox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3021vw;
+  background: radial-gradient(67.13% 67.13% at 50% 50%, rgba(21, 21, 21, 0.98) 0%, #090909 100%);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25vw;
+  padding: 2.1875vw;
+}
+
+.creditBuyTitle {
+  align-items: flex-end;
+  display: flex;
+  gap: 1.0417vw;
+  font-family: "AkrobatBlack";
+  font-weight: 900;
+  font-size: 1.6vw;
+  line-height: 90%;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.creditBuyTitle p {
+  font-family: "Barlow";
+  font-weight: 500;
+  font-size: 0.9375vw;
+  line-height: 90%;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.creditList {
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5vw, 1fr));
+  gap: 1.0417vw;
+  width: 49.7vw;
+  height: 23vw;
+}
+
+.creditsBox {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 0.8333vw;
+  height: 10.9375vw;
+  padding: 0.8854vw;
+  background: linear-gradient(165deg, rgba(58, 160, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 0.0521vw solid rgba(58, 160, 255, 0.2);
+  border-radius: 0.9896vw;
+}
+
+.creditsName {
+  display: flex;
+  flex-direction: column;
+  gap: 0.263vw;
+  text-align: center;
+  font-family: "AkrobatBold";
+  font-weight: 700;
+  font-size: 1.1vw;
+  line-height: 90%;
+  color: #3aa0ff;
+}
+
+.creditsImg {
+  width: 100%;
+  height: 3.6458vw;
+  object-fit: contain;
+}
+
+.creditsBuyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 2vw;
+  background: #22c55e;
+  border-radius: 0.5729vw;
+  font-family: "Barlow";
+  font-weight: 700;
+  font-size: 0.85vw;
+  line-height: 90%;
+  color: #06210f;
+  transition: 200ms;
+}
+
+.creditsBuyButton:hover {
+  cursor: pointer;
+  filter: brightness(1.08);
+}
+
+#notify {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Barlow";
+  font-weight: bold;
+  color: white;
+  top: 10px;
+  left: 10px;
+  background: radial-gradient(67.13% 67.13% at 50% 50%, rgba(21, 21, 21, 0.97) 0%, #090909 100%);
+  border: 0.0521vw solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.9375vw;
+  width: auto;
+  padding: 20px;
+  z-index: 99999;
+}
+
+.w,
+.s {
+  color: #fff;
+}
+
+.u {
+  color: #000000;
+}
+
+.r {
+  color: #cc0606;
+}
+
+.g {
+  color: #a3ff12;
+}
+
+.b {
+  color: #0099cc;
+}
+
+.y {
+  color: #ffcc00
+}
+
+.o {
+  color: #F76A2E;
+}
+
+.p {
+  color: #651FFF;
+}
+
+.h {
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1.0;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1.0;
+  }
+
+  100% {
+    opacity: 0.0;
+  }
+}
+
+
+/* =====================================================================
+   =====================================================================
+   THÈME « VERRE FUMÉ » PARISLIFE
+   Même style que l'accueil du creator et le menu de location.
+   Ce bloc surcharge le design d'origine (au-dessus) sans toucher au JS.
+   Pas de backdrop-filter : dans FiveM il rend le fond noir.
+   =====================================================================
+   ===================================================================== */
+
+:root {
+  /* Opacité du fond : 0 = invisible, 1 = opaque. Ajuste ici si besoin. */
+  --g-panel: rgba(16, 18, 24, 0.8);
+  --g-modal: rgba(14, 16, 22, 0.9);
+  --g-tile: rgba(255, 255, 255, 0.05);
+  --g-tile-hover: rgba(255, 255, 255, 0.09);
+  --g-line: rgba(255, 255, 255, 0.08);
+  --g-text: #f2f3f5;
+  --g-muted: rgba(242, 243, 245, 0.65);
+  --g-blue: #2f7bf5;
+  --g-blue-soft: rgba(59, 140, 255, 0.22);
+  --g-blue-line: rgba(59, 140, 255, 0.55);
+  --g-gold: #ffc84a;
+  --g-vip: #c9a0ff;
+  --g-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* Police : Segoe UI partout (les icônes Font Awesome gardent la leur) */
+.menuBox *:not(i):not(.fa-solid):not(.fa-brands),
+#notify {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;
+}
+
+/* ---------- Cadre principal ---------- */
+.menuBox {
+  /* Taille de la boutique : presque plein écran */
+  width: 92vw;
+  height: 90vh;
+  background: var(--g-panel);
+  border: 1px solid var(--g-line);
+  border-radius: 0.9vw;
+  box-shadow: 0 1.5vw 4vw rgba(0, 0, 0, 0.45);
+  color: var(--g-text);
+}
+
+/* ---------- Barre latérale ---------- */
+.sidebar {
+  background: rgba(0, 0, 0, 0.18);
+  border-right: 1px solid var(--g-line);
+}
+
+.titleBox h1 {
+  font-weight: 700;
+  font-size: 1.45vw;
+  letter-spacing: -0.01em;
+  text-shadow: var(--g-shadow);
+}
+
+.titleBox h1 p {
+  font-weight: 600;
+  font-size: 0.8vw;
+  letter-spacing: 0.02em;
+  color: #7fb2ff;
+}
+
+.statusBox,
+.storecode,
+.creditsay,
+.vipStatus {
+  background: var(--g-tile) !important;
+  border: 1px solid var(--g-line) !important;
+  border-radius: 0.55vw;
+  text-shadow: var(--g-shadow);
+}
+
+.storecode .statusName,
+.creditsay .statusName,
+.vipStatus .statusName {
+  font-weight: 500;
+  color: var(--g-muted);
+}
+
+.creditsay span { color: var(--g-gold); }
+.vipStatus span { color: var(--g-vip); }
+.creditsay .statusName i { color: var(--g-gold); }
+.vipStatus .statusName i { color: var(--g-vip); }
+
+.quickBuyCoins,
+.quickBuyVip {
+  font-weight: 600;
+  border-radius: 0.55vw;
+  box-shadow: none;
+}
+
+.quickBuyCoins {
+  background: rgba(255, 200, 74, 0.18);
+  border: 1px solid rgba(255, 200, 74, 0.55);
+  color: #ffe3a1;
+}
+
+.quickBuyVip {
+  background: rgba(168, 110, 255, 0.18);
+  border: 1px solid rgba(168, 110, 255, 0.55);
+  color: #e3d0ff;
+}
+
+.quickBuyCoins:hover { background: rgba(255, 200, 74, 0.3); box-shadow: none; filter: none; }
+.quickBuyVip:hover { background: rgba(168, 110, 255, 0.3); box-shadow: none; filter: none; }
+
+/* Catégories */
+.categorystyle {
+  padding: 0.85vw 1vw;
+  align-items: flex-start;
+  text-align: left;
+  background: var(--g-tile);
+  border: 1px solid var(--g-line);
+  border-radius: 0.55vw;
+  transition: background 150ms, border-color 150ms;
+}
+
+.categorystyle:hover {
+  background: var(--g-tile-hover);
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: none;
+}
+
+.categorystyle.active {
+  background: var(--g-blue-soft);
+  border-color: var(--g-blue-line);
+  box-shadow: none;
+}
+
+.categoryTitle {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85vw;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--g-text);
+  text-shadow: var(--g-shadow);
+}
+
+/* ---------- Contenu ---------- */
+.productTitleBox {
+  font-weight: 700;
+  font-size: 1.35vw;
+  text-shadow: var(--g-shadow);
+}
+
+.backBox {
+  background: var(--g-tile);
+  border: 1px solid var(--g-line);
+  border-radius: 0.45vw;
+}
+
+/* Bandeaux */
+.newHeroBanner,
+.vipHeroBanner {
+  padding: 1.4vw 1.6vw;
+  background: var(--g-tile);
+  border: 1px solid var(--g-line);
+  border-radius: 0.7vw;
+}
+
+.vipHeroBanner {
+  background: rgba(168, 110, 255, 0.12);
+  border-color: rgba(168, 110, 255, 0.35);
+}
+
+.heroSparkle { opacity: 0.15; }
+
+.heroBadge {
+  background: var(--g-blue-soft);
+  border: 1px solid var(--g-blue-line);
+  color: #cfe0ff;
+  font-weight: 600;
+}
+
+.vipBadge {
+  background: rgba(168, 110, 255, 0.22);
+  border-color: rgba(168, 110, 255, 0.55);
+  color: #ead9ff;
+}
+
+.heroTitle {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--g-text);
+  text-shadow: var(--g-shadow);
+}
+
+.heroSubtitle { color: var(--g-muted); text-shadow: var(--g-shadow); }
+
+.promoInfoBar {
+  background: rgba(88, 101, 242, 0.14);
+  border: 1px solid rgba(88, 101, 242, 0.4);
+  border-radius: 0.55vw;
+  color: rgba(242, 243, 245, 0.85);
+  text-shadow: var(--g-shadow);
+}
+
+.promoGold { color: var(--g-gold); }
+.promoVip { color: var(--g-vip); }
+.promoBlue { color: #7fb2ff; }
+
+/* ---------- Cartes produits ---------- */
+.productList { gap: 0.7vw; }
+
+.productBox,
+.productList .productBox:nth-child(n) {
+  background: var(--g-tile);
+  border: 1px solid var(--g-line);
+  border-radius: 0.7vw;
+  transition: background 150ms, border-color 150ms;
+}
+
+.productBox:hover,
+.productList .productBox:nth-child(n):hover {
+  transform: none;
+  background: var(--g-tile-hover);
+  border-color: var(--g-blue-line);
+}
+
+.productName {
+  font-weight: 600;
+  font-size: 0.95vw;
+  color: var(--g-text);
+  text-shadow: var(--g-shadow);
+}
+
+.productName p {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--g-muted);
+}
+
+.productimg { filter: drop-shadow(0 0.4vw 0.6vw rgba(0, 0, 0, 0.45)); }
+
+.productPrice {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: none;
+  border: 1px solid rgba(255, 200, 74, 0.45);
+  color: var(--g-gold);
+}
+
+.productButton {
+  height: 2vw;
+  background: var(--g-blue);
+  border-radius: 0.45vw;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.productButton:hover {
+  filter: none;
+  background: #4a8dff;
+  box-shadow: none;
+}
+
+.productBox .productButton:first-of-type:nth-last-of-type(2) {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--g-line);
+}
+
+/* Barre de défilement */
+::-webkit-scrollbar { width: 0.25vw; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 1vw; }
+
+/* ---------- Fenêtres (véhicule, confirmation, caisse, crédits, code promo) ---------- */
+.vehicleViewPage,
+.caseOpeningPage,
+.productConfirmationPage,
+.productConfirmationPage2,
+.promoCodePage,
+.creditBuyPage {
+  background: rgba(8, 10, 16, 0.45);
+}
+
+.vehicleViewBox,
+.caseOpeningBox,
+.productConfirmationBox,
+.promoCodeBox,
+.creditBuyBox {
+  background: var(--g-modal);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.9vw;
+  box-shadow: 0 1.5vw 4vw rgba(0, 0, 0, 0.5);
+}
+
+.vehicleViewName,
+.caseOpeningTitle,
+.productConfirmationBox h2,
+.promoCodeTitle,
+.creditBuyTitle {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--g-text);
+}
+
+.vehicleViewName p,
+.productConfirmationBox h2 p,
+.promoCodeTitle p,
+.creditBuyTitle p,
+.vehicleInfoTitle p {
+  font-weight: 400;
+  color: var(--g-muted);
+}
+
+.vehicleViewPriceBox div { color: var(--g-gold); }
+
+.vehicleInfoLine { background: rgba(255, 255, 255, 0.1); border-radius: 1vw; }
+.vehicleInfoLines { background: linear-gradient(270deg, #3b8cff 0%, rgba(59, 140, 255, 0.15) 100%); border-radius: 1vw; }
+
+.testButton,
+.productConfirmationCancelButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--g-line);
+  color: var(--g-text);
+  font-weight: 600;
+  border-radius: 0.5vw;
+}
+
+.testButton:hover,
+.productConfirmationCancelButton:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--g-text);
+  box-shadow: none;
+}
+
+.vehicleBuyButton,
+.productConfirmationBuyButton,
+.promoCodeButton,
+.creditsBuyButton {
+  background: var(--g-blue);
+  border: 0;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5vw;
+}
+
+.vehicleBuyButton:hover,
+.productConfirmationBuyButton:hover,
+.promoCodeButton:hover,
+.creditsBuyButton:hover {
+  background: #4a8dff;
+  color: #ffffff;
+  filter: none;
+  box-shadow: none;
+}
+
+.exitBox {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--g-line);
+  border-radius: 0.5vw;
+}
+
+.exitBox:hover { background: rgba(255, 90, 90, 0.25); border-color: rgba(255, 90, 90, 0.5); }
+.exitBox i, .exitBox:hover i { color: #ffffff; }
+
+/* Caisses */
+.casePrize {
+  background: var(--g-tile);
+  border: 1px solid var(--g-line);
+}
+
+.casePrizeName { font-weight: 600; }
+
+/* Offres GoldCoins / VIP */
+.creditsBox {
+  background: var(--g-tile);
+  border: 1px solid var(--g-line);
+  border-radius: 0.7vw;
+}
+
+.creditsName {
+  font-weight: 600;
+  color: var(--g-text);
+  text-shadow: var(--g-shadow);
+}
+
+/* Code promo */
+.input-container input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--g-line);
+  border-radius: 0.5vw;
+  color: var(--g-text);
+  user-select: text;
+}
+
+.input-container input:focus { border-color: var(--g-blue-line); }
+
+/* Notification interne */
+#notify {
+  background: var(--g-modal);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.6vw;
+  font-weight: 600;
+  box-shadow: 0 0.6vw 2vw rgba(0, 0, 0, 0.45);
+}
+
+
+/* ParislifeRP : onglets Véhicules / Motos */
+.subTabs {
+  display: flex;
+  gap: 0.5vw;
+  margin-bottom: 0.7vw;
+}
+
+.subTab {
+  display: flex;
+  align-items: center;
+  gap: 0.5vw;
+  padding: 0.55vw 1.1vw;
+  font-size: 0.85vw;
+  font-weight: 600;
+  color: rgba(242, 243, 245, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5vw;
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms, color 150ms;
+}
+
+.subTab:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.subTab.active { color: #fff; background: rgba(59, 140, 255, 0.25); border-color: rgba(59, 140, 255, 0.6); }
+
+.subTab span {
+  padding: 0.05vw 0.45vw;
+  font-size: 0.7vw;
+  border-radius: 1vw;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ParislifeRP : cartes produits plus petites (plus d'articles par ligne) */
+.productList { grid-template-columns: repeat(auto-fill, minmax(10.5vw, 1fr)); gap: 0.55vw; }
+.productBox { min-height: 11.5vw; }
+.productimg { height: 5vw; top: 0.5vw; }
+.productName { font-size: 0.82vw; }
+.productPrice { transform: scale(0.88); transform-origin: top right; }
+.productButton { height: 1.7vw; font-size: 0.8vw; }
+
+
+/* ParislifeRP : détail des VIP */
+.vipCard { cursor: pointer; transition: background 150ms, border-color 150ms; }
+.vipCard:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(168, 110, 255, 0.6); }
+.vipMore { font-size: 0.75vw; font-weight: 600; color: #c9a0ff; margin-bottom: 0.4vw; }
+
+.vipDetailBox {
+  width: 48vw;
+  max-height: 82%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vw;
+  padding: 1.2vw;
+  color: #f2f3f5;
+  background: rgba(14, 16, 22, 0.94);
+  border: 1px solid rgba(168, 110, 255, 0.35);
+  border-radius: 0.9vw;
+  box-shadow: 0 1.5vw 4vw rgba(0, 0, 0, 0.5);
+}
+
+.vipDetailHead { display: flex; align-items: center; gap: 1vw; }
+.vipDetailHead img { width: 4.5vw; height: 4.5vw; object-fit: contain; }
+.vipDetailHead > div:nth-child(2) { flex: 1; }
+.vipDetailHead h2 { font-size: 1.6vw; font-weight: 700; }
+.vipDetailHead p { margin-top: 0.2vw; font-size: 0.85vw; color: #c9a0ff; font-weight: 600; }
+
+.vipDetailPrice {
+  padding: 0.4vw 1vw;
+  font-size: 1.2vw;
+  font-weight: 700;
+  border-radius: 2vw;
+  background: rgba(168, 110, 255, 0.2);
+  border: 1px solid rgba(168, 110, 255, 0.5);
+}
+
+.vipDetailList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35vw 0.8vw;
+  overflow-y: auto;
+  padding-right: 0.3vw;
+}
+
+.vipPerk {
+  display: flex;
+  gap: 0.5vw;
+  padding: 0.45vw 0.6vw;
+  font-size: 0.78vw;
+  line-height: 1.35;
+  border-radius: 0.45vw;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.vipPerk > span:first-child { flex: 0 0 auto; }
+.vipPerk > span:last-child { flex: 1 1 auto; min-width: 0; }
+.vipEmpty { grid-column: 1 / -1; padding: 1.5vw; text-align: center; color: rgba(242, 243, 245, 0.6); font-size: 0.9vw; }
+.vipNotes { font-size: 0.72vw; color: rgba(242, 243, 245, 0.55); line-height: 1.5; }
+
+.vipDetailActions { display: grid; grid-template-columns: 1fr 2fr; gap: 0.6vw; }
+
+.vipBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.6vw;
+  font-size: 0.9vw;
+  font-weight: 600;
+  border-radius: 0.5vw;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+.vipBtn.ghost { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.08); }
+.vipBtn.ghost:hover { background: rgba(255, 255, 255, 0.15); }
+.vipBtn.primary { color: #fff; background: #7c4dff; }
+.vipBtn.primary:hover { background: #9166ff; }
+
+
+/* ParislifeRP : vitrine des armes VIP (rouge) */
+.productSection { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.6vw; margin-top: 0.6vw; padding: 0.2vw 0.3vw; font-size: 1vw; font-weight: 700; color: #f2f3f5; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.productSection:first-child { margin-top: 0; }
+.productSection span { padding: 0.1vw 0.55vw; font-size: 0.72vw; font-weight: 600; border-radius: 1vw; background: rgba(255, 255, 255, 0.1); color: rgba(242, 243, 245, 0.75); }
+.productSection.vipSection { color: #ff8080; border-bottom-color: rgba(255, 70, 70, 0.4); }
+.productSection.vipSection span { background: rgba(255, 70, 70, 0.18); color: #ffb3b3; }
+
+.productList .productBox.vipWeapon,
+.productList .productBox.vipWeapon:nth-child(n) {
+  cursor: pointer;
+  background: linear-gradient(160deg, rgba(255, 60, 60, 0.22), rgba(120, 0, 0, 0.25)) !important;
+  border: 1px solid rgba(255, 80, 80, 0.55) !important;
+  box-shadow: 0 0 1vw rgba(255, 50, 50, 0.18);
+}
+
+.productList .productBox.vipWeapon:hover { border-color: rgba(255, 110, 110, 0.9) !important; box-shadow: 0 0 1.4vw rgba(255, 50, 50, 0.35); }
+.vipWeapon .productName p { color: #ffb3b3 !important; }
+
+.vipBadge2 {
+  position: absolute;
+  top: 0.5vw;
+  left: 0.5vw;
+  z-index: 2;
+  padding: 0.15vw 0.5vw;
+  font-size: 0.62vw;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fff;
+  border-radius: 1vw;
+  background: #d93030;
+  box-shadow: 0 0.2vw 0.6vw rgba(0, 0, 0, 0.35);
+}
+
+.productButton.vipWeaponBtn { background: #d93030 !important; }
+.productButton.vipWeaponBtn:hover { background: #ef4444 !important; }
+
+/* ParislifeRP : « PERMANENTE » en rouge sur les armes VIP */
+.permTag {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 0.25vw;
+  padding: 0.1vw 0.55vw;
+  font-size: 0.66vw;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d;
+  border-radius: 1vw;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.permWord { color: #ff4d4d; font-weight: 800; }
+
+
+/* =====================================================================
+   ParislifeRP : RÉCOMPENSE DU JOUR
+   ===================================================================== */
+.dailyBox.categorystyle { background: linear-gradient(100deg, rgba(224, 168, 0, 0.18), rgba(124, 77, 255, 0.14)); border-color: rgba(224, 168, 0, 0.4); }
+.dailyBox.categorystyle.active { border-color: rgba(224, 168, 0, 0.8); }
+.dailyDot { display: none; width: 0.5vw; height: 0.5vw; margin-left: 0.3vw; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0.5vw #ff4d4d; vertical-align: middle; }
+
+.dailyPage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 3vw; }
+
+.dailyWheelWrap { position: relative; width: 24vw; height: 24vw; flex: 0 0 auto; }
+
+.dailyWheel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 0.35vw solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 2.5vw rgba(124, 77, 255, 0.35), inset 0 0 1.5vw rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.dailyLabel { position: absolute; left: 50%; top: 0; width: 0; height: 50%; transform-origin: bottom center; }
+.dailyLabel span {
+  position: absolute;
+  top: 1.4vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2vw;
+  font-size: 1vw;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.dailyLabel img { width: 1.3vw; }
+
+.dailyPointer {
+  position: absolute;
+  top: -0.9vw;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 1vw solid transparent;
+  border-right: 1vw solid transparent;
+  border-top: 1.8vw solid #ff4d4d;
+  filter: drop-shadow(0 0.3vw 0.4vw rgba(0, 0, 0, 0.6));
+}
+
+.dailyHub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 4.5vw;
+  height: 4.5vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2vw;
+  border-radius: 50%;
+  background: #14161c;
+  border: 0.25vw solid rgba(255, 255, 255, 0.2);
+}
+
+.dailySide { width: 26vw; display: flex; flex-direction: column; gap: 0.9vw; color: #f2f3f5; }
+.dailySide h2 { font-size: 1.6vw; font-weight: 700; }
+.dailySide p { font-size: 0.85vw; line-height: 1.5; color: rgba(242, 243, 245, 0.75); }
+
+.dailyStreak { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35vw; }
+.dailyDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15vw;
+  padding: 0.45vw 0;
+  border-radius: 0.45vw;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dailyDay small { font-size: 0.6vw; color: rgba(242, 243, 245, 0.6); }
+.dailyDay b { font-size: 0.85vw; }
+.dailyDay.done { background: rgba(59, 140, 255, 0.25); border-color: rgba(59, 140, 255, 0.6); }
+.dailyDay.last { border-color: rgba(224, 168, 0, 0.7); }
+.dailyDay.last b { color: #ffd166; }
+
+.dailyResult { min-height: 1.4vw; font-size: 1vw; }
+.dailyResult b { color: #ffd166; }
+.dailyBonus { display: inline-block; margin-left: 0.4vw; padding: 0.1vw 0.5vw; font-size: 0.75vw; font-weight: 700; border-radius: 1vw; background: rgba(224, 168, 0, 0.25); color: #ffd166; }
+
+.dailySpinBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3vw;
+  font-size: 1vw;
+  font-weight: 700;
+  color: #2a1d00;
+  border-radius: 0.6vw;
+  background: linear-gradient(180deg, #ffe08a, #f5b82e);
+  cursor: pointer;
+  transition: filter 150ms, opacity 150ms;
+}
+.dailySpinBtn:hover { filter: brightness(1.08); }
+.dailySpinBtn.disabled { opacity: 0.45; cursor: default; filter: none; }
+.dailyNext { font-size: 0.8vw; color: rgba(242, 243, 245, 0.6); text-align: center; }
+
+.dailyLabel.vip span { color: #ffd166; }
+.dailyVipImg { width: 2.2vw !important; filter: drop-shadow(0 0 0.4vw rgba(255, 60, 60, 0.8)); }
+.dailyVipWin { color: #ff6b6b !important; }
+.dailyResult small { font-size: 0.75vw; color: rgba(242, 243, 245, 0.65); }
+
+
+/* =====================================================================
+   Récompense du jour : bande horizontale (remplace la roue)
+   ===================================================================== */
+.dailyPage { flex-direction: column; align-items: stretch; justify-content: center; gap: 1.6vw; padding: 0 1vw; }
+
+.dailyReel {
+  position: relative;
+  height: 10.5vw;
+  overflow: hidden;
+  border-radius: 0.8vw;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.dailyMarker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 3;
+  width: 0.2vw;
+  transform: translateX(-50%);
+  background: #ff4d4d;
+  box-shadow: 0 0 0.8vw #ff4d4d;
+}
+
+.dailyMarker::before,
+.dailyMarker::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 0.6vw solid transparent;
+  border-right: 0.6vw solid transparent;
+}
+.dailyMarker::before { top: 0; border-top: 0.8vw solid #ff4d4d; }
+.dailyMarker::after { bottom: 0; border-bottom: 0.8vw solid #ff4d4d; }
+
+.dailyTrack { display: flex; gap: 0.5vw; height: 100%; padding: 0.9vw 0; will-change: transform; }
+
+.reelCard {
+  flex: 0 0 7.5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25vw;
+  border-radius: 0.6vw;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0.3vw solid var(--c);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.reelCard img { width: 2.6vw; height: 2.6vw; object-fit: contain; }
+.reelCard b { font-size: 1.2vw; font-weight: 800; }
+.reelCard small { font-size: 0.6vw; color: rgba(242, 243, 245, 0.6); }
+.reelCard.rare { background: linear-gradient(180deg, rgba(124, 77, 255, 0.28), rgba(124, 77, 255, 0.06)); }
+.reelCard.gold { background: linear-gradient(180deg, rgba(224, 168, 0, 0.35), rgba(224, 168, 0, 0.08)); }
+.reelCard.vip {
+  background: linear-gradient(180deg, rgba(255, 60, 60, 0.45), rgba(120, 0, 0, 0.25));
+  border-color: rgba(255, 90, 90, 0.7);
+}
+.reelCard.vip img { width: 3.4vw; height: 3.4vw; filter: drop-shadow(0 0 0.5vw rgba(255, 60, 60, 0.9)); }
+.reelCard.vip b { font-size: 0.85vw; color: #ffd166; }
+
+.reelCard.won { outline: 0.2vw solid #ffd166; box-shadow: 0 0 1.5vw rgba(255, 209, 102, 0.7); animation: reelWin 0.6s ease 2; }
+@keyframes reelWin { 50% { transform: scale(1.08); } }
+
+.dailySide { width: auto; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-areas: "info streak" "result btn" "result next"; gap: 0.8vw 2vw; align-items: center; }
+.dailyInfo { grid-area: info; }
+.dailyStreak { grid-area: streak; }
+.dailyResult { grid-area: result; }
+.dailySpinBtn { grid-area: btn; }
+.dailyNext { grid-area: next; }
+.dailyInfo h2 { font-size: 1.5vw; font-weight: 700; }
+.dailyInfo p { margin-top: 0.3vw; font-size: 0.82vw; line-height: 1.5; color: rgba(242, 243, 245, 0.75); }
+
+
+/* ParislifeRP : boutons d'achat rapide plus petits */
+.quickBuyCoins,
+.quickBuyVip {
+  height: 1.8vw !important;
+  font-size: 0.72vw !important;
+  gap: 0.4vw !important;
+  border-radius: 0.45vw !important;
+}
+
+.quickBuyCoins i,
+.quickBuyVip i { font-size: 0.72vw; }
+
+/* ParislifeRP : case « Récompense du jour » */
+.dailyBox.categorystyle {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7vw;
+  padding: 0.7vw 0.8vw;
+  overflow: hidden;
+  background: linear-gradient(120deg, rgba(224, 168, 0, 0.28) 0%, rgba(124, 77, 255, 0.22) 60%, rgba(255, 77, 77, 0.18) 100%);
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  box-shadow: 0 0 1vw rgba(224, 168, 0, 0.18);
+}
+
+/* reflet qui passe en boucle */
+.dailyBox.categorystyle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.18) 45%, transparent 60%);
+  background-size: 250% 100%;
+  animation: dailyShine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes dailyShine {
+  0% { background-position: 120% 0; }
+  60%, 100% { background-position: -120% 0; }
+}
+
+.dailyBox.categorystyle:hover { border-color: rgba(255, 209, 102, 0.9); box-shadow: 0 0 1.4vw rgba(224, 168, 0, 0.35); }
+.dailyBox.categorystyle.active { border-color: #ffd166; }
+
+.dailyCatIcon {
+  flex: 0 0 2.2vw;
+  height: 2.2vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2vw;
+  border-radius: 0.5vw;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+}
+
+.dailyCatText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1vw; }
+.dailyCatText .categoryTitle { font-size: 0.8vw !important; color: #ffe3a1 !important; }
+.dailyCatText small { font-size: 0.62vw; color: rgba(242, 243, 245, 0.7); }
+
+.dailyDot {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0.15vw 0.45vw;
+  font-size: 0.55vw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  border-radius: 1vw !important;
+  background: #ff4d4d !important;
+  box-shadow: 0 0 0.6vw rgba(255, 77, 77, 0.7) !important;
+  animation: dailyPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dailyPulse { 50% { transform: scale(1.08); } }
+.dailyCatText .categoryTitle { order: 0 !important; white-space: nowrap; font-size: 0.74vw !important; }
+.dailyCatText small { order: 1; }
+.dailyDot { position: absolute; top: 0.35vw; right: 0.4vw; z-index: 2; }
+.dailyCatText { padding-top: 0.5vw; }
+.dailyCatText small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dailyDot { top: auto; bottom: 0.45vw; right: 0.45vw; }
+.dailyCatText { padding-top: 0; }
+
+
+/* =====================================================================
+   ParislifeRP : THÈME « CARTES » — noir transparent + bleu foncé
+   (reprend le style du modèle : grandes cartes, prix en bas,
+    gros bouton « Acheter » pleine largeur)
+   ===================================================================== */
+
+:root {
+  --pl-blue: #1d4fbf;
+  --pl-blue-2: #0f2f7a;
+  --pl-blue-light: #4f86ff;
+  --pl-bg: rgba(0, 0, 0, 0.62);
+  --pl-tile: rgba(255, 255, 255, 0.04);
+  --pl-line: rgba(255, 255, 255, 0.07);
+}
+
+#menuBox, #menuBox *:not(i):not(.fa-solid):not(.fa-brands) { font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif !important; }
+
+/* Panneau principal */
+#menuBox, .menuBox, .mainBox {
+  background: var(--pl-bg) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 0.5vw !important;
+  box-shadow: 0 1.5vw 4vw rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Catégories de gauche */
+.categorystyle {
+  background: var(--pl-tile) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-left: 0.2vw solid transparent !important;
+  border-radius: 0.35vw !important;
+}
+.categorystyle:hover { background: rgba(29, 79, 191, 0.18) !important; }
+.categorystyle.active {
+  background: linear-gradient(90deg, rgba(29, 79, 191, 0.45), rgba(29, 79, 191, 0.1)) !important;
+  border-left-color: var(--pl-blue-light) !important;
+}
+.categoryTitle { font-weight: 800 !important; letter-spacing: 0.03em !important; text-transform: uppercase !important; }
+
+/* Cartes produits (véhicules, armes, argent, caisses...) */
+.productList .productBox,
+.productList .productBox:nth-child(n) {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 0.35vw !important;
+  min-height: 12.5vw !important;
+  padding: 0.7vw !important;
+  background: var(--pl-tile) !important;
+  border: 1px solid var(--pl-line) !important;
+  border-radius: 0.4vw !important;
+  box-shadow: none !important;
+}
+.productList .productBox:hover { border-color: rgba(79, 134, 255, 0.55) !important; background: rgba(29, 79, 191, 0.12) !important; }
+
+.productBox .productimg {
+  order: 0;
+  position: static !important;
+  align-self: center;
+  height: 5.2vw !important;
+  margin: 0.3vw 0 0.2vw !important;
+  object-fit: contain;
+  filter: drop-shadow(0 0.4vw 0.6vw rgba(0, 0, 0, 0.55));
+}
+.productBox .productName {
+  order: 1;
+  position: static !important;
+  text-align: left !important;
+  font-size: 0.85vw !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+}
+.productBox .productName p { font-size: 0.62vw !important; font-weight: 500 !important; color: rgba(255,255,255,0.55) !important; text-transform: uppercase; }
+
+/* Prix en bas à gauche, gros et gras, comme le modèle */
+.productBox .productPrice {
+  order: 2;
+  position: static !important;
+  transform: none !important;
+  align-self: flex-start;
+  display: flex !important;
+  align-items: center;
+  gap: 0.3vw;
+  margin-top: auto;
+  padding: 0 !important;
+  font-size: 1vw !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.productBox .productPrice img { width: 1vw !important; }
+
+/* Gros bouton bleu pleine largeur avec icône panier */
+.productBox .productButton {
+  order: 3;
+  width: 100% !important;
+  height: 2.1vw !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35vw;
+  font-size: 0.85vw !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  border-radius: 0.35vw !important;
+  background: linear-gradient(180deg, var(--pl-blue) 0%, var(--pl-blue-2) 100%) !important;
+  box-shadow: 0 0.25vw 0.8vw rgba(29, 79, 191, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+.productBox .productButton::before {
+  content: "\f07a";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.85em;
+}
+.productBox .productButton:hover { background: linear-gradient(180deg, #2a62e0 0%, #143c96 100%) !important; }
+
+/* Armes VIP : gardent leur rouge (vitrine) */
+.productList .productBox.vipWeapon .productButton { background: linear-gradient(180deg, #d93030, #8f1414) !important; }
+.productList .productBox.vipWeapon .productButton::before { content: "\f521"; }
+
+/* Titres de pages, recherche, onglets */
+.productTitleBox { font-weight: 800 !important; text-transform: uppercase !important; }
+.subTab.active, .tab.active { background: rgba(29, 79, 191, 0.4) !important; border-color: var(--pl-blue-light) !important; }
+
+/* =====================================================================
+   Cartes VIP : icône, avantages dans la carte, prix, bouton « Acheter »
+   ===================================================================== */
+#vipListData { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0.7vw !important; align-items: stretch; }
+
+.packCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vw;
+  height: 26vw;
+  padding: 0.9vw;
+  background: var(--pl-tile);
+  border: 1px solid var(--pl-line);
+  border-radius: 0.4vw;
+}
+.packCard:hover { border-color: rgba(79, 134, 255, 0.55); }
+
+.packIcon {
+  align-self: center;
+  width: 5vw;
+  height: 5vw;
+  object-fit: contain;
+  cursor: pointer;
+  filter: drop-shadow(0 0.4vw 0.8vw rgba(29, 79, 191, 0.5));
+}
+.packName { text-align: center; font-size: 1vw; font-weight: 800; color: #fff; cursor: pointer; text-transform: uppercase; }
+
+.packPerks {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35vw;
+  padding-right: 0.4vw;
+}
+.packPerks::-webkit-scrollbar { width: 0.22vw; }
+.packPerks::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 1vw; }
+.packPerks::-webkit-scrollbar-thumb { background: var(--pl-blue-light); border-radius: 1vw; }
+
+.packPerk { display: flex; gap: 0.4vw; font-size: 0.68vw; line-height: 1.35; color: rgba(255, 255, 255, 0.85); }
+.packPerk > span:first-child { flex: 0 0 auto; color: var(--pl-blue-light); font-weight: 800; }
+.packPerk > span:last-child { flex: 1 1 auto; min-width: 0; }
+.packPerk.muted { color: rgba(255, 255, 255, 0.5); }
+
+.packPrice { font-size: 1.2vw; font-weight: 800; color: #fff; }
+
+.packBuy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4vw;
+  height: 2.4vw;
+  font-size: 0.95vw;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 0.35vw;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--pl-blue) 0%, var(--pl-blue-2) 100%);
+  box-shadow: 0 0.3vw 1vw rgba(29, 79, 191, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.packBuy:hover { background: linear-gradient(180deg, #2a62e0 0%, #143c96 100%); }
+
+/* Boutons secondaires harmonisés en bleu */
+.checkoutBtn, .vipBtn.primary, .dailySpinBtn:not(.disabled), .creditsBuyButton {
+  background: linear-gradient(180deg, var(--pl-blue) 0%, var(--pl-blue-2) 100%) !important;
+  color: #fff !important;
+}
+
+/* Ajustements : image centrée, hauteurs régulières */
+.productBox .productimg { transform: none !important; width: 85% !important; max-width: 100% !important; margin-left: auto !important; margin-right: auto !important; left: auto !important; right: auto !important; top: auto !important; }
+.productList .productBox, .productList .productBox:nth-child(n) { height: 13.2vw !important; min-height: 0 !important; }
+.productBox .productButton, .productBox .productPrice, .productBox .productName { flex-shrink: 0 !important; }
+.productBox .productButton { min-height: 2.1vw !important; }
+.productBox .productimg { height: 4.6vw !important; min-height: 4.6vw !important; max-height: 4.6vw !important; flex: 0 0 auto !important; }
+.productList .productBox, .productList .productBox:nth-child(n) { height: 14vw !important; overflow: hidden; }
+.productBox .productName { line-height: 1.2 !important; max-height: 2.6vw; overflow: hidden; }
+
+
+/* =====================================================================
+   ParislifeRP : DESIGN SEEDSHOP (en bleu foncé)
+   Lueurs dans les coins, police condensée Akrobat, accueil en tuiles
+   ===================================================================== */
+#menuBox, .menuBox {
+  background:
+    radial-gradient(40% 45% at 0% 0%, rgba(47, 107, 255, 0.28) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(18% 28% at 100% 0%, rgba(29, 79, 191, 0.32) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(30% 30% at 100% 100%, rgba(15, 47, 122, 0.25) 0%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(67% 67% at 50% 50%, rgba(21, 21, 21, 0.9) 0%, rgba(9, 9, 9, 0.92) 100%) !important;
+}
+
+/* Titres en police condensée (comme seedshop) */
+#menuBox .categoryTitle, #menuBox .productTitleBox, #menuBox .packName, #menuBox .productName,
+#menuBox .homeTileTitle, #menuBox .heroTitle, #menuBox .dailyInfo h2, #menuBox .vipDetailHead h2 {
+  font-family: "AkrobatBold", 'Montserrat', sans-serif !important;
+  letter-spacing: 0.02em !important;
+}
+#menuBox .productTitleBox { font-size: 1.6vw !important; }
+#menuBox .categoryTitle { font-size: 0.95vw !important; }
+#menuBox .productName { font-size: 1.05vw !important; }
+
+/* --- Accueil en tuiles --- */
+#HomeCatMenu { flex: 1; min-height: 0; }
+.homeTiles {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1.2fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.8vw;
+}
+.homeTile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.3vw;
+  cursor: pointer;
+  border-radius: 0.6vw;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.homeTile.tall { grid-row: span 2; }
+.homeTile:hover { border-color: rgba(79, 134, 255, 0.6); background: linear-gradient(160deg, rgba(29, 79, 191, 0.22) 0%, rgba(255, 255, 255, 0.02) 100%); }
+.homeTile:hover .homeTileImg { transform: scale(1.06) translateY(-0.2vw); }
+
+.homeTileTitle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  font-size: 2vw;
+  line-height: 1;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.homeTileTitle span { margin-top: 0.3vw; font-family: "AkrobatSBold", sans-serif; font-size: 1vw; color: rgba(255, 255, 255, 0.55); letter-spacing: 0.04em; }
+
+.homeTileInfo {
+  position: relative;
+  z-index: 2;
+  max-width: 55%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2vw;
+  font-size: 0.8vw;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.65);
+}
+.homeTile.tall .homeTileInfo { max-width: 100%; margin-bottom: auto; margin-top: 1.4vw; }
+.homeTileInfo b { font-size: 0.9vw; color: #fff; }
+
+.homeTileImg {
+  position: absolute;
+  right: -0.5vw;
+  bottom: -0.5vw;
+  z-index: 1;
+  max-width: 62%;
+  max-height: 78%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0.6vw 1vw rgba(0, 0, 0, 0.6));
+  transition: transform 0.3s;
+}
+.homeTile.tall .homeTileImg { max-width: 95%; max-height: 45%; }
+.homeTile.vip .homeTileImg { max-width: 36%; right: 1vw; bottom: 1vw; filter: drop-shadow(0 0 1.2vw rgba(79, 134, 255, 0.55)); }
+
+.homeBox.categorystyle .categoryTitle i { margin-right: 0.3vw; color: var(--pl-blue-light); }
+#menuBox .dailyCatText .categoryTitle { font-size: 0.8vw !important; }
+
+
+/* ParislifeRP : formes carrées (pas d'arrondis) dans toute la boutique */
+#menuBox, #menuBox *, #vipDetailPage *, .vehicleViewPage * { border-radius: 0 !important; }
+/* seules exceptions : pastilles et petits ronds */
+#menuBox .dailyDot, #menuBox .subTab span, #menuBox .count, #menuBox .dailyHub { border-radius: 1vw !important; }
+
+
+/* =====================================================================
+   ParislifeRP : DESIGN SUPÉRETTE (esx_shop) — appliqué en dernier
+   Même transparence rgba(2, 2, 2, 0.4), bleu nuit #0f2463, Poppins,
+   aplats sans dégradé ni lueur, arrondis 5 px (panneaux) / 3 px (boutons).
+   ===================================================================== */
+:root {
+  --sp-blue: #0f2463;
+  --sp-blue-hover: #163180;
+  --sp-bg: rgba(2, 2, 2, 0.4);
+  --sp-bg-hover: rgba(2, 2, 2, 0.6);
+  --sp-modal: rgba(12, 12, 12, 0.92);
+  --sp-green: #2bad6e;
+  --sp-muted: rgba(255, 255, 255, 0.55);
+  --sp-outline: rgba(255, 255, 255, 0.5);
+}
+
+/* Police */
+#menuBox, #menuBox *:not(i):not(.fa-solid):not(.fa-brands),
+.vehicleViewPage, .vehicleViewPage *:not(i):not(.fa-solid):not(.fa-brands),
+.productConfirmationPage *:not(i), .caseOpeningPage *:not(i), .promoCodePage *:not(i), #notify {
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+/* Fenêtre : voile transparent, sans lueurs ni bordure */
+#menuBox, .menuBox {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 5px !important;
+}
+
+/* Arrondis (annule le « tout carré » précédent) */
+#menuBox .categorystyle, #menuBox .statusBox, #menuBox .quickBuyCoins, #menuBox .quickBuyVip,
+#menuBox .subTab, #menuBox .backBox, #menuBox .exitBox, #menuBox .productButton, #menuBox .packBuy,
+#menuBox .promoInfoBar, #menuBox input, #menuBox .dailySpinBtn { border-radius: 3px !important; }
+#menuBox .productBox, #menuBox .packCard, #menuBox .homeTile, #menuBox .newHeroBanner, #menuBox .vipHeroBanner,
+.vehicleViewBox, .productConfirmationBox, .promoCodeBox { border-radius: 5px !important; }
+
+/* ---------- Colonne de gauche ---------- */
+#menuBox .statusBox {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#menuBox .statusBox span { color: #fff !important; }
+#menuBox .quickBuyCoins, #menuBox .quickBuyVip {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+#menuBox .quickBuyCoins i { color: #ffc700 !important; }
+#menuBox .quickBuyVip i { color: #c9a0ff !important; }
+#menuBox .quickBuyCoins:hover, #menuBox .quickBuyVip:hover { background: var(--sp-bg-hover) !important; }
+
+#menuBox .categorystyle,
+#menuBox .dailyBox.categorystyle {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+}
+#menuBox .categorystyle:hover { background: var(--sp-bg-hover) !important; }
+#menuBox .categorystyle.active,
+#menuBox .dailyBox.categorystyle.active { background: var(--sp-blue) !important; }
+#menuBox .categoryTitle { font-weight: 500 !important; font-size: 0.75vw !important; }
+
+/* ---------- Titres, bandeaux, onglets ---------- */
+#menuBox .productTitleBox { font-weight: 700 !important; font-size: 1.35vw !important; text-transform: none !important; }
+#menuBox .promoInfoBar {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#menuBox .newHeroBanner, #menuBox .vipHeroBanner {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#menuBox .heroBadge { background: var(--sp-blue) !important; border: 0 !important; color: #fff !important; }
+#menuBox .heroSparkle { display: none !important; }
+
+#menuBox .subTab {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+#menuBox .subTab:hover { background: var(--sp-bg-hover) !important; }
+#menuBox .subTab.active { background: var(--sp-blue) !important; }
+
+#menuBox input {
+  background: var(--sp-bg) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+
+/* Boutons retour / fermer */
+#menuBox .backBox { background: var(--sp-bg) !important; border: 0 !important; }
+#menuBox .backBox:hover { background: var(--sp-bg-hover) !important; }
+.exitBox { background: var(--sp-blue) !important; border: 0 !important; box-shadow: none !important; border-radius: 3px !important; }
+.exitBox:hover { background: var(--sp-blue-hover) !important; }
+.exitBox i, .exitBox:hover i { color: #fff !important; }
+
+/* ---------- Accueil en tuiles ---------- */
+#menuBox .homeTile {
+  background: var(--sp-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+#menuBox .homeTile:hover { background: var(--sp-bg) !important; border-color: var(--sp-outline) !important; }
+#menuBox .homeTileTitle { font-weight: 700 !important; }
+#menuBox .homeTileTitle span { color: var(--sp-muted) !important; font-weight: 400 !important; }
+
+/* ---------- Cartes produits ---------- */
+#menuBox .productList .productBox,
+#menuBox .productList .productBox:nth-child(n) {
+  background: var(--sp-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+#menuBox .productList .productBox:hover { background: var(--sp-bg) !important; border-color: var(--sp-outline) !important; }
+#menuBox .productBox .productName { font-weight: 600 !important; font-size: 0.85vw !important; }
+#menuBox .productBox .productPrice { color: var(--sp-green) !important; font-weight: 600 !important; font-size: 0.9vw !important; }
+#menuBox .productBox .productimg { filter: none !important; }
+
+#menuBox .productBox .productButton,
+#menuBox .packBuy,
+.checkoutBtn, .vipBtn.primary, .creditsBuyButton, .productConfirmationBuyButton, .promoCodeButton {
+  background: var(--sp-blue) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+#menuBox .productBox .productButton:hover,
+#menuBox .packBuy:hover,
+.checkoutBtn:hover, .vipBtn.primary:hover, .creditsBuyButton:hover, .productConfirmationBuyButton:hover, .promoCodeButton:hover {
+  background: var(--sp-blue-hover) !important;
+}
+
+/* Armes VIP : restent marquées en rouge (vitrine VIP) mais sans dégradé */
+#menuBox .productList .productBox.vipWeapon { background: rgba(120, 0, 0, 0.35) !important; }
+#menuBox .productList .productBox.vipWeapon .productButton { background: #8f1414 !important; }
+
+/* ---------- Cartes VIP ---------- */
+#menuBox .packCard {
+  background: var(--sp-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+#menuBox .packCard:hover { border-color: var(--sp-outline) !important; }
+#menuBox .packIcon { filter: none !important; }
+#menuBox .packPerk > span:first-child { color: #8fa8ee !important; }
+#menuBox .packPerks::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25) !important; }
+#menuBox .packPrice { color: var(--sp-green) !important; }
+
+/* ---------- Récompense du jour ---------- */
+#menuBox .dailySpinBtn:not(.disabled) { background: var(--sp-blue) !important; color: #fff !important; box-shadow: none !important; }
+#menuBox .dailySpinBtn:not(.disabled):hover { background: var(--sp-blue-hover) !important; }
+#menuBox .reelCard { box-shadow: none !important; }
+
+/* ---------- Fenêtres (aperçu véhicule, confirmation, caisse, code promo) ---------- */
+.vehicleViewBox, .productConfirmationBox, .promoCodeBox, .caseOpeningPage > div:first-child {
+  background: var(--sp-modal) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.vehicleInfoLines { background: var(--sp-blue) !important; border-radius: 3px !important; }
+.productConfirmationCancelButton { background: var(--sp-bg-hover) !important; border: 0 !important; box-shadow: none !important; border-radius: 3px !important; }
+
+/* Barres de défilement fines */
+#menuBox ::-webkit-scrollbar { width: 4px !important; }
+#menuBox ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25) !important; border-radius: 2px !important; }
+#menuBox ::-webkit-scrollbar-track { background: transparent !important; }
+
+
+/* =====================================================================
+   ParislifeRP : DESIGN BANQUE — même mise en page que la banque
+   (grand panneau, barre latérale à gauche avec icônes, cadres transparents,
+   croix bleu foncé dans le coin, bouton Quitter bleu foncé). Appliqué en dernier.
+   ===================================================================== */
+
+/* ---------- Panneau ---------- */
+#menuBox, .menuBox {
+  width: 142vh !important;
+  height: 80vh !important;
+  max-width: 96vw !important;
+  border-radius: 0.5vh !important;
+  background: rgba(2, 2, 2, 0.4) !important;
+}
+
+/* ---------- Barre latérale ---------- */
+#menuBox .sidebar {
+  width: 27vh !important;
+  min-width: 27vh !important;
+  padding: 3vh 2vh 3vh !important;
+  gap: 1.6vh !important;
+  background: rgba(2, 2, 2, 0.2) !important;
+  border: 0 !important;
+}
+#menuBox .titleBox { gap: 1.2vh !important; padding-left: 0.6vh; }
+#menuBox .titleimg { width: 5vh !important; height: 5vh !important; }
+#menuBox .titleBox h1 { font-size: 1.9vh !important; font-weight: 600 !important; gap: 0.2vh !important; text-shadow: none !important; line-height: 1.1 !important; }
+#menuBox .titleBox h1 p { font-size: 1.2vh !important; font-weight: 400 !important; color: rgba(255, 255, 255, 0.6) !important; text-transform: none !important; }
+
+/* Infos du compte boutique : un seul cadre, lignes empilées */
+#menuBox .topRightSide { gap: 0.6vh !important; }
+#menuBox .statusSide { gap: 0 !important; background: rgba(2, 2, 2, 0.4); border-radius: 0.5vh; padding: 0.4vh 0; }
+#menuBox .statusBox {
+  height: 3.2vh !important;
+  padding: 0 1.2vh !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+#menuBox .statusName { font-size: 1.15vh !important; color: rgba(255, 255, 255, 0.7) !important; display: flex; align-items: center; gap: 0.8vh; }
+#menuBox .statusName i { font-size: 1.15vh !important; }
+#menuBox .statusBox span { font-size: 1.3vh !important; font-weight: 600 !important; }
+#menuBox .quickBuyCoins, #menuBox .quickBuyVip {
+  height: 3.6vh !important;
+  font-size: 1.25vh !important;
+  font-weight: 500 !important;
+  border-radius: 2px !important;
+}
+
+/* Navigation (comme Accueil / Transactions / Options de la banque) */
+#menuBox .homePage { gap: 0.5vh !important; padding-right: 0 !important; flex: 1; min-height: 0; }
+#menuBox .categorystyle,
+#menuBox .dailyBox.categorystyle {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 1.4vh !important;
+  height: 4.6vh !important;
+  min-height: 4.6vh !important;
+  padding: 0 1.2vh !important;
+  text-align: left !important;
+  background: transparent !important;
+  border-radius: 0.5vh !important;
+  transform: none !important;
+}
+#menuBox .categorystyle:hover { background: rgba(2, 2, 2, 0.4) !important; transform: none !important; }
+#menuBox .categorystyle.active,
+#menuBox .dailyBox.categorystyle.active { background: #0f2463 !important; }
+#menuBox .navIco { width: 2.4vh; height: 2.4vh; flex-shrink: 0; color: #fff; }
+#menuBox .categoryTitle {
+  width: auto !important;
+  order: 0 !important;
+  text-align: left !important;
+  text-transform: none !important;
+  font-size: 1.3vh !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.2 !important;
+}
+#menuBox .dailyCatIcon {
+  width: 2.4vh !important; height: 2.4vh !important; min-width: 2.4vh !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  display: flex; align-items: center; justify-content: center; font-size: 0 !important;
+}
+#menuBox .dailyCatIcon .navIco { color: #ffc700; }
+#menuBox .dailyCatText { display: flex; flex-direction: column; align-items: flex-start !important; text-align: left !important; }
+#menuBox .dailyCatText small { font-size: 1vh !important; color: rgba(255, 255, 255, 0.6) !important; }
+#menuBox .dailyDot { margin-left: auto !important; font-size: 0.95vh !important; padding: 0.3vh 0.7vh !important; position: static !important; }
+
+/* Quitter en bas (bleu foncé) */
+#menuBox .sideQuit {
+  margin-top: auto;
+  height: 5vh;
+  flex-shrink: 0;
+  padding: 0 1.2vh;
+  display: flex;
+  align-items: center;
+  gap: 1.4vh;
+  font-size: 1.3vh;
+  background: #0f2463;
+  border-radius: 0.5vh;
+  cursor: pointer;
+  transition: background .12s;
+}
+#menuBox .sideQuit:hover { background: #163180; }
+
+/* ---------- Zone principale ---------- */
+#menuBox .mainContent { padding: 3.6vh 4.3vh 3.6vh 4.4vh !important; gap: 2vh !important; }
+#menuBox .productPage { gap: 2vh !important; }
+
+/* Titres de page (« Accueil » comme la banque) */
+#menuBox .pageHead {
+  height: 5vh;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  font-size: 2.4vh;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+#menuBox .productTitleBox {
+  height: 5vh;
+  flex-shrink: 0;
+  gap: 1.4vh !important;
+  font-size: 2.4vh !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+#menuBox .productTitleBox:hover { transform: none !important; }
+#menuBox .backBox {
+  width: 3.6vh !important; height: 3.6vh !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  background: rgba(2, 2, 2, 0.4) !important;
+  border-radius: 3px !important;
+}
+#menuBox .backBox i { font-size: 1.4vh !important; }
+#menuBox .productTitleBox:hover .backBox { background: #0f2463 !important; }
+
+/* Cadres (bandeau promo, bannières) : même fond que les cadres de la banque */
+#menuBox .promoInfoBar, #menuBox .newHeroBanner, #menuBox .vipHeroBanner {
+  background: rgba(2, 2, 2, 0.4) !important;
+  border-radius: 0.5vh !important;
+  padding: 1.4vh 1.6vh !important;
+  font-size: 1.25vh !important;
+  min-height: 0 !important;
+}
+#menuBox .promoInfoBar i { font-size: 2vh !important; }
+#menuBox .heroTitle { font-size: 2vh !important; }
+#menuBox .heroSubtitle { font-size: 1.25vh !important; }
+#menuBox .heroBadge { font-size: 1.05vh !important; }
+
+/* Onglets Véhicules / Motos */
+#menuBox .subTab { height: 3.8vh !important; font-size: 1.3vh !important; padding: 0 1.6vh !important; display: flex !important; align-items: center !important; }
+
+/* Accueil en tuiles : cadres de la banque */
+#menuBox .homeTiles { gap: 2.3vh !important; }
+#menuBox .homeTile { border-radius: 0.5vh !important; padding: 2vh !important; background: rgba(2, 2, 2, 0.4) !important; }
+#menuBox .homeTile:hover { background: rgba(2, 2, 2, 0.6) !important; border-color: transparent !important; }
+#menuBox .homeTileTitle { font-size: 2.6vh !important; font-weight: 600 !important; }
+#menuBox .homeTileTitle span { font-size: 1.2vh !important; margin-top: 0.4vh; text-transform: none !important; }
+#menuBox .homeTileInfo { font-size: 1.2vh !important; }
+#menuBox .homeTileInfo b { font-size: 1.35vh !important; font-weight: 500 !important; }
+
+/* Cartes produits */
+#menuBox .productList .productBox { border-radius: 0.5vh !important; }
+#menuBox .productList .productBox:hover { background: rgba(2, 2, 2, 0.6) !important; border-color: transparent !important; }
+#menuBox .productBox .productName { font-size: 1.4vh !important; }
+#menuBox .productBox .productName p { font-size: 1vh !important; color: rgba(255, 255, 255, 0.6) !important; }
+#menuBox .productBox .productPrice { font-size: 1.5vh !important; }
+#menuBox .productBox .productButton { border-radius: 2px !important; font-size: 1.35vh !important; }
+
+/* Croix bleu foncé tout en haut à droite */
+#menuBox > .exitBox {
+  top: 1.2vh !important;
+  right: 1.2vh !important;
+  width: 3.6vh !important;
+  height: 3.6vh !important;
+  background: #0f2463 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+}
+#menuBox > .exitBox:hover { background: #163180 !important; }
+#menuBox > .exitBox i { font-size: 1.8vh !important; color: #fff !important; }
+
+/* Icônes intégrées (croix / retour) : ne dépendent plus de Font Awesome */
+.svgIco { width: 1.8vh; height: 1.8vh; color: #fff; display: block; }
+.exitBox .svgIco { width: 1.8vh; height: 1.8vh; }
+
+/* Récompense : même ligne que les autres (sans dégradé ni reflet) */
+#menuBox .dailyBox.categorystyle { border: 0 !important; box-shadow: none !important; }
+#menuBox .dailyBox.categorystyle::after { display: none !important; }
+#menuBox .dailyCatText { padding-top: 0 !important; gap: 0 !important; }
+#menuBox .dailyCatText .categoryTitle { font-size: 1.3vh !important; color: #fff !important; }
+
+/* Aperçu véhicule : boutons en bleu nuit (comme le reste) */
+.vehicleViewPage .vehicleBuyButton { background: #0f2463 !important; border: 0 !important; box-shadow: none !important; border-radius: 2px !important; color: #fff !important; }
+.vehicleViewPage .vehicleBuyButton:hover { background: #163180 !important; box-shadow: none !important; }
+.vehicleViewPage .testButton { background: rgba(2, 2, 2, 0.6) !important; border: 0 !important; box-shadow: none !important; border-radius: 2px !important; }
+.vehicleViewPage .testButton:hover { background: rgba(2, 2, 2, 0.8) !important; }
+
+/* =====================================================================
+   Infos boutique (ID, GoldCoins, VIP) + achats : en haut à droite,
+   sur la même ligne que le titre de la page
+   ===================================================================== */
+#menuBox .mainContent { position: relative; }
+#menuBox .topBar {
+  position: absolute !important;
+  top: 3.6vh;
+  right: 7vh;              /* laisse la place à la croix */
+  height: 5vh;
+  z-index: 3;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.8vh !important;
+}
+#menuBox .topBar .statusSide {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0 !important;
+  height: 4vh;
+  padding: 0 0.4vh !important;
+  width: auto !important;
+}
+#menuBox .topBar .statusBox {
+  height: 100% !important;
+  gap: 1vh;
+  padding: 0 1.2vh !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+#menuBox .topBar .statusBox:last-child { border-right: 0 !important; }
+#menuBox .topBar .quickBuyCoins, #menuBox .topBar .quickBuyVip {
+  width: auto !important;
+  height: 4vh !important;
+  padding: 0 1.6vh !important;
+  white-space: nowrap;
+}
+#menuBox .topBar .statusName { white-space: nowrap !important; }
+
+/* Barre d'infos : juste sous le titre de la page (plus de chevauchement),
+   avec un contour bleu foncé */
+#menuBox .topBar {
+  top: calc(3.6vh + 5vh + 1vh) !important;   /* sous le titre */
+  left: 4.4vh !important;
+  right: auto !important;
+  height: 4vh !important;
+}
+#menuBox .pageHead, #menuBox .productTitleBox { margin-bottom: 5vh !important; }  /* place de la barre */
+#menuBox .topBar .statusSide,
+#menuBox .topBar .quickBuyCoins,
+#menuBox .topBar .quickBuyVip {
+  border: 1px solid #0f2463 !important;
+  box-shadow: inset 0 0 0 1px #0f2463 !important;   /* contour un peu plus marqué */
+}
+#menuBox .topBar .quickBuyCoins:hover, #menuBox .topBar .quickBuyVip:hover { background: #0f2463 !important; }
+#menuBox .topBar .statusBox { border-right-color: rgba(15, 36, 99, 0.9) !important; }
+
+/* Barre d'infos tout en haut ; le titre de la page (Accueil…) passe en dessous */
+#menuBox .topBar { top: 3.6vh !important; height: 4vh !important; }
+#menuBox .pageHead, #menuBox .productTitleBox { margin-top: 5.2vh !important; margin-bottom: 0 !important; }
+
+/* Barre d'infos : en haut à droite (avant la croix), titre de la page en dessous */
+#menuBox .topBar { left: auto !important; right: 7vh !important; }
+
+/* =====================================================================
+   RÉCOMPENSE DU JOUR — carte mise en avant sous le logo, qui clignote
+   ===================================================================== */
+#menuBox .sidebar > .dailyBox.categorystyle {
+  position: relative !important;
+  overflow: hidden !important;
+  height: 7vh !important;
+  min-height: 7vh !important;
+  flex-shrink: 0;
+  padding: 0 1.3vh !important;
+  gap: 1.3vh !important;
+  border-radius: 0.6vh !important;
+  background: linear-gradient(120deg, #0f2463 0%, #1a3a94 55%, #0f2463 100%) !important;
+  border: 1px solid rgba(255, 199, 0, 0.55) !important;
+  animation: dailyGlow 1.6s ease-in-out infinite !important;
+}
+#menuBox .sidebar > .dailyBox.categorystyle:hover { background: linear-gradient(120deg, #163180 0%, #2148b0 55%, #163180 100%) !important; }
+#menuBox .sidebar > .dailyBox.categorystyle.active { border-color: #ffc700 !important; }
+
+/* reflet qui traverse la carte */
+#menuBox .sidebar > .dailyBox.categorystyle::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 48%, transparent 60%) !important;
+  background-size: 260% 100% !important;
+  animation: dailySweep 3.2s ease-in-out infinite !important;
+}
+
+/* lueur dorée qui « clignote » */
+@keyframes dailyGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 199, 0, 0.0), inset 0 0 0 0 rgba(255, 199, 0, 0); }
+  50%      { box-shadow: 0 0 1.4vh 0.1vh rgba(255, 199, 0, 0.45), inset 0 0 0.8vh rgba(255, 199, 0, 0.18); }
+}
+@keyframes dailySweep {
+  0%       { background-position: 130% 0; }
+  55%, 100% { background-position: -130% 0; }
+}
+/* tirage disponible : clignotement plus marqué */
+#menuBox .sidebar > .dailyBox.categorystyle.ready { animation-duration: 1.1s !important; border-color: #ffc700 !important; }
+
+/* icône cadeau dans un carré doré */
+#menuBox .sidebar > .dailyBox .dailyCatIcon {
+  width: 4.2vh !important;
+  height: 4.2vh !important;
+  min-width: 4.2vh !important;
+  border-radius: 0.5vh !important;
+  background: rgba(255, 199, 0, 0.16) !important;
+  border: 1px solid rgba(255, 199, 0, 0.45) !important;
+}
+#menuBox .sidebar > .dailyBox .dailyCatIcon .navIco { width: 2.5vh; height: 2.5vh; color: #ffc700; animation: giftBounce 1.6s ease-in-out infinite; }
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  20%      { transform: translateY(-0.25vh) rotate(-8deg); }
+  40%      { transform: translateY(0) rotate(6deg); }
+  60%      { transform: translateY(0) rotate(0); }
+}
+
+#menuBox .sidebar > .dailyBox .dailyCatText { gap: 0.2vh !important; min-width: 0; }
+#menuBox .sidebar > .dailyBox .dailyCatText .categoryTitle { font-size: 1.35vh !important; font-weight: 600 !important; color: #fff !important; white-space: nowrap; }
+#menuBox .sidebar > .dailyBox .dailyCatText small { font-size: 1.1vh !important; color: #ffd75e !important; }
+
+/* pastille GRATUIT qui clignote */
+#menuBox .sidebar > .dailyBox .dailyDot {
+  margin-left: auto !important;
+  padding: 0.35vh 0.8vh !important;
+  font-size: 0.95vh !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  color: #1b1500 !important;
+  background: #ffc700 !important;
+  border: 0 !important;
+  border-radius: 0.3vh !important;
+  box-shadow: none !important;
+  animation: dotBlink 1.1s steps(1, end) infinite !important;
+}
+@keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* menus : un peu d'air sous la carte */
+#menuBox .homePage { margin-top: 0.4vh; }
+#menuBox .sidebar > .dailyBox .dailyDot {
+  position: absolute !important;
+  right: 1vh !important;
+  bottom: 1vh !important;
+  margin: 0 !important;
+  z-index: 1;
+}
+
+/* =====================================================================
+   Boutons « Acheter des GoldCoins » / « Acheter un VIP » qui brillent
+   (reflet qui passe + lueur douce : dorée pour les GoldCoins, violette pour le VIP)
+   ===================================================================== */
+#menuBox .topBar .quickBuyCoins,
+#menuBox .topBar .quickBuyVip {
+  position: relative !important;
+  overflow: hidden !important;
+}
+#menuBox .topBar .quickBuyCoins::after,
+#menuBox .topBar .quickBuyVip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 48%, transparent 60%);
+  background-size: 260% 100%;
+  animation: buyShine 2.8s ease-in-out infinite;
+}
+#menuBox .topBar .quickBuyVip::after { animation-delay: 1.4s; }
+
+#menuBox .topBar .quickBuyCoins { animation: buyGlowGold 2.2s ease-in-out infinite !important; }
+#menuBox .topBar .quickBuyVip   { animation: buyGlowVip 2.2s ease-in-out infinite 1.1s !important; }
+
+@keyframes buyShine {
+  0%        { background-position: 130% 0; }
+  50%, 100% { background-position: -130% 0; }
+}
+@keyframes buyGlowGold {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 199, 0, 0)); }
+  50%      { filter: drop-shadow(0 0 0.9vh rgba(255, 199, 0, 0.75)); }
+}
+@keyframes buyGlowVip {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(201, 160, 255, 0)); }
+  50%      { filter: drop-shadow(0 0 0.9vh rgba(201, 160, 255, 0.8)); }
+}

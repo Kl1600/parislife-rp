@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+/* PRLF_Core2 : cette interface tourne dans une page commune.
+   Les appels vers « https://<ressource>/<callback> » sont redirigés vers PRLF_Core2 (callback préfixé). */
+(function () {
+  var APP = 'radar', RES = 'PRLF_Core2';
+  window.GetParentResourceName = function () { return RES; };
+  function fix(u) {
+    if (typeof u !== 'string') return u;
+    var m = u.match(/^https?:\/\/([^\/]+)\/(.*)$/);
+    if (!m) return u;
+    var host = m[1];
+    if (host.indexOf('.') !== -1 || host.indexOf('cfx-nui') === 0) return u; // vrai site / fichier local
+    return 'https://' + RES + '/' + APP + '__' + m[2];
+  }
+  var f = window.fetch;
+  window.fetch = function (u, o) { return f.call(this, fix(u), o); };
+  var op = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (meth, u) {
+    var a = Array.prototype.slice.call(arguments); a[1] = fix(u);
+    return op.apply(this, a);
+  };
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Player</title>
+</head>
+<body>
+    <audio id="soundPlayer" hidden>
+        <!-- Le son sera chargé dynamiquement -->
+    </audio>
+    <script>
+        window.addEventListener('message', function(event) {
+            if (event.data.transactionType === 'playSound') {
+                const player = document.getElementById('soundPlayer');
+                player.src = event.data.transactionFile; // URL du fichier son
+                player.volume = event.data.transactionVolume || 1.0; // Volume par défaut à 1.0
+                console.log("Playing sound:", player.src); // Log pour vérifier
+                player.play().catch(err => console.error("Error playing sound:", err)); // Gestion des erreurs
+            }
+        });
+    </script>
+</body>
+</html>

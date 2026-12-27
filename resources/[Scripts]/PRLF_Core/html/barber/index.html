@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Coiffeur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Bulle « E Coiffeur » -->
+    <div id="prompt" class="prompt hidden">
+        <div class="key" id="promptKey">E</div>
+        <div class="text" id="promptLabel">Coiffeur</div>
+    </div>
+
+    <!-- Menu coiffeur : même design que la création de personnage -->
+    <div id="shop" class="barber hidden" role="dialog" aria-label="Coiffeur">
+        <!-- Zone libre : cliquer-glisser sur le personnage pour le faire tourner -->
+        <div class="rotate-layer" id="rotateLayer" title="Clique et glisse pour faire tourner ton personnage"></div>
+        <div class="rotate-hint">🖱️ Clique sur ton personnage et glisse pour le faire tourner</div>
+
+        <div class="b-logo"><img src="img/logo.png" alt="Parislife"></div>
+
+        <nav class="b-nav">
+            <ul class="b-nav-list">
+                <li class="selected"><img src="img/apparence.svg" alt=""><span>Apparence</span></li>
+            </ul>
+            <div class="b-nav-bottom">
+                <button class="b-submit" id="bCancel" type="button">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></svg>
+                    <span>Annuler</span>
+                </button>
+                <button class="b-submit valider" id="bBuy" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                    <span id="bBuyLabel">Valider</span>
+                </button>
+            </div>
+        </nav>
+
+        <section class="b-content">
+            <div class="b-head">
+                <h2 class="b-title">Sélectionnez une catégorie</h2>
+                <button class="b-reset" id="bReset" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M4.5 9A8 8 0 0 1 19 7.5M19.5 3v4.5H15M19.5 15A8 8 0 0 1 5 16.5M4.5 21v-4.5H9"/></svg>
+                    Réinitialiser
+                </button>
+            </div>
+            <div class="b-cats" id="bCats"></div>
+            <div class="b-fields" id="bFields"></div>
+            <div class="b-price">Prix de la coupe : <b id="bPrice">0 €</b> · payé par carte à la validation</div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

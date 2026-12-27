@@ -1,0 +1,182 @@
+/* Ajouts au design SeedClothes (mêmes couleurs, mêmes formes) */
+
+.hidden { display: none !important; }
+
+/* Article sélectionné (dans le panier) */
+.item.selected {
+    background: rgba(0, 28, 110, 0.85);
+}
+
+.item-color {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.item-id {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* Sous-onglets des accessoires */
+.subcategories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.5px;
+    margin-top: -15px;
+    margin-bottom: 20px;
+}
+
+.subcategory {
+    width: 81px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: 0.2s;
+}
+
+.subcategory:hover { background: rgba(0, 28, 110, 0.6); }
+.subcategory.active { background: rgba(0, 28, 110, 0.85); }
+
+.items-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.6;
+    padding: 30px 0;
+}
+
+/* Fenêtres (nom de tenue / confirmation) */
+.modal-title {
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.modal-error {
+    color: #ff4d4d;
+    font-size: 11px;
+    min-height: 14px;
+    margin: -8px 0 8px;
+}
+
+.confirm-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.4);
+    padding: 25px;
+    border-radius: 2px;
+    z-index: 1000;
+    width: 300px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.confirm-actions button {
+    flex: 1;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: 0.2s;
+}
+
+.confirm-no { background: #ff0000; color: white; }
+.confirm-yes { background: #071f6e; color: white; }
+.confirm-actions button:hover { opacity: 0.9; }
+
+/* Cartes de l'accueil (panier / dupliquer) */
+.outfit-item .outfit-lines {
+    font-size: 11px;
+    opacity: 0.8;
+    text-align: center;
+    line-height: 1.5;
+    max-height: 80px;
+    overflow: hidden;
+}
+
+.outfit-item .outfit-price {
+    color: #00ff9d;
+    font-size: 12px;
+}
+
+.outfit-preview.duplicate {
+    background-image: url('icons/create.png');
+}
+
+/* La ligne des sous-onglets prend de la place : on raccourcit la grille */
+.subcategories:not(.hidden) + .items-container {
+    max-height: 520px;
+}
+
+
+/* =====================================================================
+   Bulle « E » — copie du prompt de la location (PRLF_Core)
+   Le menu fermé ne cache que le menu : la bulle reste visible.
+   ===================================================================== */
+body.hidden {
+    display: block !important;
+    background: transparent !important;
+    pointer-events: none;
+}
+
+body.hidden > *:not(.prompt) {
+    display: none !important;
+}
+
+.prompt {
+    position: fixed;
+    z-index: 2000;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    background: rgba(18, 18, 20, 0.72);
+    border-radius: 10px;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.12s ease;
+    pointer-events: none;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.prompt.prompt-off { opacity: 0; }
+
+.prompt-key {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    background: linear-gradient(180deg, #0a2a8c, #071f6e);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prompt-text {
+    color: #e9e9ea;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}

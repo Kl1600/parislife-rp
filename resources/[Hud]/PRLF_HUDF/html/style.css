@@ -1,0 +1,1514 @@
+@import url("https://use.fontawesome.com/releases/v5.6.3/css/all.css");
+@font-face {
+  font-family: "Roboto";
+  src: url("fonts/Roboto-Bold.woff2") format("woff2"),
+    url("fonts/Roboto-Bold.woff") format("woff"),
+    url("fonts/Roboto-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("fonts/Roboto-Regular.woff2") format("woff2"),
+    url("fonts/Roboto-Regular.woff") format("woff"),
+    url("fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+    --primary-blue: #0f1e5000;
+    /* Verre fumé Parislife (gris neutre comme la barre « Vous êtes : ... », remplace l'ancien bleu foncé) */
+    --glass-blue: rgba(22, 22, 24, 0.6);
+    --glass-blue-dark: rgba(22, 22, 24, 0.6);
+    --glass-blue-light: rgba(22, 22, 24, 0.4);
+    --text-white: #ffffff;
+    --accent-blue: #00c3ff;
+    --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.1);
+    --blur-amount: 12px;
+}
+
+
+html {
+  overflow: hidden;
+}
+
+.outline {
+  position: fixed;
+  bottom: 7%;
+  left: -1.3%;
+  overflow: hidden;
+  width: 29.629vh;
+  text-align: center;
+}
+
+.border {
+  width: 23.851vh;
+  height: 22.851vh;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  position: relative;
+  top: 42px;
+  display: inline-block;
+}
+
+#container {
+
+  color: white;
+  position: absolute;
+  height: 100%;
+  border-radius: 5px;
+  /* ParislifeRP : plus d'inclinaison 3D, les anneaux restent bien ronds */
+  transform: none;
+}
+
+
+.box {
+  width: 100%;
+  background-color: #2c2e3600;
+  text-align: center;
+
+  position: absolute;
+  left: 20px;
+  background-color: rgba(50, 50, 50, 0);
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.box2 {
+  width: 85%;
+  background-color: #2c2e3600;
+  padding-left: 5px;
+  padding-right: 8px;
+  text-align: center;
+
+  background-color: rgba(50, 50, 50, 0);
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.box3 {
+  width: 85%;
+  background-color: #2c2e3600;
+  padding-left: 17px;
+  padding-right: 8px;
+  text-align: center;
+
+  background-color: rgba(50, 50, 50, 0);
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.iconbox {
+  position: relative;
+  text-align: center;
+  width: 2.5vh;
+  border: 2px;
+  background-color: rgba(49, 49, 49, 0);
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.iconhudboof {
+  position: absolute;
+  top: 25%;
+  left: 32%;
+  font-size: 1.5vmin;
+}
+
+.text {
+  font-size: 1.2vmin;
+  transform: translateY(-50%);
+
+  font-family: "Poppins", sans-serif;
+}
+
+.status-bar {
+  position: relative;
+  margin-left: 0.1vw;
+  float: left;
+  height: 30%;
+  width: 20%;
+  transition: 0.4s;
+  transform: translateY(110%);
+  z-index: 9;
+}
+
+.status-back {
+  position: relative;
+  margin-left: 0.1vw;
+  height: 30%;
+  width: 100%;
+  transform: translateY(110%);
+  z-index: 1;
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+.bg {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, var(--glass-blue), var(--glass-blue-dark));
+  border-radius: 5px;
+  float: left;
+  display: flex;
+  height: 3vh;
+}
+
+
+
+#health {
+  background-color: red;
+  border-radius: 10px;
+}
+
+#hunger {
+  background-color: orange;
+  border-radius: 10px;
+}
+
+#thirst {
+  background-color: #23ccff;
+  border-radius: 10px;
+}
+
+#armor {
+  background-color: #292929;
+  border-radius: 10px;
+}
+
+#oxygen {
+  background-color: darkblue;
+  border-radius: 10px;
+}
+
+#drogue {
+  background-color: blueviolet;
+  border-radius: 10px;
+}
+
+#alcool {
+  background-color: limegreen;
+  border-radius: 10px;
+}
+
+
+
+*,
+*:before,
+*:after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  width: 100%;
+  height: 100%;
+
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  font-family: "Roboto",
+    sans-serif;
+  font-weight: normal;
+  overflow: hidden;
+  height: 100%;
+}
+
+
+
+#ui {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+div.separator {
+  display: block;
+  clear: both;
+  width: 100%;
+}
+
+
+
+
+.icon {
+  display: block;
+  position: relative;
+  padding: 10px 8px;
+  margin: 10px 5px 0 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 100px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--glass-blue), var(--glass-blue-dark));
+}
+
+.icon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #FFF;
+  z-index: 11;
+  font-size: 15px;
+}
+
+.icon img {
+  width: 16px;
+  margin: -3px 0 0 0;
+}
+
+.icon span {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 0);
+  width: 100%;
+  height: 100%;
+}
+
+.icon.text {
+  display: inline-block;
+  overflow: visible;
+  width: auto;
+  padding: 0;
+}
+
+.icon.text i {
+  display: inline-block;
+  float: left;
+  transform: translate(0%, 0%);
+  left: 0;
+  top: 0;
+  position: relative;
+  padding: 10px 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 100px;
+  color: #FFF;
+}
+
+.icon.text i:before {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.icon.text span {
+  position: relative;
+  width: auto;
+  height: auto;
+  left: 0;
+  transform: translate(0, 0);
+  display: inline-block;
+  font-size: 12px;
+  padding: 7px 15px 0 10px;
+  font-weight: 700;
+  color: #FFF;
+}
+
+
+.icon.dying:not(.customstatus) span {
+  animation: trew-status-blink 500ms infinite;
+}
+
+.icon.pulse i {
+  animation: trew-pulse 500ms 1;
+}
+
+
+
+
+.info {
+  position: absolute;
+}
+
+.info.server {
+  top: 10px;
+  right: 26px;
+  width: 90px;
+  height: 90px;
+}
+
+.info.server #server img {
+  max-width: 100%;
+  opacity: 0.75;
+}
+
+.info.player {
+  margin-top: 15px;
+  left: 50%;
+  transform: translate(-50%);
+  text-align: center;
+}
+
+
+
+.info.player #money div[id] {
+  float: right;
+}
+
+.info.player #money {
+  clear: both;
+}
+
+.info.player #money #wallet i {
+  background: linear-gradient(180deg, #18b70b 0%, #128c08 100%);
+}
+
+.info.player #money #blackMoney i {
+  background: linear-gradient(180deg, #c70a0a 0%, #960505 100%);
+}
+
+.info.player #money #bank i {
+  background: linear-gradient(180deg, #474747 0%, #252525 100%);
+}
+
+.info.player #money #society i {
+  background: linear-gradient(180deg, #874c14 0%, #6a3c10 100%);
+}
+
+/*.info.player #money #wallet i:before  { content: '\f153';  }*/
+
+
+.info.player #status {
+  clear: both;
+}
+
+.info.player #status ul {
+  margin: 10px 0 0 0;
+}
+
+.info.player #status ul li {
+  float: right;
+}
+
+.info.player #status ul li#health span {
+  background: linear-gradient(180deg, #ff0000 0%, #aa0000 100%);
+}
+
+.info.player #status ul li#armor span {
+  background: linear-gradient(180deg, #0bcfe6 0%, #0aa3b5 100%);
+}
+
+.info.player #status ul li#stamina span {
+  background: linear-gradient(180deg, #ffb700 0%, #e0a102 100%);
+}
+
+.info.player #status ul li#hunger span {
+  background: linear-gradient(180deg, #ff8000 0%, #cd6700 100%);
+}
+
+.info.player #status ul li#thirst span {
+  background: linear-gradient(180deg, #00c3ff 0%, #008fbb 100%);
+}
+
+.info.player #status ul li#health.dead {
+  animation: trew-pulse 500ms infinite;
+}
+
+.info.player #status ul li#health.dead span {
+  height: 0 !important;
+}
+
+.info.player #status ul li#health.dead i.fas:before {
+  content: '\f714';
+}
+
+.info.vehicle {
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 11;
+}
+
+.info.vehicle.active {
+  opacity: 1;
+}
+
+.info.vehicle.inactive {
+  opacity: 0;
+}
+
+
+.info.vehicle #speedometer {
+  position: relative;
+  width: 270px;
+  height: 130px;
+}
+
+.info.vehicle #speedometer svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, 0) rotate(138deg);
+  width: 130px;
+}
+
+.info.vehicle #speedometer svg circle {
+  display: block;
+  fill: transparent;
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 75;
+  transform-origin: 50% 50%;
+}
+
+.info.vehicle #speedometer svg circle.mask {
+  stroke: rgba(0, 0, 0, 0.35);
+}
+
+.info.vehicle #speedometer svg circle.speed {
+  stroke: url(#speed-gradient);
+  stroke-dashoffset: 180;
+}
+
+.info.vehicle #speedometer svg:first-child {
+  z-index: 11;
+}
+
+
+.info.vehicle #speedometer svg circle {
+  transition: all 250ms linear;
+}
+
+.info.vehicle #speedometer svg circle.zero {
+  stroke: #00c3ff;
+  stroke-dashoffset: 235;
+}
+
+.info.vehicle #speedometer svg circle.twentyfive {
+  stroke: #18b70b;
+  stroke-dashoffset: 180;
+}
+
+.info.vehicle #speedometer svg circle.fifty {
+  stroke: #ff8000;
+  stroke-dashoffset: 125;
+}
+
+.info.vehicle #speedometer svg circle.seventyfive {
+  stroke: #ff0000;
+  stroke-dashoffset: 75;
+}
+
+
+.info.vehicle #speedometer #vehicle-speed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #FFF;
+}
+
+.info.vehicle #speedometer #vehicle-speed span {
+  display: block;
+  font-weight: 900;
+  font-size: 30px;
+  text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.75);
+}
+
+.info.vehicle #speedometer #vehicle-speed strong {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 5px;
+  border-radius: 100px;
+  text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.75);
+  transition: all 150ms linear;
+}
+
+.info.vehicle #speedometer #vehicle-speed strong.on {
+  background: #18b70b;
+}
+
+.info.vehicle #speedometer #vehicle-gear,
+.info.vehicle #speedometer #vehicle-others {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 69px;
+  transform: translate(-50%, 0);
+  margin: auto;
+  border: 2px solid transparent;
+}
+
+.info.vehicle #speedometer #vehicle-gear.pulsing {
+  animation: trew-siren 1s infinite;
+}
+
+.info.vehicle #speedometer #vehicle-gear i {
+  top: -2px;
+}
+
+.info.vehicle #speedometer #vehicle-gear span {
+  padding: 5px 15px 0 10px;
+}
+
+
+.info.vehicle #speedometer #vehicle-status-left {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.info.vehicle #speedometer #vehicle-status-left ul li {
+  float: left;
+}
+
+.info.vehicle #speedometer #vehicle-status-right {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.info.vehicle #speedometer #vehicle-status-right ul li {
+  float: left;
+}
+
+.info.vehicle #speedometer li#seatbelt span {
+  background: linear-gradient(180deg, #ff0000 0%, #aa0000 100%);
+}
+
+.info.vehicle #speedometer li#seatbelt.on span {
+  background: linear-gradient(180deg, #18b70b 0%, #128c08 100%);
+}
+
+.info.vehicle #speedometer li#fuel span {
+  background: linear-gradient(180deg, #ff8000 0%, #cd6700 100%);
+}
+
+.info.vehicle #speedometer li#lights.normal span,
+.info.vehicle #speedometer li#lights.high span {
+  background: linear-gradient(180deg, #00c3ff 0%, #008fbb 100%);
+}
+
+.info.vehicle #speedometer li#signals.dying span {
+  background: linear-gradient(180deg, #18b70b 0%, #128c08 100%);
+  animation: trew-status-blink 750ms infinite;
+}
+
+
+
+
+
+
+
+
+.info.weapon {
+  bottom: 85px;
+  right: 25px;
+}
+
+.info.weapon.armed {
+  display: block;
+  opacity: 1;
+}
+
+.info.weapon.unarmed {
+  display: none;
+  opacity: 0;
+}
+
+.info.weapon #weapon_image {
+  float: left;
+  width: 200px;
+  height: 40px;
+  text-align: left;
+  position: relative;
+}
+
+.info.weapon #weapon_image img {
+  position: absolute;
+  top: 50%;
+  right: 25px;
+  transform: translateY(-50%);
+  height: 40px;
+}
+
+.info.weapon #weapon_bullets {
+  color: #FFF;
+  float: left;
+  width: 35px;
+  text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.75);
+  line-height: 1;
+}
+
+.info.weapon #weapon_bullets .clip {
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.info.weapon #weapon_bullets .ammo {
+  font-weight: 700;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+
+.info.weapon #bullets {
+  margin: 0;
+  float: left;
+  margin: 5px 0 0 20px;
+  overflow: visible;
+  transform: scale(1.1);
+}
+
+.info.weapon #bullets i {
+  color: #FFF;
+  float: right;
+  height: 34px;
+  width: 34px;
+  border-radius: 100px;
+}
+
+.info.weapon #bullets i.clone {
+  background: none;
+  position: absolute;
+  float: none;
+  top: 15px;
+  left: inherit;
+  left: 10px;
+  opacity: 0;
+}
+
+.info.weapon #bullets.shooting i.clone {
+  animation: trew-bullets 250ms 1;
+}
+
+.info.weapon #bullets i img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -35%);
+}
+
+
+
+
+
+
+.info.radio {
+  bottom: 19px;
+  right: 25px;
+  z-index: 11;
+}
+
+.info.radio #voice {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #18b70b 0%, #128c08 100%);
+  text-align: center;
+  padding: 7px 0 0 0;
+  transition: all 0.1s linear;
+}
+
+.info.radio #voice.whisper {
+  background: linear-gradient(180deg, #ffb700 0%, #e0a102 100%);
+}
+
+.info.radio #voice.normal {
+  background: linear-gradient(180deg, #18b70b 0%, #128c08 100%);
+}
+
+.info.radio #voice.shout {
+  background: linear-gradient(180deg, #ff0000 0%, #aa0000 100%);
+}
+
+.info.radio #voice i.fas {
+  font-size: 18px;
+  color: #FFF;
+}
+
+.info.radio #voice.speak {
+  animation: trew-soundwave 1s infinite;
+}
+
+.info.time-and-place {
+  position: absolute;
+  bottom: 18px;
+  right: 65px;
+  height: 38px;
+  font-size: 11px;
+  color: #FFF;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 100px;
+  text-align: right;
+}
+
+.info.time-and-place .data {
+  position: relative;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+.info.time-and-place .data div {
+  padding: 0 25px;
+}
+
+
+
+@keyframes trew-siren {
+  0% {
+    border-color: rgba(255, 0, 0, 0);
+    box-shadow: 0 0 10px 10px rgba(255, 0, 0, 0);
+  }
+
+  50% {
+    border-color: rgba(255, 0, 0, 1);
+    box-shadow: 0 0 10px 10px rgba(255, 0, 0, 0.50);
+  }
+
+  100% {
+    border-color: rgba(255, 0, 0, 0);
+    box-shadow: 0 0 10px 10px rgba(255, 0, 0, 0);
+  }
+}
+
+@keyframes trew-soundwave {
+  0% {
+    box-shadow: 0 0 0 0px rgba(255, 255, 255, 0.75);
+  }
+
+  100% {
+    box-shadow: 0 0 0 25px rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes trew-status-blink {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes trew-pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.5);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes trew-speed {
+  0% {
+    stroke-dashoffset: 280;
+  }
+
+  50% {
+    stroke-dashoffset: 75;
+  }
+
+  100% {
+    stroke-dashoffset: 280;
+  }
+}
+
+@keyframes trew-bullets {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(30px, -60px) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes trew-rainbow {
+
+  100%,
+  0% {
+    background: rgba(255, 0, 0, 0.70);
+  }
+
+  8% {
+    background: rgba(255, 127, 0, 0.70);
+  }
+
+  16% {
+    background: rgba(230, 205, 23, 0.70);
+  }
+
+  25% {
+    background: rgba(127, 255, 0, 0.70);
+  }
+
+  33% {
+    background: rgba(0, 255, 0, 0.70);
+  }
+
+  41% {
+    background: rgba(0, 255, 127, 0.70);
+  }
+
+  50% {
+    background: rgba(0, 255, 255, 0.70);
+  }
+
+  58% {
+    background: rgba(0, 127, 255, 0.70);
+  }
+
+  66% {
+    background: rgba(0, 0, 255, 0.70);
+  }
+
+  75% {
+    background: rgba(127, 0, 255, 0.70);
+  }
+
+  83% {
+    background: rgba(255, 0, 255, 0.70);
+  }
+
+  91% {
+    background: rgba(255, 0, 127, 0.70);
+  }
+
+}
+
+.hud-info-left {
+  position: absolute;
+  top: 18px;
+  right: 140px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1000;
+}
+
+#server-logo-unified {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+#server-logo-unified img {
+  height: 7.5vh;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 0 0.5vh rgba(255, 255, 255, 0.1));
+}
+
+.hud-divider-unified {
+  width: 1px;
+  height: 3.5vh;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.hud-data-unified {
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+}
+
+.hud-row-unified {
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+  font-weight: 600;
+  font-size: 1.7vh;
+  text-shadow: 0px 0.2vh 0.4vh rgba(0, 0, 0, 0.5);
+}
+
+.hud-row-unified i {
+  font-size: 1.6vh;
+  color: #ffffff; /* icônes en blanc */
+  opacity: 0.9;
+}
+
+.hud-time-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+#hud-only-date {
+  font-size: 1.1vh;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+#hud-only-time {
+  font-size: 1.8vh;
+  font-weight: 800;
+  letter-spacing: 0.05vh;
+}
+
+#hud-id-unified {
+  color: #ffffff;
+}
+
+#hud-count-unified {
+  color: #ffffff;
+}
+
+.hud-info-left:hover,
+#server-logo-unified:hover {
+  background: linear-gradient(135deg, var(--glass-blue), var(--glass-blue-dark));
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.hud-data-unified {
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+}
+
+.hud-row-unified {
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+  font-weight: 600;
+  font-size: 1.7vh;
+  text-shadow: 0px 0.2vh 0.4vh rgba(0, 0, 0, 0.5);
+}
+
+.hud-row-unified i {
+  font-size: 1.6vh;
+  color: #ffffff; /* icônes en blanc */
+  opacity: 0.9;
+}
+
+.hud-time-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+#hud-only-date {
+  font-size: 1.1vh;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+#hud-only-time {
+  font-size: 1.8vh;
+  font-weight: 800;
+  letter-spacing: 0.05vh;
+}
+
+#hud-id-unified {
+  color: #ffffff;
+}
+
+#hud-count-unified {
+  color: #ffffff;
+}
+
+.hud-info-left:hover,
+#server-logo-unified:hover {
+  background: linear-gradient(135deg, var(--glass-blue), var(--glass-blue-dark));
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ParislifeRP : blocs en forme de pilule, comme la barre de localisation */
+.bg {
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+/* ParislifeRP : heure, date et ID en bas à gauche, au-dessus des barres
+   faim / soif, dans une pilule en verre fumé (même inclinaison que les barres) */
+#container .hud-info-left {
+  top: auto;
+  right: auto;
+  left: 367px;
+  bottom: 68px;
+  gap: 14px;
+  padding: 5px 14px;
+  white-space: nowrap;
+  background: var(--glass-blue);
+  border-radius: 100px;
+}
+
+#container .hud-info-left:hover {
+  transform: none;
+}
+
+/* ===========================================================
+   ParislifeRP : statuts vie / faim / soif en anneaux
+   =========================================================== */
+:root {
+  --ring-health: #ff4d5e;
+  --ring-hunger: #ffa53b;
+  --ring-thirst: #3ec5ff;
+  --ring-size: 38px;
+}
+
+#container .status-rings {
+  position: absolute;
+  left: 350px; /* à côté de la minimap arrondie (plus large que l'originale) */
+  bottom: 52px; /* centré verticalement sur la minimap */
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.status-ring {
+  position: relative;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: 50%;
+  background: var(--glass-blue);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.status-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.status-ring .ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 3.5;
+}
+
+.status-ring .ring-fill {
+  fill: none;
+  stroke: var(--ring-color);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px var(--ring-color));
+  transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease;
+}
+
+.status-ring i {
+  position: relative;
+  font-size: 13px;
+  color: var(--ring-color);
+  transition: opacity 0.2s ease;
+}
+
+/* Valeur en % : remplace l'icône au survol (menu admin / curseur) */
+.status-ring .ring-value {
+  position: absolute;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.status-ring:hover i { opacity: 0; }
+.status-ring:hover .ring-value { opacity: 1; }
+
+#ring-health { --ring-color: var(--ring-health); }
+#ring-hunger { --ring-color: var(--ring-hunger); }
+#ring-thirst { --ring-color: var(--ring-thirst); }
+
+/* Statut bas (20 % ou moins) : l'anneau pulse */
+.status-ring.low {
+  animation: ring-pulse 1.2s ease-in-out infinite;
+}
+.status-ring.low i {
+  animation: ring-blink 1.2s ease-in-out infinite;
+}
+
+/* Statut à zéro : icône grisée */
+.status-ring.empty i {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 0 var(--ring-color); }
+  50%      { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 12px 1px var(--ring-color); transform: scale(1.06); }
+}
+
+@keyframes ring-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+/* ===========================================================
+   ParislifeRP : compteur de vitesse (style fb_speedometer)
+   L'ancien compteur (.info.vehicle) est masqué
+   =========================================================== */
+.info.vehicle { display: none !important; }
+
+#fb-speedo .huds {
+  position: absolute;
+  left: 50%;
+  /* centré sur l'écran ; scale() = taille du compteur (1 = taille d'origine) */
+  transform: translateX(-50%) scale(0.8);
+  transform-origin: 50% 100%;
+  bottom: 15px; /* hauteur du compteur */
+  padding: 0;
+  width: 10vh;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+#fb-speedo .huds .background,
+#fb-speedo .huds .outer {
+  transform: rotate(-180deg);
+  transform-origin: 50% 50%;
+}
+
+#fb-speedo .huds .progress {
+  transition: 0.35s stroke-dashoffset;
+  transform: rotate(140deg);
+  transform-origin: 50% 50%;
+}
+
+#fb-speedo .huds .kilometers {
+  text-align: center;
+  font-size: small;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#fb-speedo .huds .speedometer { position: relative; }
+
+#fb-speedo .huds .speedometer .text,
+#fb-speedo .huds .speedometer .circle {
+  position: absolute;
+  bottom: 1vh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#fb-speedo .huds .speedometer .circle {
+  transform: scale(2.5) translateX(-20%);
+  width: 50px;
+  height: 50px;
+}
+
+#fb-speedo .huds .speedometer svg .outer {
+  opacity: 0.3;
+  transform: rotate(180deg) scale(1.2);
+}
+
+#fb-speedo .huds .speedometer .text .speed {
+  color: #fff;
+  font-size: 26px;
+}
+
+#fb-speedo .huds .speedometer .text .kmh {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+#fb-speedo .huds .fuel {
+  position: absolute;
+  right: -50%;
+}
+
+#fb-speedo .huds .fuel g {
+  transform: translate(16px, 13px);
+}
+
+/* =====================================================================
+   ParislifeRP : contour bleu foncé autour des infos du haut
+   (Cité/Groupe, Métier, Banque, Espèces) — contour intérieur, la taille
+   des pastilles ne change pas.
+   ===================================================================== */
+.info.player #money .icon.text {
+  box-shadow: inset 0 0 0 2px #0f2463, 0 0 6px rgba(15, 36, 99, 0.55);
+}
+
+/* Encadré « Vous êtes : … » en bas à droite : même contour bleu foncé */
+.info.time-and-place {
+  box-shadow: inset 0 0 0 2px #0f2463, 0 0 6px rgba(15, 36, 99, 0.55);
+}
+
+/* Anneaux vie / faim / soif : contour bleu foncé autour de chaque rond
+   (élément à part, pour ne pas gêner l'animation de clignotement quand c'est bas) */
+.status-ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid #0f2463;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(15, 36, 99, 0.55);
+  pointer-events: none;
+}
+
+/* Logo Parislife en haut à droite : un peu plus grand (7.5vh à l'origine) */
+#server-logo-unified img { height: 8vh; filter: drop-shadow(0 0 0.35vh rgba(0,0,0,0.85)) drop-shadow(0 0.15vh 0.6vh rgba(0,0,0,0.6)); } /* ParislifeRP : nouveau logo + ombre pour rester lisible sur fond clair */
+
+/* Jauge d'essence un peu plus collée au compteur de vitesse (-50% à l'origine) */
+#fb-speedo .huds .fuel { right: -32%; }
+
+
+/* =====================================================================
+   ParislifeRP : panneau statuts (design seedproject, en bleu Parislife)
+   Remplace les anneaux vie / faim / soif.
+   ===================================================================== */
+:root {
+  --pl-panel: rgba(11, 11, 11, 0.5);        /* fond des blocs : identique à seedproject */
+  --pl-box: rgb(23, 23, 23);                /* fond des cases faim/soif et des barres : identique à seedproject */
+  --pl-blue: #0a2a8c;      /* bleu foncé Parislife (faim, soif, armure) */
+  --pl-health: #0a2a8c;    /* vie */
+}
+
+.pl-status {
+  position: absolute;
+  left: 16.5vw;    /* même écart que seedproject : 5 % de la minimap + 5 px (≈ 317 px en 1920×1080) */
+  bottom: 3.45vh;  /* aligné sur le bas de la minimap (≈ 37 px en 1080p) */
+  width: 20em;
+  font-size: 1.3333vh; /* = 14,4 px en 1080p : la taille suit la résolution, comme la minimap */
+  font-family: "Hind Madurai", Arial, sans-serif; /* même police que seedproject */
+  display: flex;
+  flex-direction: column;
+  gap: .5em;
+  color: #fff;
+  user-select: none;
+}
+.pl-top { display: flex; gap: .5em; width: 100%; }
+.pl-infos, .pl-perks, .pl-bottom { background: var(--pl-panel); border-radius: .35em; }
+.pl-infos {
+  width: 50%;
+  padding: .9em .6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pl-name {
+  margin: 0;
+  max-width: 100%;
+  font-weight: 600;
+  font-size: 1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-age { margin: 0; font-size: .8em; color: rgba(255, 255, 255, .7); }
+.pl-perks {
+  width: 50%;
+  padding: .75em .5em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.pl-perk {
+  position: relative;
+  width: 2.75em;
+  height: 2.75em;
+  margin: 0 .5em;
+  border-radius: .35em;
+  background: var(--pl-box);
+  overflow: hidden;
+}
+.pl-perk-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--pl-blue);
+  transform: translateY(0%);
+  transition: transform .6s ease;
+}
+.pl-perk-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pl-perk-icon svg { width: 1.5em; height: 1.5em; stroke-width: 1.5px; }
+.pl-perk.low .pl-perk-fill { animation: pl-pulse 1.2s ease-in-out infinite; }
+.pl-bottom { height: 6em; display: flex; flex-direction: column; justify-content: center; }
+.pl-bar-row { display: flex; align-items: center; height: 40%; }
+.pl-bar-icon { width: 1.3em; height: 2em; margin-left: 1em; }
+.pl-bar {
+  position: relative;
+  width: 75%;
+  height: .8em;
+  margin-left: auto;
+  margin-right: 1.4em;
+  border-radius: .2em;
+  background: var(--pl-box);
+  overflow: hidden;
+}
+.pl-bar-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  width: 0%;
+  border-radius: .2em;
+  transition: width .3s linear;
+}
+#pl-armor { background: var(--pl-blue); }
+#pl-health { background: var(--pl-health); }
+@keyframes pl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* =====================================================================
+   ParislifeRP : barre du haut (liquide / banque / métier / groupe)
+   Même design que le panneau statuts : blocs sombres, icônes en case bleue.
+   ===================================================================== */
+.pl-topbar {
+  position: absolute;
+  top: 1.6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: .55em .4em;
+  background: var(--pl-panel);   /* un seul bloc pour toute la barre */
+  border-radius: .35em;
+  font-size: 1.3333vh;            /* même taille que le panneau statuts */
+  font-family: "Hind Madurai", Arial, sans-serif;
+  color: #fff;
+  user-select: none;
+  white-space: nowrap;
+}
+.pl-tb-item {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  padding: 0 1.1em 0 .55em;
+}
+/* fin trait de séparation entre les éléments */
+.pl-tb-item + .pl-tb-item { border-left: 1px solid rgba(255, 255, 255, .12); padding-left: 1.1em; }
+.pl-tb-icon {
+  width: 2.4em;
+  height: 2.4em;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .35em;
+  background: var(--pl-blue);
+}
+.pl-tb-icon svg { width: 1.35em; height: 1.35em; stroke-width: 1.5px; }
+.pl-tb-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.pl-tb-txt small { font-size: .78em; color: rgba(255, 255, 255, .7); }
+.pl-tb-txt span { font-size: 1.05em; font-weight: 600; max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
+/* petit éclat quand l'argent change */
+.pl-tb-item.pulse .pl-tb-icon { animation: pl-pulse .6s ease-in-out 2; }
+
+/* ParislifeRP : barre du haut à la taille de l'ancien HUD (≈ 30 px de haut en 1080p, texte 12 px) */
+.pl-topbar { top: .93vh; font-size: 1.1111vh; padding: .375em .3em; }
+.pl-tb-item { gap: .55em; padding: 0 .9em 0 .375em; }
+.pl-tb-item + .pl-tb-item { padding-left: .9em; }
+.pl-tb-icon { width: 1.75em; height: 1.75em; border-radius: .3em; }
+.pl-tb-icon svg { width: 1.1em; height: 1.1em; }
+.pl-tb-txt small { display: none; }            /* une seule ligne, comme l'ancien HUD */
+.pl-tb-txt span { font-size: 1.08em; }
+/* icônes bien centrées dans leur case bleue */
+.pl-tb-icon { line-height: 0; text-align: center; }
+.pl-tb-icon svg { display: block; margin: auto; flex: 0 0 auto; }
+/* pas de traits de séparation entre les éléments */
+.pl-tb-item + .pl-tb-item { border-left: none; }
+/* espacement réduit entre les éléments de la barre */
+.pl-tb-item { gap: .45em; padding: 0 .55em 0 .375em; }
+.pl-tb-item + .pl-tb-item { padding-left: .2em; }
+
+/* ParislifeRP : panneau du bas plus petit, même rapport de taille avec la minimap que sur la
+   capture de référence (largeur ≈ 82 % de la minimap, hauteur ≈ 63 %) : tout le panneau est en em,
+   on réduit donc seulement sa taille de base (1.3333vh -> 1.04vh, soit -22 %) */
+.pl-status { font-size: 1.04vh; }
+
+/* ParislifeRP : logo remonté un peu, position en vh (même rendu sur toutes les résolutions) */
+#server-logo-unified { top: 0.8vh; right: 1.4vh; }
+
+/* ParislifeRP : panneau du bas adapté à tous les formats d'écran (4:3, 5:4, 16:10, 16:9, 21:9).
+   La minimap de GTA fait toujours 25 % de la HAUTEUR de l'écran en largeur : l'écart est donc
+   exprimé en vh (et non plus en vw, qui suit la largeur), comme la taille du panneau.
+   29.35vh = 317 px en 1080p, identique à avant. */
+.pl-status { left: 29.35vh; }
+
+/* =====================================================================
+   ParislifeRP : barre du haut au style rond de l'ancien HUD
+   une pastille arrondie par info, icône dans un rond bleu, contour bleu foncé
+   ===================================================================== */
+.pl-topbar {
+  background: none;
+  padding: 0;
+  gap: .9em;
+  border-radius: 0;
+  top: 1.39vh;
+  font-family: 'Poppins', 'Hind Madurai', Arial, sans-serif;
+}
+.pl-tb-item,
+.pl-tb-item + .pl-tb-item {
+  height: 2.78em;
+  padding: 0 1.25em 0 0;
+  gap: .9em;
+  border-radius: 100px;
+  border-left: none;
+  background: var(--pl-panel);
+  box-shadow: none;
+}
+.pl-tb-icon {
+  width: 2.78em;
+  height: 2.78em;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #1d3c94 0%, #0f2463 100%);
+}
+.pl-tb-icon svg { width: 1.25em; height: 1.25em; }
+.pl-tb-txt span { font-size: 1.08em; font-weight: 700; }
+/* le script remet display:block sur ces éléments : on garde la mise en ligne de la pastille */
+.pl-tb-item[style*="block"] { display: flex !important; }
+/* même taille exacte que l'ancien HUD (1080p : pastilles 30 px, texte 12 px, 10 px du haut) */
+.pl-topbar { top: .926vh; gap: .83em; }
+.pl-tb-item, .pl-tb-item + .pl-tb-item { height: 2.5em; gap: .83em; padding: 0 1.25em 0 0; }
+.pl-tb-icon { width: 2.5em; height: 2.5em; }
+.pl-tb-icon svg { width: 1.15em; height: 1.15em; }
+.pl-tb-txt span { font-size: 1em; }
+/* icônes de l'ancien HUD (Font Awesome) ; métier et groupe sans icône comme avant */
+.pl-tb-icon i { color: #fff; font-size: 1.15em; line-height: 1; }
+

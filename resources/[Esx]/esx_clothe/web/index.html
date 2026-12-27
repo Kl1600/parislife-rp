@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>esx_clothe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css">
+</head>
+<body class="hidden">
+    <!-- Bulle « E » (même style que la location PRLF_Core) -->
+    <div id="prompt" class="prompt prompt-off">
+        <div class="prompt-key">E</div>
+        <div class="prompt-text">Magasin de vêtements</div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-logo"></div>
+        <!-- Mets le logo de ton serveur ici : web/icons/logo.png -->
+        <img src="icons/logo.png" alt="" class="logo" onerror="this.style.visibility='hidden'">
+        <div class="menu-item">
+            <div class="menu-box active">
+                <img src="icons/clothes.png" alt="Vêtements" class="menu-icon">
+                <span>Vêtements</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h1>Choisissez votre tenue</h1>
+        <div class="clothes-grid">
+            <div class="background-outfit">
+                <div class="create-outfit-menu hidden">
+                    <div class="categories">
+                        <div class="category" data-category="torso">
+                            <img src="icons/vest.svg" alt="">
+                            <span>VESTES</span>
+                        </div>
+                        <div class="category" data-category="tshirt">
+                            <img src="icons/tshirt.svg" alt="">
+                            <span>T-SHIRT</span>
+                        </div>
+                        <div class="category" data-category="arms">
+                            <img src="icons/bra.svg" alt="">
+                            <span>BRAS</span>
+                        </div>
+                        <div class="category" data-category="pants">
+                            <img src="icons/pancou.svg" alt="">
+                            <span>PANTALONS</span>
+                        </div>
+                        <div class="category" data-category="shoes">
+                            <img src="icons/shoes.svg" alt="">
+                            <span>CHAUSSURES</span>
+                        </div>
+                        <div class="category" data-group="accessories">
+                            <img src="icons/accesory.svg" alt="">
+                            <span>ACCESSOIRES</span>
+                        </div>
+                    </div>
+                    <div class="subcategories hidden">
+                        <div class="subcategory" data-category="helmet">Chapeaux</div>
+                        <div class="subcategory" data-category="glasses">Lunettes</div>
+                        <div class="subcategory" data-category="bags">Sacs</div>
+                        <div class="subcategory" data-category="chain">Chaînes</div>
+                        <div class="subcategory" data-category="bproof">Gilet</div>
+                        <div class="subcategory" data-category="watches">Montres</div>
+                        <div class="subcategory" data-category="bracelets">Bracelets</div>
+                        <div class="subcategory" data-category="ears">Oreilles</div>
+                        <div class="subcategory" data-category="decals">Calques</div>
+                    </div>
+                    <div class="items-container">
+                        <div class="items-grid"></div>
+                    </div>
+                    <div class="cancel-create-button">Annuler</div>
+                    <div class="buy-items-button" title="Acheter chaque article séparément (sans créer de tenue)">Acheter</div>
+                    <div class="create-button">Créer une tenue</div>
+                    <div class="emoji-create-button">🙌</div>
+                </div>
+            </div>
+            <div class="outfits-section">
+                <div class="create-outfit">
+                    <div class="plus-symbol"></div>
+                    <div class="create-text-container">
+                        <div class="create-text">Créer une tenue</div>
+                    </div>
+                </div>
+                <div class="saved-outfits"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nom de la tenue (bouton Créer) -->
+    <div class="outfit-name-modal hidden">
+        <div class="modal-content">
+            <div class="modal-title">Acheter la tenue — <span class="price-outfit"></span></div>
+            <input type="text" class="outfit-name-input" placeholder="Nom de la tenue" maxlength="16">
+            <div class="modal-error"></div>
+            <button class="save-outfit-btn">Sauvegarder</button>
+        </div>
+    </div>
+
+    <!-- Confirmation (dupliquer / valider) -->
+    <div class="confirm-modal hidden">
+        <div class="modal-content">
+            <div class="modal-title confirm-text"></div>
+            <div class="confirm-actions">
+                <button class="confirm-no">Annuler</button>
+                <button class="confirm-yes">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-buttons">
+        <button class="cancel-btn">Annuler</button>
+        <button class="validate-btn">Valider</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

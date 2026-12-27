@@ -1,0 +1,22 @@
+# Secrets
+server.cfg
+txData/
+
+# Runtime
+alpine/
+
+# Fichiers lourds (stream/3D)
+resources/[Stream]/
+resources/[vehicule]/
+resources/[vehiculeboutique]/
+resources/[vetements]/
+resources/[Modding]/
+resources/[Map]/
+
+# Autres
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+**/node_modules/

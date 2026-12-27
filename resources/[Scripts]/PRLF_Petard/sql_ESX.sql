@@ -1,0 +1,17 @@
+INSERT INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
+	('fireworks_box_normal', 'Fireworks Normal', 1, 0, 1),
+	('fireworks_box_mega', 'Fireworks Mega', 1, 0, 1),
+	('fireworks_box_ultimate', 'Fireworks Ultimate', 1, 0, 1),
+	('fireworks_solar_flare', 'Fireworks Flare', 1, 0, 1),
+	('fireworks_rocket', 'Fireworks Rocket', 1, 0, 1),
+	('fireworks_pyro_small', 'Pyro Small', 1, 0, 1),
+	('fireworks_pyro_medium', 'Pyro Medium', 1, 0, 1),
+	('fireworks_pyro_large', 'Pyro Large', 1, 0, 1),
+	('fireworks_pyro_mega', 'Pyro Mega', 1, 0, 1),
+	('fireworks_pyro_pirate', 'Pyro Pirate', 1, 0, 1),
+	('fireworks_pyro_rug', 'Pyro Rug', 1, 0, 1),
+	('fireworks_pyro_ruglong', 'Pyro Rug Long', 1, 0, 1),
+	('fireworks_pyro_flare1', 'Pyro Flare 1', 1, 0, 1),
+	('fireworks_pyro_flare2', 'Pyro Flare 2', 1, 0, 1),
+	('fireworks_pyro_flare3', 'Pyro Flare 3', 1, 0, 1),
+	('fireworks_pyro_fontain', 'Fontain', 1, 0, 1);

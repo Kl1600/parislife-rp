@@ -1,0 +1,218 @@
+{
+    "TITLE": "PicChat",
+    "SEARCH": "Rechercher",
+
+    "VIDEO": "Vidéo",
+    "IMAGE": "Image",
+    "CHAT": "Chat",
+
+    "MAP": {
+        "TITLE": "Carte",
+        "NEW_POST": "Nouveau {type}"
+    },
+    "CHATS": {
+        "TITLE": "Chats",
+        "CHAT": "Chat",
+        "ALL": "Tous",
+        "UNREAD": "Non lus",
+        "RESPOND": "Répondre",
+        "STORIES": "Stories",
+        "TYPING": "Écriture...",
+        "TAP_TO_CHAT": "Appuyez pour discuter",
+        "TAP_TO_OPEN": "Appuyez pour ouvrir",
+        "NEW_VIDEO": "Nouvelle vidéo",
+        "NEW_IMAGE": "Nouvelle image",
+        "NEW_CHAT": "Nouveau chat",
+        "OPENED": "Ouvert",
+        "DELIVERED": "Livré",
+        "RECIEVED": "Reçu",
+        "ME": "Moi",
+        "SEND_CHAT": "Envoyer un message",
+        "RECENTS": "Récents",
+        "VIDEOS": "Vidéos",
+        "SELFIES": "Selfies",
+        "SCREENSHOTS": "Captures d’écran",
+        "IMPORTS": "Importations",
+        "DUPLICATES": "Doublons"
+    },
+    "CAMERA": {
+        "TITLE": "Caméra",
+        "UPLOADING": "Téléchargement",
+        "SENDING": "Envoi",
+        "RESPOND": "Répondre",
+        "PHOTO": "Photo",
+        "VIDEO": "Vidéo",
+        "STORY": "Story",
+        "SEND_TO": "Envoyer à",
+        "SEND_POST": "Envoyer la publication"
+    },
+    "STORIES": {
+        "TITLE": "Stories",
+        "FRIENDS": "Amis",
+
+        "MY_STORY": "Ma Story",
+        "MY_STORY_DESCRIPTION": "Ajoutez une publication à votre story",
+        "REMOVE_STORY": {
+            "TITLE": "Supprimer la Story",
+            "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette story ?",
+            "CANCEL": "Annuler",
+            "REMOVE": "Supprimer"
+        }
+    },
+    "SETTINGS": {
+        "TITLE": "Paramètres",
+        "MY_ACCOUNT": "Mon compte",
+        "NAME": "Nom",
+        "USERNAME": "Nom d'utilisateur",
+        "PHONE_NUMBER": "Numéro de téléphone",
+        "SHOW_CONTACT": "Afficher le contact",
+        "SHOW_CONTACT_DESCRIPTION": "Permettre aux personnes de vous ajouter rapidement via leurs contacts",
+        "LOCATION": "Localisation",
+        "SHOW_LOCATION": "Afficher la localisation",
+        "SHOW_LOCATION_DESCRIPTION": "Lorsqu'il est activé, vos amis pourront voir votre position sur la carte",
+        "LIVE_UPDATE": "Mise à jour en temps réel",
+        "LIVE_UPDATE_DESCRIPTION": "Lorsqu'il est activé, vos amis pourront voir votre position en temps réel, même lorsque l'application est fermée",
+        "ACTIONS": "Actions",
+        "UPDATE_AVATAR": "Mettre à jour l'avatar",
+        "CHANGE_PASSWORD": {
+            "TITLE": "Changer le mot de passe",
+            "DESCRIPTION": "Entrez votre mot de passe actuel",
+            "DESCRIPTION_NEW": "Entrez votre nouveau mot de passe",
+            "CURRENT_PASSWORD": "Mot de passe actuel",
+            "NEW_PASSWORD": "Nouveau mot de passe",
+            "SUCCESS": "Succès",
+            "SUCCESS_DESCRIPTION": "Votre mot de passe a été changé",
+            "ERROR": "Erreur",
+            "ERROR_DESCRIPTION": "Échec du changement de mot de passe",
+            "OK": "OK",
+
+            "CANCEL": "Annuler",
+            "NEXT": "Suivant",
+            "SAVE": "Enregistrer"
+        },
+        "DELETE_ACCOUNT": {
+            "TITLE": "Supprimer le compte",
+            "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.",
+            "PASSWORD": "Mot de passe",
+            "CANCEL": "Annuler",
+            "DELETE": "Supprimer",
+            "SUCCESS": "Succès",
+            "SUCCESS_DESCRIPTION": "Votre compte a été supprimé",
+            "ERROR": "Erreur",
+            "ERROR_DESCRIPTION": "Échec de la suppression du compte",
+            "OK": "OK"
+        },
+        "SIGN_OUT": {
+            "TITLE": "Déconnexion",
+            "DESCRIPTION": "Êtes-vous sûr de vouloir vous déconnecter ?",
+            "CANCEL": "Annuler",
+            "SIGN_OUT": "Se déconnecter"
+        },
+        "CHANGE_NAME": {
+            "TITLE": "Changer de nom",
+            "DESCRIPTION": "Entrez votre nouveau nom",
+            "PLACEHOLDER": "Nom",
+            "CANCEL": "Annuler",
+            "SAVE": "Enregistrer"
+        },
+        "ERROR": {
+            "TITLE": "Erreur",
+            "NAME_LENGTH": "Le nom doit contenir entre 3 et 20 caractères",
+            "OK": "OK"
+        }
+    },
+    "SIGNUP": {
+        "TITLE": "Inscription",
+
+        "SIGN_UP": "S'inscrire",
+        "LOG_IN": "Se connecter",
+        "WHATS_YOUR_NAME": "Quel est votre nom ?",
+        "FIRSTNAME": "Prénom",
+        "USERNAME": "Nom d'utilisateur",
+        "SET_PASSWORD": "Définir un mot de passe",
+        "PASSWORD": "Mot de passe",
+
+        "CONTINUE": "Continuer"
+    },
+    "ADDLIST": {
+        "ADD_FRIENDS": "Ajouter des amis",
+        "ADDED_ME": "M’a ajouté",
+        "REQUESTS": "Demandes",
+        "RESULTS": "Résultats",
+        "FROM_CONTACTS": "Depuis les contacts",
+        "IN_MY_CONTACTS": "Dans mes contacts",
+
+        "ADD": "Ajouter",
+        "ADDED": "Ajouté",
+        "ACCEPT": "Accepter",
+        "PENDING": "En attente",
+        "REVOKE_REQUEST": {
+            "TITLE": "Révoquer la demande",
+            "DESCRIPTION": "Êtes-vous sûr de vouloir révoquer cette demande ?",
+            "CANCEL": "Annuler",
+            "REVOKE": "Révoquer"
+        }
+    },
+    "MISC": {
+        "LOCATION": "Localisation",
+        "SAVED_IN_CHAT": "Enregistré dans le chat",
+        "SHOW_ALL_SAVED": "Afficher tout ce qui est enregistré",
+
+        "BEST_FRIENDS": "Meilleurs amis",
+        "LATEST": "Derniers",
+        "EDIT_PROFILE": "Modifier le profil",
+        "LOGOUT": "Déconnexion",
+        "CHANGE_NAME": "Changer de nom",
+        "REMOVE_FRIEND": {
+            "TITLE": "Supprimer un ami",
+            "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cet ami ?",
+            "CANCEL": "Annuler",
+            "REMOVE": "Supprimer"
+        },
+
+        "NOW": "maintenant",
+        "JUST_NOW": "à l’instant",
+        "MINUTES": "{count}m",
+        "HOURS": "{count}h",
+        "DAYS": "{count}j",
+        "WEEKS": "{count}sem",
+
+        "ERROR": {
+            "TITLE": "Erreur",
+            "INVALID_USERNAME": "Nom d'utilisateur invalide",
+            "USERNAME_TAKEN": "Le nom d'utilisateur est déjà pris",
+            "WRONG_PASSWORD": "Mot de passe incorrect",
+            "OK": "OK"
+        }
+    },
+    "NOTIFICATIONS": {
+        "SENT_CHAT": "A envoyé un message",
+        "SENT_IMAGE": "A envoyé une image",
+        "SENT_VIDEO": "A envoyé une vidéo",
+        "TYPING": "Écriture...",
+        "FRIEND_REQUEST": "Vous a ajouté",
+        "CHAT_SENT": "Le message a été envoyé",
+        "PRESS_TO_VIEW": "Appuyez pour voir",
+
+        "MESSAGE": {
+            "TITLE": "{name}",
+            "CONTENT": "Vous a envoyé un message"
+        },
+        "SENT_MEDIA": {
+            "TITLE": "{name}",
+            "CONTENT": "Vous a envoyé un(e) {mediaType}",
+            "VIDEO": "vidéo",
+            "PHOTO": "photo"
+        }
+    },
+    "LOGS": {
+        "CREATED_ACCOUNT": "A créé un compte",
+        "DELETED_ACCOUNT": "A supprimé son compte",
+        "CHANGED_PASSWORD": "A changé son mot de passe",
+        "SENT_MESSAGE": "A envoyé un message",
+        "SENT_POST": "A envoyé une publication",
+        "MESSAGE_BLACKLISTED_WORD": "A tenté d'envoyer un message contenant un mot interdit",
+        "POST_BLACKLISTED_WORD": "A tenté d'envoyer une publication contenant un mot interdit",
+        "ADDED_STORY": "A ajouté une publication à sa story"
+    }
+}

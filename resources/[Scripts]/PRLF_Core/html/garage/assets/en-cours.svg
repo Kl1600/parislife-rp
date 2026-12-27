@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140">
+  <g fill="#ffffff" fill-rule="evenodd" opacity="0.82">
+    <!-- toit + pare-brise -->
+    <path d="M58 30 Q61 22 70 22 H130 Q139 22 142 30 L156 54 H44 Z M69 31 H131 L143 49 H57 Z"/>
+    <!-- rétroviseurs -->
+    <path d="M30 52 Q30 47 36 47 H50 L48 57 H38 Q30 57 30 52 Z"/>
+    <path d="M170 52 Q170 47 164 47 H150 L152 57 H162 Q170 57 170 52 Z"/>
+    <!-- caisse avec phares et plaque évidés -->
+    <path d="M44 54 H156 Q166 54 166 66 V92 Q166 100 158 100 H42 Q34 100 34 92 V66 Q34 54 44 54 Z
+             M44 66 Q44 62 48 63 L68 72 Q71 74 69 76 H48 Q44 76 44 72 Z
+             M156 66 Q156 62 152 63 L132 72 Q129 74 131 76 H152 Q156 76 156 72 Z
+             M84 84 H116 Q118 84 118 86 V90 Q118 92 116 92 H84 Q82 92 82 90 V86 Q82 84 84 84 Z"/>
+    <!-- roues -->
+    <path d="M40 98 H64 V108 Q64 112 60 112 H44 Q40 112 40 108 Z"/>
+    <path d="M136 98 H160 V108 Q160 112 156 112 H140 Q136 112 136 108 Z"/>
+  </g>
+  <text x="100" y="132" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif"
+        font-size="13" font-weight="500" fill="rgba(255,255,255,0.75)">En cours...</text>
+</svg>

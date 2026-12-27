@@ -1,0 +1,22 @@
+-- généré automatiquement : nombre de fichiers chargés par app (client / serveur)
+PRLF2_Expected = {
+    { key = 'prlfinput', name = 'PRLF_Input', label = 'Fenêtres de saisie', client = 1, server = 0 },
+    { key = 'contextmenu', name = 'ContextMenuV6', label = 'Menu contextuel (Alt + clic)', client = 27, server = 0 },
+    { key = 'prlfcontext', name = 'PRLF_Context', label = 'Actions du menu contextuel', client = 2, server = 2 },
+    { key = 'guetteur', name = 'Noxis_Guetteur', label = 'Guetteur', client = 2, server = 2 },
+    { key = 'agence', name = 'PRLF_Agence', label = 'Agence immobilière', client = 38, server = 2 },
+    { key = 'bouclier', name = 'PRLF_Bouclier', label = 'Bouclier', client = 1, server = 1 },
+    { key = 'discordunban', name = 'PRLF_DiscordUnban', label = 'Déban WaveShield depuis Discord', client = 0, server = 2 },
+    { key = 'drugs', name = 'PRLF_Drugs', label = 'Drogues', client = 33, server = 2 },
+    { key = 'justice', name = 'PRLF_Justice', label = 'Justice', client = 33, server = 3 },
+    { key = 'police2', name = 'PRLF_Police2', label = 'Interactions police (menottes, herse...)', client = 10, server = 7 },
+    { key = 'props', name = 'PRLF_Props', label = 'Props', client = 2, server = 2 },
+    { key = 'radar', name = 'PRLF_Radar', label = 'Radars', client = 3, server = 3 },
+    { key = 'chh', name = 'chh', label = 'CHH', client = 0, server = 1 },
+    { key = 'mortier', name = 'mortier', label = 'Mortier', client = 2, server = 2 },
+    { key = 'population', name = 'prlf_population', label = 'Circulation PNJ', client = 1, server = 0 },
+    { key = 'blackmarket', name = 'ryze_blackmarket', label = 'Marché noir', client = 3, server = 3 },
+    { key = 'ryzedrugs', name = 'ryze_drugs', label = 'Drogues Ryze', client = 40, server = 2 },
+    { key = 'police', name = 'ryze_police', label = 'Police', client = 49, server = 3 },
+    { key = 'ratelimit', name = 'weapon_event_ratelimit', label = 'Anti-spam weaponDamageEvent', client = 0, server = 1 },
+}

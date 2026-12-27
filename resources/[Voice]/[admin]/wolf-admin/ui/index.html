@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Wolf Admin - Report HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud" class="hidden">
+        <div class="hud-card" id="hud-card">
+            <span class="hud-num report" id="stat-actif">0</span>
+            <span class="hud-lbl">REPORT</span>
+
+            <span class="hud-sep"></span>
+            <span class="hud-num blue" id="stat-staff">0</span>
+            <span class="hud-lbl" id="lbl-staff">STAFF EN LIGNE</span>
+
+            <span class="hud-sep"></span>
+            <span class="hud-num blue" id="stat-joueurs">0</span>
+            <span class="hud-lbl" id="lbl-joueurs">JOUEUR EN LIGNE</span>
+
+            <!-- Compteurs masqués (gardés pour le script) -->
+            <span class="hud-hidden">
+            <span class="hud-num green" id="stat-prise">0</span>
+
+            <span class="hud-sep"></span>
+            <span class="hud-num small" id="stat-cm">0</span>
+            <span class="hud-lbl">CM</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num small" id="stat-pn">0</span>
+            <span class="hud-lbl">PN</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num small" id="stat-pm">0</span>
+            <span class="hud-lbl">PM</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num small" id="stat-gn">0</span>
+            <span class="hud-lbl">GN</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num small" id="stat-bspp">0</span>
+            <span class="hud-lbl">BSPP</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num small" id="stat-chu">0</span>
+            <span class="hud-lbl">CHU</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num small" id="stat-illegal">0</span>
+            <span class="hud-lbl">ILLÉ</span>
+            </span>
+        </div>
+        <div class="hud-edit-help">Glisse chaque barre avec la souris · <b>Entrée</b> valider · <b>Échap</b> annuler · <b>R</b> position par défaut</div>
+    </div>
+
+    <!-- 2e barre : compteurs métiers (case « Activer les informations métiers ») -->
+    <div id="hud-jobs" class="hud-bar2 hidden">
+        <div class="hud-card">
+            <span class="hud-num blue" id="job-cm">0</span><span class="hud-lbl">CM</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num blue" id="job-pn">0</span><span class="hud-lbl">PN</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num blue" id="job-pm">0</span><span class="hud-lbl">PM</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num blue" id="job-gn">0</span><span class="hud-lbl">GN</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num blue" id="job-bspp">0</span><span class="hud-lbl">BSPP</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num blue" id="job-chu">0</span><span class="hud-lbl">CHU</span>
+            <span class="hud-sep"></span>
+            <span class="hud-num red" id="job-illegal">0</span><span class="hud-lbl">ILLÉ</span>
+        </div>
+    </div>
+
+    <div id="video-overlay" class="hidden">
+        <div class="video-close" id="video-close">✕ Fermer (Échap)</div>
+        <video id="video-player" controls autoplay></video>
+    </div>
+
+    <div id="input-overlay" class="hidden">
+        <div class="input-box">
+            <div class="input-label" id="input-label">Saisie</div>
+            <input type="text" id="input-field" autocomplete="off" />
+            <div class="input-actions">
+                <div class="input-btn input-cancel" id="input-cancel">Annuler (Échap)</div>
+                <div class="input-btn input-confirm" id="input-confirm">Valider (Entrée)</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rating-overlay" class="hidden">
+        <div class="rating-card" role="dialog" aria-modal="true" aria-labelledby="rating-title">
+            <div class="rating-form" id="rating-form">
+                <div class="rating-head">
+                    <img src="logo.png" alt="" class="rating-logo">
+                    <div>
+                        <div class="rating-title" id="rating-title">Votre report est clôturé</div>
+                        <div class="rating-sub">Comment s'est passée la prise en charge par <span id="rating-staff">Staff</span> <span id="rating-grade"></span> ?</div>
+                    </div>
+                </div>
+
+                <div class="rating-reason" id="rating-reason"></div>
+
+                <div class="rating-stars" id="rating-stars" role="radiogroup" aria-label="Note sur 5"></div>
+                <div class="rating-verdict" id="rating-verdict">Choisissez une note (touches 1 à 5)</div>
+
+                <div class="rating-comment-wrap" id="rating-comment-wrap">
+                    <textarea id="rating-comment" rows="3" placeholder="Un mot pour le staff (facultatif)"></textarea>
+                    <div class="rating-count" id="rating-count">0/200</div>
+                </div>
+
+                <div class="rating-actions">
+                    <div class="rating-hint">Échap pour passer</div>
+                    <button class="rating-btn rating-later" id="rating-later" type="button">Plus tard</button>
+                    <button class="rating-btn rating-send" id="rating-send" type="button" disabled>Envoyer l'avis</button>
+                </div>
+            </div>
+
+            <div class="rating-thanks hidden" id="rating-thanks">
+                <div class="rating-thanks-stars" id="rating-thanks-stars"></div>
+                <div class="rating-title">Merci !</div>
+                <div class="rating-sub">Merci pour ton avis sur l'équipe staff, cela aide beaucoup au développement du serveur.</div>
+            </div>
+
+            <div class="rating-timer"><div class="rating-timer-bar" id="rating-timer-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- ParislifeRP : menu Jail (sanctions prédéfinies + Autre) -->
+    <div id="jail-overlay" class="hidden">
+        <div class="jail-card" role="dialog" aria-modal="true" aria-labelledby="jail-title">
+            <div class="jail-head">
+                <div>
+                    <div class="jail-title" id="jail-title">Jail</div>
+                    <div class="jail-sub" id="jail-target">Joueur</div>
+                </div>
+                <button class="jail-x" id="jail-x" type="button" aria-label="Fermer">✕</button>
+            </div>
+            <div class="jail-list" id="jail-list" role="listbox"></div>
+            <div class="jail-other hidden" id="jail-other">
+                <input type="text" id="jail-reason" maxlength="100" placeholder="Raison du jail" autocomplete="off">
+                <input type="number" id="jail-minutes" min="1" max="1440" placeholder="Minutes">
+            </div>
+            <div class="jail-foot">
+                <div class="jail-hint">Double-clic pour appliquer · Échap pour fermer</div>
+                <button class="jail-go" id="jail-go" type="button" disabled>Choisis une sanction</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

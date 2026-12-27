@@ -1,0 +1,89 @@
+.main-timerbars {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 100px;
+    z-index: 1000;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    pointer-events: none;
+}
+
+.timerbars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.timerbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 6px 14px;
+    min-width: 280px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 4px;
+}
+
+.timerbar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+}
+
+.timerbar-value-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: right;
+}
+
+.timerbar-checkpoints {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 80px;
+    justify-content: flex-end;
+}
+
+.timerbar-checkpoint {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timerbar-checkpoint.active {
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.timerbar-checkpoint.inactive {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: none;
+}
+
+.timerbar-progress-container {
+    width: 120px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+    min-width: 120px;
+}
+
+.timerbar-progress-bar {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}

@@ -1,0 +1,301 @@
+/* Même style que le prompt de PRLF_Loc */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    overflow: hidden;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+.prompt {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    background: rgba(18, 18, 20, 0.72);
+    border-radius: 10px;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.12s ease;
+}
+
+/* Petite pointe vers le bas, vers le point d'arrivée */
+.prompt::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: rgba(18, 18, 20, 0.72);
+}
+
+.prompt.hidden { opacity: 0; }
+
+.key {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(180deg, #2c5f8a, #163757);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.key svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: bob 1.4s ease-in-out infinite;
+}
+
+.text { display: flex; flex-direction: column; line-height: 1.15; }
+
+.text > span {
+    color: #e9e9ea;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.text small {
+    margin-top: 2px;
+    color: rgba(233, 233, 234, 0.6);
+    font-size: 13px;
+}
+
+.text small b { color: #7fb4e3; font-weight: 600; margin-left: 4px; }
+
+@keyframes bob {
+    0%, 100% { transform: translateY(-2px); }
+    50%      { transform: translateY(2px); }
+}
+
+/* =====================================================================
+   TUTO D'ARRIVÉE — même design que la création de personnage (PRLF_creator)
+   ===================================================================== */
+:root {
+    --black2-40: rgba(2, 2, 2, .4);
+    --black2-60: rgba(2, 2, 2, .6);
+    --black2-80: rgba(2, 2, 2, .8);
+    --main: rgba(29, 79, 191, 1);   /* bleu foncé (au lieu du violet) */
+    --main-dark: rgba(10, 30, 80, .5);
+    --main-60: rgba(29, 79, 191, .6);
+    --green: #358e75;
+    --green2: #2bad6e;
+    --white: #ffffff;
+    --white-70: rgba(255, 255, 255, .7);
+    --white-50: rgba(255, 255, 255, .5);
+}
+
+.welcome {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: .89vh;
+    padding-left: 3.5vh;
+    overflow: hidden;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    color: var(--white);
+    pointer-events: auto;
+    transition: opacity .35s ease;
+}
+.welcome.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+
+/* Photo de l'étape en fond, avec un zoom lent */
+.w-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.03);
+    transition: opacity .45s ease;
+}
+.w-bg.zoom { animation: kenburns 14s ease-out forwards; }
+.w-bg.fade { opacity: 0; }
+@keyframes kenburns { from { transform: scale(1.03); } to { transform: scale(1.12); } }
+
+/* Assombrissement à gauche pour que le texte reste lisible */
+.w-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(2, 2, 2, .78) 0%, rgba(2, 2, 2, .45) 38%, rgba(2, 2, 2, .05) 70%),
+        linear-gradient(0deg, rgba(2, 2, 2, .55) 0%, rgba(2, 2, 2, 0) 30%);
+}
+
+.w-col { position: relative; align-self: flex-start; margin-top: 8.5vh; }
+.w-logo { width: 8.5vh; height: 8.5vh; display: flex; align-items: center; justify-content: center; background: var(--black2-60); border-radius: .27vh; }
+.w-logo img { width: 80%; height: 80%; object-fit: contain; }
+
+.w-panel {
+    position: relative;
+    width: 56vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.9vh;
+    padding: 2.8vh;
+    background: linear-gradient(.25turn, var(--black2-80), rgba(2, 2, 2, .45));
+    border-radius: .27vh;
+}
+.w-panel.swap { animation: wSwap .4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes wSwap { from { opacity: 0; transform: translateX(-1.6vh); } to { opacity: 1; transform: none; } }
+
+.w-head { display: flex; align-items: center; justify-content: space-between; }
+.w-tag {
+    padding: .45vh 1.1vh;
+    font-size: 1.1vh;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    background: var(--main-dark);
+    border: .09vh solid var(--main);
+    border-radius: .27vh;
+}
+.w-count { font-size: 1.2vh; color: var(--white-50); }
+
+.w-panel h1 { margin: 0; font-size: 2.9vh; font-weight: 600; line-height: 1.25; }
+.w-panel > p { margin: 0; font-size: 1.45vh; line-height: 2.2vh; color: var(--white-70); }
+
+.tip {
+    display: flex;
+    align-items: center;
+    gap: 1vh;
+    padding: 1.1vh 1.2vh;
+    font-size: 1.25vh;
+    line-height: 1.8vh;
+    background: var(--black2-40);
+    border-left: .36vh solid var(--main);
+    border-radius: .27vh;
+}
+.tip.empty { display: none; }
+.tip svg { flex: 0 0 2.2vh; width: 2.2vh; height: 2.2vh; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.w-discord { font-size: 1.3vh; font-weight: 600; color: #7fb2ff; }
+.w-discord:empty { display: none; }
+
+.w-dots { display: flex; gap: .6vh; }
+.w-dots span { width: 2.6vh; height: .45vh; border-radius: .27vh; background: rgba(255, 255, 255, .2); transition: background .2s, width .2s; }
+.w-dots span.done { background: var(--main-60); }
+.w-dots span.on { width: 4.4vh; background: var(--main); }
+
+.w-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: .89vh; }
+.w-btn {
+    height: 5.1vh;
+    font-family: inherit;
+    font-size: 1.4vh;
+    font-weight: 600;
+    color: #fff;
+    border: 0;
+    border-radius: .27vh;
+    cursor: pointer;
+    transition: background .15s, opacity .15s;
+}
+.w-btn.green { background: var(--green); }
+.w-btn.green:hover { background: var(--green2); }
+.w-btn.ghost { background: var(--black2-60); }
+.w-btn.ghost:hover { background: var(--main-dark); }
+.w-btn:disabled { opacity: .35; cursor: default; }
+.w-btn:focus-visible { outline: .18vh solid #fff; outline-offset: .2vh; }
+
+.w-skip { align-self: center; margin-top: -.8vh; padding: .3vh 1vh; font-family: inherit; font-size: 1.1vh; color: var(--white-50); background: none; border: 0; cursor: pointer; }
+.w-skip:hover { color: #fff; }
+.w-skip.hide { visibility: hidden; }
+
+/* Cadeau de bienvenue */
+.w-gift{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.w-gift.hidden{display:none}
+.w-gift-title{font-weight:600;font-size:14px;margin-bottom:6px}
+.w-gift ul{margin:0;padding-left:20px;font-size:13px;opacity:.9}
+.w-gift li{margin:2px 0}
+
+/* =====================================================================
+   THÈME PARISLIFE — même style que la supérette (esx_shop) et le créateur
+   Bleu nuit #0f2463, panneaux sombres plats, boutons noirs translucides.
+   ===================================================================== */
+:root {
+    --main: #0f2463;
+    --main-hover: #163180;
+    --main-dark: #0f2463;
+    --main-60: rgba(22, 49, 128, .75);
+    /* Transparence identique à la supérette d'origine : rgba(2, 2, 2, 0.4) partout */
+    --panel: rgba(2, 2, 2, 0.4);
+    --btn: rgba(2, 2, 2, 0.4);
+    --btn-hover: rgba(2, 2, 2, 0.6);
+}
+
+/* Panneau : fond sombre plat (plus de dégradé) */
+.w-panel {
+    background: var(--panel);
+    border-radius: 4px;
+}
+.w-logo { background: var(--panel); border-radius: 4px; }
+
+/* Étiquette d'étape : bloc bleu plein */
+.w-tag { background: var(--main); border: 0; border-radius: 2px; }
+
+/* Astuce */
+.tip { background: var(--btn); border-left-color: var(--main-hover); border-radius: 2px; }
+
+/* Lien Discord */
+.w-discord { color: #9fb4ee; }
+
+/* Progression */
+.w-dots span { border-radius: 2px; }
+.w-dots span.done { background: var(--main-60); }
+.w-dots span.on { background: var(--main-hover); }
+
+/* Boutons */
+.w-btn { border-radius: 2px; font-weight: 500; }
+.w-btn.green { background: var(--main); }
+.w-btn.green:hover { background: var(--main-hover); }
+.w-btn.ghost { background: var(--btn); }
+.w-btn.ghost:hover { background: var(--btn-hover); }
+
+/* Cadeau de bienvenue */
+.w-gift {
+    background: var(--btn);
+    border: 0;
+    border-left: .36vh solid var(--main-hover);
+    border-radius: 2px;
+}
+
+/* Bulle du guide (flèche) */
+.key { background: var(--main); border-radius: 5px; }
+.text small b { color: #9fb4ee; }
+
+
+
+/* =====================================================================
+   Vidéo d'intro plein écran + sous-titres
+   ===================================================================== */
+.intro {
+    position: fixed; inset: 0; z-index: 9999;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 1; transition: opacity .6s ease;
+}
+.intro.hidden { opacity: 0; pointer-events: none; }
+.intro video { width: 100%; height: 100%; object-fit: cover; background: #000; }
+.intro-sub {
+    position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%);
+    max-width: 70vw; padding: .45em .9em; border-radius: 4px;
+    background: rgba(0, 0, 0, .55);
+    color: #fff; font-family: 'Poppins', sans-serif; font-weight: 500;
+    font-size: 2.4vh; line-height: 1.35; text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .8);
+    opacity: 0; transition: opacity .25s ease;
+}
+.intro-sub.on { opacity: 1; }

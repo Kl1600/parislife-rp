@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Parislife</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quete.css">
+    <link rel="stylesheet" href="jouer.css">
+</head>
+<body>
+    <!-- ================= ÉCRAN « JOUER » (avant d'apparaître en ville) ================= -->
+    <div id="jouer">
+        <div class="j-box">
+            <img class="j-logo" src="logo_jouer.png" alt="Parislife">
+            <p class="j-title">Jouer sur <b id="jServer">PARISLIFE RP</b></p>
+            <div class="j-card">
+                <div class="j-avatar" id="jAvatar">?</div>
+                <div>
+                    <div class="j-name" id="jName"></div>
+                    <div class="j-acc" id="jAcc"></div>
+                </div>
+            </div>
+            <button class="j-play" id="jPlay" type="button">Jouer</button>
+            <div class="j-info">
+                Temps de jeu : <b id="jHours">0 heures</b><br>
+                Dernière connexion : <b id="jLast"></b>
+            </div>
+            <p class="j-phrase" id="jPhrase"></p>
+        </div>
+    </div>
+
+    <!-- ================= TUTO D'ARRIVÉE (design de la création de personnage) ================= -->
+    <div id="welcome" class="welcome hidden" role="dialog" aria-labelledby="wTitle">
+        <div class="w-bg" id="wBg"></div>
+        <div class="w-shade"></div>
+
+        <div class="w-col">
+            <div class="w-logo"><img src="logo.png" alt="Parislife"></div>
+        </div>
+
+        <div class="w-panel" id="wPanel">
+            <div class="w-head">
+                <span class="w-tag" id="wTag">Bienvenue</span>
+                <span class="w-count" id="wCount">1 / 5</span>
+            </div>
+            <h1 id="wTitle">Bienvenue sur Parislife.</h1>
+            <p id="wText"></p>
+            <div class="tip" id="wTip">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+                <span id="wTipText"></span>
+            </div>
+            <div class="w-gift hidden" id="wGift"><div class="w-gift-title">🎁 <span id="wGiftTitle">Ton cadeau de bienvenue</span></div><ul id="wGiftList"></ul></div>
+            <div class="w-discord" id="wDiscord"></div>
+
+            <div class="w-dots" id="wDots"></div>
+
+            <div class="w-actions">
+                <button class="w-btn ghost" id="wPrev" type="button">Précédent</button>
+                <button class="w-btn green" id="wNext" type="button">Suivant</button>
+            </div>
+            <button class="w-skip" id="wSkip" type="button">Passer le tuto</button>
+        </div>
+    </div>
+
+    <!-- ================= VIDÉO D'INTRO (impossible à passer) ================= -->
+    <div id="intro" class="intro hidden">
+        <video id="introVideo" playsinline preload="auto"></video>
+        <div class="intro-sub" id="introSub"></div>
+    </div>
+
+    <!-- ================= BULLE DU GUIDE ================= -->
+    <div id="guide" class="prompt hidden">
+        <div class="key">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14M5.5 11 12 17.5 18.5 11"/></svg>
+        </div>
+        <div class="text">
+            <span id="guideTitle">Location de véhicules</span>
+            <small><span id="guideSub">Rends-toi ici</span> <b id="guideDist">0 m</b></small>
+        </div>
+    </div>
+
+    <!-- ================= QUÊTE DE BIENVENUE ================= -->
+    <div id="prlf-quete">
+
+    <!-- Panneau de suivi -->
+    <div id="qPanel" class="panel hidden">
+        <div class="panel-label">PARISLIFE · QUÊTE</div>
+        <div class="bar">
+            <div class="panel-title" id="pTitle">Bienvenue à Paris</div>
+            <span class="count" id="pCount">1 / 9</span>
+        </div>
+        <div class="steps">
+            <div class="steps-bar"><div class="steps-fill" id="pFill"><span class="steps-thumb"></span></div></div>
+        </div>
+        <div class="block">
+            <div class="step-title" id="pStep">Ton premier véhicule</div>
+            <div class="objective" id="pObj"></div>
+            <div class="chips">
+                <span class="chip" id="pDist"></span>
+                <span class="chip chip-progress" id="pProg"></span>
+            </div>
+            <div class="hint" id="pHint"></div>
+        </div>
+        <div class="reward" id="pReward"></div>
+        <div class="panel-foot" id="pFoot"></div>
+    </div>
+
+    <!-- Dialogue du guide -->
+    <div id="qDialogue" class="dialogue hidden">
+        <div class="avatar" id="dAvatar">K</div>
+        <div class="dialogue-body">
+            <div class="dialogue-name"><span id="dName">Karim</span><span class="dialogue-role" id="dRole"></span></div>
+            <div class="dialogue-text" id="dText"></div>
+        </div>
+    </div>
+
+    <!-- Étape réussie -->
+    <div id="qToast" class="toast hidden">
+        <div class="toast-check">✓</div>
+        <div>
+            <div class="toast-title">Étape réussie</div>
+            <div class="toast-sub" id="tSub"></div>
+        </div>
+    </div>
+
+    <!-- Choix final -->
+    <div id="qChoice" class="overlay hidden">
+        <div class="modal">
+            <div class="modal-head">
+                <div class="modal-tag">Dernière étape</div>
+                <div class="modal-title" id="cTitle">Choisis ton camp</div>
+                <div class="modal-text" id="cText"></div>
+            </div>
+            <div class="choices" id="cList"></div>
+        </div>
+    </div>
+
+    <!-- Fin de quête -->
+    <div id="qFinish" class="overlay hidden">
+        <div class="modal finish">
+            <div class="modal-head">
+                <div class="finish-badge">✓</div>
+                <div class="modal-title">Quête terminée</div>
+                <div class="modal-text" id="fText"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="quete.js"></script>
+    <script src="jouer.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>PRLF_Core2</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+    iframe { position: absolute; inset: 0; width: 100vw; height: 100vh; border: 0; background: transparent; pointer-events: none; z-index: 1; }
+    iframe.focus { pointer-events: auto; z-index: 10; }
+  </style>
+</head>
+<body>
+  <!-- une interface par app (anciennes ressources) -->
+  <iframe id="app-radar" src="../apps/radar/html/index.html" tabindex="-1" allowtransparency="true"></iframe>
+  <iframe id="app-mortier" src="../apps/mortier/html/index.html" tabindex="-1" allowtransparency="true"></iframe>
+  <iframe id="app-contextmenu" src="../apps/contextmenu/html/index.html" tabindex="-1" allowtransparency="true"></iframe>
+  <iframe id="app-prlfinput" src="../apps/prlfinput/html/index.html" tabindex="-1" allowtransparency="true"></iframe>
+  <iframe id="app-blackmarket" src="../apps/blackmarket/html/ui.html" tabindex="-1" allowtransparency="true"></iframe>
+
+  <script>
+    // relais : { __app, __data } -> cadre de l'app ; { __focus, on } -> souris / clavier
+    window.addEventListener('message', function (event) {
+      var d = event.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.__focus) {
+        var fr = document.getElementById('app-' + d.__focus);
+        if (!fr) return;
+        if (d.on) {
+          document.querySelectorAll('iframe.focus').forEach(function (f) { f.classList.remove('focus'); });
+          fr.classList.add('focus');
+          try { fr.focus(); fr.contentWindow.focus(); } catch (e) {}
+        } else {
+          fr.classList.remove('focus');
+        }
+        return;
+      }
+      if (d.__app) {
+        var f = document.getElementById('app-' + d.__app);
+        if (f && f.contentWindow) f.contentWindow.postMessage(d.__data, '*');
+      }
+    });
+  </script>
+</body>
+</html>

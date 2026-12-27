@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Laxi_Coreweapon</title>
+<style>html, body { margin: 0; background: transparent; overflow: hidden; }</style>
+</head>
+<body>
+<script>
+  // Toux du gaz lacrymogène (LGCOUGAR) : 4 quintes différentes jouées au hasard
+  const SOUNDS = ['sounds/toux1.mp3', 'sounds/toux2.mp3', 'sounds/toux3.mp3', 'sounds/toux4.mp3'];
+  const cache = SOUNDS.map((src) => { const a = new Audio(src); a.preload = 'auto'; return a; });
+  let last = -1;
+
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.action !== 'lgcougar:cough') return;
+    let i = Math.floor(Math.random() * SOUNDS.length);
+    if (i === last) i = (i + 1) % SOUNDS.length; // évite deux fois la même quinte
+    last = i;
+    const a = cache[i].cloneNode();
+    a.volume = Math.max(0, Math.min(1, Number(d.volume ?? 0.6)));
+    a.play().catch(() => {});
+  });
+</script>
+</body>
+</html>

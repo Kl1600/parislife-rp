@@ -1,0 +1,240 @@
+/* Design repris de PRLF_Core (location) : bleu nuit #0f2463, fond rgba(2,2,2,0.4), Poppins */
+.lc {
+    --lc-blue: #0f2463;
+    --lc-blue-hover: #163180;
+    /* Transparence identique à la supérette d'origine : rgba(2, 2, 2, 0.4) partout */
+    --lc-panel: rgba(2, 2, 2, 0.4);
+    --lc-card: rgba(2, 2, 2, 0.4);
+    --lc-card-hover: rgba(2, 2, 2, 0.4);
+    --lc-strip: rgba(2, 2, 2, 0.4);
+    --lc-btn: rgba(2, 2, 2, 0.4);
+    --lc-btn-hover: rgba(2, 2, 2, 0.6);
+    --lc-green: #2fbf71;
+    --lc-muted: rgba(255, 255, 255, 0.55);
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: auto;
+    color: #fff;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+.lc.hidden { display: none; }
+.lc button { font-family: inherit; color: #fff; border: 0; cursor: pointer; }
+
+.lc-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 75.8vw;
+    height: 73vh;
+    min-width: 960px;
+    min-height: 560px;
+    display: flex;
+    gap: 58px;
+    padding: 16px;
+    background: var(--lc-panel);
+    border-radius: 5px;
+    animation: lcPop .18s ease-out;
+}
+@keyframes lcPop { from { opacity: 0; transform: translate(-50%, -48%); } }
+
+/* Croix (haut droite) */
+.lc-quit {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    background: var(--lc-blue);
+    border-radius: 3px;
+    z-index: 5;
+    transition: background .12s;
+}
+.lc-quit:hover { background: var(--lc-blue-hover); }
+
+/* Catégories (gauche) */
+.lc-side { width: 135px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.lc-cats { display: flex; flex-direction: column; gap: 8px; }
+.lc-cat {
+    height: 41px;
+    padding: 0 8px;
+    text-align: left;
+    font-size: 13px;
+    background: var(--lc-btn);
+    border-radius: 3px;
+    transition: background .12s;
+}
+.lc-cat:hover { background: var(--lc-btn-hover); }
+.lc-cat.active { background: var(--lc-blue); }
+.lc-btn { height: 39px; font-size: 13px; background: var(--lc-btn); border-radius: 3px; transition: background .12s; }
+.lc-btn:hover { background: var(--lc-btn-hover); }
+
+/* Zone principale */
+.lc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-top: 36px; padding-right: 27px; }
+.lc-head { display: flex; align-items: center; gap: 36px; margin-bottom: 8px; }
+.lc-title { font-size: 24px; font-weight: 700; white-space: nowrap; margin: 0; }
+.lc-tab { height: 41px; padding: 0 34px; display: flex; align-items: center; font-size: 15px; background: var(--lc-btn-hover); border-radius: 3px; }
+.lc-spacer { flex: 1; }
+.lc-hint { height: 41px; padding: 0 14px; display: flex; align-items: center; font-size: 13px; color: var(--lc-muted); background: var(--lc-btn); border-radius: 3px; }
+
+.lc-body { flex: 1; min-height: 0; display: flex; gap: 24px; }
+
+/* Véhicules */
+.lc-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 200px);
+    grid-auto-rows: 160px;
+    gap: 8px;
+    align-content: start;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+.lc-card {
+    position: relative;
+    background: var(--lc-card);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background .12s, border-color .12s;
+}
+.lc-card:hover { border-color: rgba(255, 255, 255, 0.5); }
+.lc-card.selected { border-color: rgba(255, 255, 255, 0.5); }
+.lc-grid.busy .lc-card:not(.selected) { opacity: .45; }
+.lc-card-media { position: absolute; left: 0; right: 0; top: 8px; bottom: 30px; display: flex; align-items: center; justify-content: center; z-index: 1; }
+.lc-card-media img { max-width: 92%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.lc-icon { width: 54px; height: 54px; fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lc-card-price {
+    position: absolute;
+    left: 0;
+    right: 8px;
+    top: 12px;
+    height: 21px;
+    padding-right: 4px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--lc-green);
+    background: var(--lc-strip);
+    z-index: 2;
+}
+.lc-card-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    font-size: 12px;
+    background: var(--lc-strip);
+    z-index: 2;
+}
+.lc-empty { grid-column: 1 / -1; text-align: center; font-size: 13px; color: var(--lc-muted); padding: 40px 0; }
+
+/* Détail du véhicule (droite) */
+.lc-detail { width: 337px; flex-shrink: 0; display: flex; flex-direction: column; }
+.lc-detail-box { flex: 1; background: var(--lc-card); border-radius: 3px 2px 0 0; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.lc-detail-media { height: 190px; display: flex; align-items: center; justify-content: center; background: var(--lc-strip); border-radius: 3px; }
+.lc-detail-media img { max-width: 92%; max-height: 92%; object-fit: contain; }
+.lc-detail-media .lc-icon { width: 80px; height: 80px; }
+.lc-detail-name { font-size: 20px; font-weight: 600; margin-top: 4px; }
+.lc-detail-row {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    font-size: 13px;
+    background: var(--lc-strip);
+    border-radius: 3px;
+}
+.lc-detail-row span { color: var(--lc-muted); }
+.lc-detail-row b { font-weight: 500; }
+#lcDetailPrice { color: var(--lc-green); }
+
+.lc-rent { height: 48px; font-size: 13px; background: var(--lc-blue); border-radius: 0 0 2px 2px; transition: background .12s; }
+.lc-rent:hover:not(:disabled) { background: var(--lc-blue-hover); }
+.lc-rent:disabled { opacity: .7; cursor: default; }
+.lc-pay { margin-top: 20px; height: 43px; display: flex; align-items: center; justify-content: center; font-size: 13px; background: var(--lc-btn); border-radius: 3px; }
+
+.lc ::-webkit-scrollbar { width: 4px; }
+.lc ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 3px; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+.lc-side-top { display: flex; flex-direction: column; gap: 18px; }
+.mc-brand { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-align: center; }
+.mc-brand img { width: 74px; height: 74px; object-fit: contain; }
+.lc-cat { display: flex; align-items: center; gap: 8px; }
+.lc-cat svg, .lc-icon-sm { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lc-card-media .lc-icon { width: 54px; height: 54px; }
+.lc-card.off { opacity: .45; cursor: default; }
+.lc-card-price.muted { color: var(--lc-muted); }
+.mc-text { width: 100%; min-height: 96px; resize: none; padding: 10px 12px; font: inherit; font-size: 13px; color: #fff; background: var(--lc-strip); border: 1px solid rgba(255,255,255,.15); border-radius: 3px; outline: none; }
+.mc-text:focus { border-color: rgba(255,255,255,.45); }
+.mc-text.hidden { display: none; }
+.mc-desc { font-size: 13px; line-height: 1.5; color: var(--lc-muted); padding: 2px 2px 4px; }
+#mcDetailRows { display: flex; flex-direction: column; gap: 10px; }
+.mc-green { color: var(--lc-green); }
+.mc-red { color: #e3262e; }
+
+/* Identité du mécano (en haut) */
+.mc-id { height: 41px; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 12px; background: var(--lc-btn); border-radius: 3px; font-size: 14px; white-space: nowrap; }
+.mc-id.hidden { display: none; }
+.mc-id svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.mc-id b { font-weight: 600; }
+.mc-id span { height: 24px; padding: 0 10px; display: flex; align-items: center; font-size: 12px; background: var(--lc-blue); border-radius: 3px; }
+.mc-brand img { width: 96px; height: 96px; }
+.mc-brand img { border-radius: 8px; }
+
+/* Barre en haut de la tablette : identité + service (même ligne) */
+.lc-main { padding-top: 6px; }
+.mc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; padding-right: 36px; }
+.mc-service { height: 41px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 13px; font-weight: 500; background: var(--lc-btn); border-radius: 3px; white-space: nowrap; }
+.mc-service.hidden { display: none; }
+.mc-service::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.mc-service.mc-green { color: var(--lc-green); }
+.mc-service.mc-red { color: #e3262e; }
+.mc-top .mc-service { margin-left: auto; }
+
+/* Fiche détaillée : ne déborde jamais (fiches employés avec beaucoup de lignes) */
+.lc-detail { min-height: 0; }
+.lc-detail-box { min-height: 0; overflow-y: auto; }
+.lc-detail-box.compact { gap: 6px; }
+.lc-detail-box.compact .lc-detail-media { height: 96px; flex-shrink: 0; }
+.lc-detail-box.compact .lc-detail-media .lc-icon { width: 52px; height: 52px; }
+.lc-detail-box.compact .lc-detail-name { font-size: 17px; margin-top: 2px; }
+.lc-detail-box.compact #mcDetailRows { gap: 6px; }
+.lc-detail-box.compact .lc-detail-row { height: 34px; font-size: 12px; }
+
+/* Photos du visage RP */
+.mc-face { height: 100%; max-height: 110px; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.mc-face.big { max-height: 170px; }
+.lc-detail-box.compact .mc-face.big { max-height: 90px; }
+.mc-face-sm { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--lc-blue); flex-shrink: 0; }
+.mc-face-sm.hidden { display: none; }
+.mc-face-sm img { width: 100%; height: 100%; object-fit: cover; }
+.mc-face-sm:not(.hidden) + svg { display: none; }
+.mc-id { padding-left: 6px; }
+
+/* Images d'icônes (ex. mégaphone de l'annonce d'ouverture) */
+.mc-pic { max-width: 64px; max-height: 64px; object-fit: contain; opacity: .9; }
+.mc-pic.big { max-width: 110px; max-height: 110px; }
+.lc-detail-box.compact .mc-pic.big { max-height: 70px; }
+#mcFoot { display: none; }
+
+/* Employé en ligne : pastille verte qui clignote */
+.mc-online { position: absolute; left: 8px; top: 12px; height: 21px; padding: 0 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--lc-green); background: var(--lc-strip); border-radius: 3px; z-index: 3; }
+.mc-online i { width: 8px; height: 8px; border-radius: 50%; background: var(--lc-green); box-shadow: 0 0 6px var(--lc-green); animation: mcBlink 1.1s ease-in-out infinite; }
+@keyframes mcBlink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+.lc-card .lc-card-price { left: auto; padding-left: 8px; }
+
+/* bouton « Licencier » (onglet Employés) : rouge, 2e clic pour confirmer */
+.lc-rent.mc-danger { background: #8f1d22; }
+.lc-rent.mc-danger:hover:not(:disabled) { background: #b3242b; }
+.lc-rent.mc-danger.mc-armed { background: #e3262e; animation: mcArm .6s ease-in-out infinite alternate; }
+@keyframes mcArm { from { filter: brightness(1); } to { filter: brightness(1.25); } }

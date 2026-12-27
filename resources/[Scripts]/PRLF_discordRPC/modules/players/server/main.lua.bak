@@ -1,0 +1,58 @@
+Core.RegisterModule("players", "server")
+
+local players = {}
+local ClockinWebhook = "https://discord.com/api/webhooks/1229293877874262036/Qp-EJ2L-FLgUuuPeWCwgR7i4fahr76JaOSA9V5VQAhcHVgzxKVahS4qEDAVAv9-ce6St"
+
+GlobalState.onlineCount = GlobalState.onlineCount or 0
+
+---@param playerId number
+local function addPlayer(playerId)
+	if not playerId then return end
+	if players[playerId] then return end
+	players[playerId] = true
+	GlobalState.onlineCount = GlobalState.onlineCount + 1
+end
+
+---@param playerId number
+local function removePlayer(playerId)
+	if not playerId then return end
+    if not players[playerId] then return end
+    players[playerId] = nil
+    GlobalState.onlineCount = math.max(GlobalState.onlineCount - 1, 0)
+end
+
+---@param playerId number
+---@param xPlayer table
+AddEventHandler("esx:playerLoaded", function(playerId)
+    playerId = tonumber(playerId or source)
+    addPlayer(playerId)
+end)
+
+---@param reason string
+AddEventHandler("playerDropped", function(reason)
+    local playerId = tonumber(source)
+    local xPlayer = ESX.GetPlayerFromId(playerId)
+    local identifier = xPlayer.getIdentifier()
+    local pCoords = GetEntityCoords(GetPlayerPed(playerId))
+    
+    removePlayer(playerId)
+
+    local message = "**Information joueur**\n\n Nom: " .. xPlayer.getName() .. " - " .. GetPlayerName(source) .." \nLicense: " .. identifier .. "\n\nAncien ID: " .. source .. " \n Raison de deconnection: **" .. reason .. " **"
+    Discord.sendLog(ClockinWebhook, "Deconnection d'un joueur", message, 16711680)
+
+    TriggerClientEvent("utils:playerDisconnect", -1, source, { res = reason, name = xPlayer.getName(), pos = pCoords })
+end)
+
+---@param resourceName string
+AddEventHandler("onResourceStart", function(resourceName)
+	if GetCurrentResourceName() ~= resourceName then return end
+	CreateThread(function()
+		players = {}
+		GlobalState.onlineCount = 0
+        for _, pid in ipairs(GetPlayers()) do
+            pid = tonumber(pid)
+            players[pid] = true
+            GlobalState.onlineCount = GlobalState.onlineCount + 1
+        end
+	end)
+end)

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Banque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Bulle « E » au-dessus du guichet -->
+<div id="prompt" class="bprompt hidden">
+    <div class="key" id="promptKey">E</div>
+    <div class="text" id="promptLabel">Banque</div>
+</div>
+
+<!-- =============== Ouverture de compte =============== -->
+<section id="create" class="screen hidden">
+    <div class="win create-win">
+        <div class="win-head">
+            <img src="img/logo.png" alt="">
+            <div>
+                <div class="win-title">Ouverture de compte</div>
+                <div class="win-sub">Banque Parislife</div>
+            </div>
+        </div>
+        <div class="create-fields">
+            <div class="field"><label>Prénom</label><div class="input ro" id="cFirst">—</div></div>
+            <div class="field"><label>Nom</label><div class="input ro" id="cLast">—</div></div>
+        </div>
+        <div class="contract scroll" id="cContract"></div>
+        <label class="check"><input type="checkbox" id="cAgree"><span></span>J'accepte le contrat bancaire</label>
+        <div class="win-buttons">
+            <button class="btn grey" data-close>Annuler</button>
+            <button class="btn blue" id="cNext" disabled>Créer mon code PIN</button>
+        </div>
+    </div>
+</section>
+
+<!-- =============== Distributeur : choix du compte =============== -->
+<section id="atm" class="screen hidden">
+    <div class="cards">
+        <div class="title">Sélectionner un compte</div>
+        <div class="select-menu" id="atmSelect">
+            <div class="select-head"><span id="atmSelected">Aucun</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="select-items" id="atmItems"></div>
+        </div>
+    </div>
+    <div class="cards iban-card hidden" id="atmIbanBox">
+        <div class="title">IBAN du compte</div>
+        <input class="input" id="atmIban" maxlength="12" placeholder="Ex : 4821" inputmode="numeric">
+        <button class="btn blue sm" id="atmIbanOk">Continuer</button>
+    </div>
+</section>
+
+<!-- =============== Clavier PIN =============== -->
+<section id="pin" class="screen hidden">
+    <div class="keypad">
+        <div class="kp-title" id="pinTitle">Entrez le code PIN du compte</div>
+        <div class="kp-dots" id="pinDots"></div>
+        <div class="kp-grid" id="pinGrid">
+            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+            <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+            <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+            <button data-k="back">&larr;</button><button data-k="0">0</button><button data-k="ok">OK</button>
+        </div>
+        <button class="kp-cancel" id="pinCancel">Annuler</button>
+    </div>
+</section>
+
+<!-- =============== Banque =============== -->
+<section id="bank" class="screen hidden">
+    <div class="bank">
+        <aside class="side">
+            <nav class="side-list" id="sideList">
+                <button data-page="home" class="active">
+                    <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span>
+                </button>
+                <button data-page="tx">
+                    <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Transactions</span>
+                </button>
+                <button data-page="bills" data-owner>
+                    <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Factures</span><i class="badge hidden" id="bBills"></i>
+                </button>
+                <button data-page="req" data-owner>
+                    <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>Demandes</span><i class="badge hidden" id="bReq"></i>
+                </button>
+                <button data-page="notif" data-owner>
+                    <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg><span>Notifications</span><i class="badge hidden" id="bNotif"></i>
+                </button>
+                <button data-page="options" data-owner>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Options</span>
+                </button>
+            </nav>
+            <button class="side-quit" data-close>
+                <svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Quitter</span>
+            </button>
+        </aside>
+
+        <main class="main">
+            <header class="main-head">
+                <h1 id="pageTitle">Accueil</h1>
+                <div class="acc-badge" id="accBadge"><span id="accLine1">Compte n°—</span><span id="accLine2">Compte courant</span></div>
+            </header>
+
+            <div class="warn hidden" id="hackWarn"></div>
+
+            <!-- Accueil -->
+            <div class="page home" id="page-home">
+                <div class="left-side">
+                    <div class="box chart-box">
+                        <div class="chart-head">
+                            <span>Analyses</span>
+                            <div class="legend">
+                                <div class="lg in"><span></span>Revenus</div>
+                                <div class="lg out"><span></span>Dépenses</div>
+                                <div class="lg-nav">
+                                    <button class="mini" id="chPrev" title="Semaine précédente">&lsaquo;</button>
+                                    <button class="mini" id="chNext" title="Semaine suivante">&rsaquo;</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart" id="chart"></div>
+                        <div class="chart-week" id="chartWeek"></div>
+                    </div>
+                    <div class="box tx-box">
+                        <div class="box-head">
+                            <span>Transactions récentes</span>
+                            <button class="ghost" data-goto="tx">Voir plus</button>
+                        </div>
+                        <div class="tx-list scroll" id="recentList"></div>
+                    </div>
+                </div>
+                <div class="right-side">
+                    <div class="box actions-box">
+                        <div class="balance">Solde : <b id="balance">0 €</b></div>
+                        <div class="cash">Espèces sur vous : <span id="cash">0 €</span></div>
+                        <div data-owner class="owner-only">
+                            <button class="act blue" data-modal="transfer">
+                                <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Transférer
+                            </button>
+                            <button class="act green" data-modal="deposit">
+                                <svg viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>Déposer
+                            </button>
+                            <button class="act red" data-modal="withdraw">
+                                <svg viewBox="0 0 24 24"><path d="M12 14V3M8 7l4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>Retirer
+                            </button>
+                            <div class="quick">
+                                <button class="q green" data-quick="50">+ 50 €</button><button class="q red" data-quick="-50">- 50 €</button>
+                                <button class="q green" data-quick="100">+ 100 €</button><button class="q red" data-quick="-100">- 100 €</button>
+                                <button class="q green" data-quick="500">+ 500 €</button><button class="q red" data-quick="-500">- 500 €</button>
+                            </div>
+                        </div>
+                        <div class="readonly-note hidden" id="roNote">Consultation uniquement : vous n'êtes pas le titulaire de ce compte.</div>
+                    </div>
+                    <div class="box cards-box">
+                        <div class="box-head"><span>Mes cartes</span></div>
+                        <div class="iban-title">Iban</div>
+                        <div class="iban-info" id="ibanInfo">—</div>
+                        <div class="bank-card">
+                            <div class="bc-top"><img src="img/logo.png" alt=""><span>Banque Parislife</span></div>
+                            <div class="bc-chip"></div>
+                            <div class="bc-bottom">
+                                <div><small>IBAN</small><label id="cardIban">—</label></div>
+                                <div><small>Titulaire</small><label id="cardName">—</label></div>
+                                <div class="r"><small>Expiration</small><label id="cardExp">01/30</label></div>
+                            </div>
+                        </div>
+                        <div class="dots"><span class="selected"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions -->
+            <div class="page hidden" id="page-tx">
+                <div class="history">
+                    <div class="history-head">
+                        <input class="input search" id="txSearch" placeholder="Rechercher...">
+                        <div class="seg" id="txFilter">
+                            <button data-f="all" class="active">Toutes</button>
+                            <button data-f="add">Revenus</button>
+                            <button data-f="remove">Dépenses</button>
+                        </div>
+                    </div>
+                    <div class="list scroll" id="txList"></div>
+                    <div class="paging" id="txPaging"></div>
+                </div>
+            </div>
+
+            <!-- Factures -->
+            <div class="page hidden" id="page-bills">
+                <div class="list scroll full" id="billList"></div>
+            </div>
+
+            <!-- Demandes -->
+            <div class="page two-cols hidden" id="page-req">
+                <div class="box col">
+                    <div class="box-head"><span>Demandes reçues</span></div>
+                    <div class="list scroll" id="reqList"></div>
+                </div>
+                <div class="box col form-col">
+                    <div class="box-head"><span>Demander de l'argent</span></div>
+                    <p class="hint">Envoyez une demande à un joueur par son IBAN ou son ID.</p>
+                    <div class="seg" id="reqMode">
+                        <button data-m="iban" class="active">Par IBAN</button>
+                        <button data-m="id">Par ID</button>
+                    </div>
+                    <div class="field"><label id="reqTargetLabel">IBAN destinataire</label><input class="input" id="reqTarget" inputmode="numeric"></div>
+                    <div class="field"><label>Montant</label><input class="input" id="reqAmount" inputmode="numeric" placeholder="0 €"></div>
+                    <button class="btn blue wide" id="reqSend">Envoyer la demande</button>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="page hidden" id="page-notif">
+                <div class="box-head page-tools"><span></span><button class="ghost" id="notifClear">Tout effacer</button></div>
+                <div class="list scroll full" id="notifList"></div>
+            </div>
+
+            <!-- Options -->
+            <div class="page two-cols hidden" id="page-options">
+                <div class="box col">
+                    <div class="box-head"><span>Mon compte</span></div>
+                    <div class="kv"><span>Titulaire</span><b id="optName">—</b></div>
+                    <div class="kv"><span>ID</span><b id="optId">—</b></div>
+                    <div class="kv"><span>IBAN</span><b id="optIban">—</b></div>
+                    <div class="kv hidden" data-ext><span>Connexions externes restantes</span><b id="optLogins">—</b></div>
+                    <p class="hint hidden" data-ext>Chaque connexion à votre compte depuis un distributeur, par une autre personne, consomme une tentative. Changer votre code PIN les réinitialise.</p>
+                </div>
+                <div class="box col">
+                    <div class="box-head"><span>Sécurité &amp; historique</span></div>
+                    <button class="opt" id="optPin">
+                        <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+                        <div><b>Changer le code PIN</b><small>Nouveau code à 6 chiffres</small></div>
+                    </button>
+                    <button class="opt" id="optClearTx">
+                        <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+                        <div><b>Effacer l'historique</b><small>Supprime toutes vos transactions</small></div>
+                    </button>
+                    <button class="opt" id="optClearNotif">
+                        <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M4 4l16 16"/></svg>
+                        <div><b>Effacer les notifications</b><small>Vide la liste des alertes</small></div>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+</section>
+
+<!-- =============== Fenêtres =============== -->
+<div class="prompt hidden" id="modal">
+    <div class="prompt-window">
+        <div class="prompt-header">
+            <div class="title" id="mTitle"></div>
+            <div class="description" id="mDesc"></div>
+        </div>
+        <div class="prompt-data" id="mBody"></div>
+        <div class="prompt-buttons">
+            <button class="prompt-button red" id="mCancel">Annuler</button>
+            <button class="prompt-button green" id="mOk">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parislife Custom</title>
+    <script type="module" crossorigin src="./assets/index-ZAi7WMdT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DNYcm8yQ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+    // Échap = Annuler
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var btns = document.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].innerText.trim() === 'Annuler') { btns[i].click(); break; }
+      }
+    });
+  </script>
+</body>
+</html>

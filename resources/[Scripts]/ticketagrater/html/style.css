@@ -1,0 +1,581 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+#container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    backdrop-filter: none;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== WRAPPER DU TICKET ===== */
+#ticket-wrapper {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+    padding: 35px;
+    max-width: 700px;
+    width: 95%;
+    max-height: 90vh;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-30px) scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== HEADER ===== */
+#ticket-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+#ticket-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #FFD700;
+    text-shadow:
+        0 0 30px rgba(255, 215, 0, 0.8),
+        0 0 60px rgba(255, 215, 0, 0.4);
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+    animation: titleShimmer 3s infinite;
+}
+
+@keyframes titleShimmer {
+
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+#ticket-subtitle {
+    font-size: 16px;
+    color: #bbb;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* ===== BODY (ZONE DE GRATTAGE) ===== */
+#ticket-body {
+    position: relative;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        inset 0 0 50px rgba(0, 0, 0, 0.8),
+        0 5px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#scratchCanvas {
+    display: block;
+    width: 100%;
+    height: 450px;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="rgba(255,215,0,0.2)" stroke="%23FFD700" stroke-width="2" stroke-dasharray="4 2"/><circle cx="24" cy="24" r="15" fill="rgba(255,215,0,0.3)" stroke="%23FFD700" stroke-width="2.5"/><circle cx="24" cy="24" r="6" fill="%23FFD700"/><circle cx="24" cy="24" r="3" fill="%23FFF"/></svg>') 24 24, crosshair;
+    border-radius: 15px;
+    transition: transform 0.05s;
+}
+
+#scratchCanvas:active {
+    transform: scale(0.995);
+}
+
+/* ===== AFFICHAGE DE LA RÉCOMPENSE ===== */
+#reward-display {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+    animation: rewardFadeIn 0.5s ease-out;
+    z-index: 50;
+}
+
+#reward-display.hidden {
+    display: none !important;
+}
+
+/* Style spécial pour ticket perdant */
+#reward-display.lost {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+}
+
+@keyframes rewardFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#reward-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    gap: 15px;
+}
+
+/* ===== ÉLÉMENTS DE LA RÉCOMPENSE ===== */
+#reward-icon {
+    font-size: 80px;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+#reward-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #FFD700;
+    margin: 10px 0;
+    padding: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    letter-spacing: 4px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+
+
+#reward-text {
+    font-size: 16px;
+    font-weight: 400;
+    color: #aaa;
+    margin: 0 0 5px 0;
+    padding: 0;
+    letter-spacing: 3px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    opacity: 0.8;
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+#reward-amount {
+    font-size: 48px;
+    font-weight: 700;
+    color: #000;
+    padding: 20px 40px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+    letter-spacing: 3px;
+    min-width: 250px;
+    max-width: 450px;
+    text-align: center;
+    line-height: 1.2;
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+
+/* Niveaux de gains */
+#reward-amount.mega-win {
+    font-size: 52px;
+    padding: 24px 48px;
+    background: linear-gradient(135deg, #FFD700, #FF1493, #00CED1);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+}
+
+#reward-amount.big-win {
+    font-size: 50px;
+    padding: 22px 44px;
+}
+
+#reward-amount.medium-win {
+    font-size: 48px;
+}
+
+#reward-amount.no-win {
+    font-size: 44px;
+    padding: 20px 40px;
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    color: #888;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 68, 68, 0.3);
+    letter-spacing: 4px;
+}
+
+
+
+/* ===== BOUTON FERMER ===== */
+#close-btn {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    border: none;
+    padding: 14px 40px;
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 18px rgba(255, 215, 0, 0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Poppins', sans-serif;
+    min-width: 160px;
+}
+
+#close-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(255, 215, 0, 0.5);
+}
+
+#close-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+/* ===== FOOTER ===== */
+#ticket-footer {
+    text-align: center;
+}
+
+#scratch-progress {
+    width: 100%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+    background-size: 200% 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    box-shadow:
+        0 0 20px rgba(255, 215, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    animation: progressShine 2s linear infinite;
+}
+
+@keyframes progressShine {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+#scratch-hint {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+    letter-spacing: 1px;
+    animation: hintPulse 2.5s infinite;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes hintPulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
+
+/* ===== STYLES PAR TYPE DE TICKET ===== */
+
+/* BRONZE */
+.ticket-bronze #ticket-title {
+    color: #E6A857;
+    text-shadow: 0 0 30px rgba(230, 168, 87, 0.9);
+}
+
+.ticket-bronze #ticket-wrapper {
+    border: 2px solid rgba(205, 127, 50, 0.4);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.8),
+        0 0 50px rgba(205, 127, 50, 0.4);
+}
+
+/* ARGENT */
+.ticket-argent #ticket-title {
+    color: #E8E8E8;
+    text-shadow: 0 0 30px rgba(232, 232, 232, 0.9);
+}
+
+.ticket-argent #ticket-wrapper {
+    border: 2px solid rgba(192, 192, 192, 0.5);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(192, 192, 192, 0.5);
+    animation: silverShimmer 3s infinite;
+}
+
+@keyframes silverShimmer {
+
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.15);
+    }
+}
+
+/* OR */
+.ticket-or #ticket-title {
+    color: #FFD700;
+    text-shadow:
+        0 0 40px rgba(255, 215, 0, 1),
+        0 0 80px rgba(255, 215, 0, 0.7);
+    animation: titleShimmer 3s infinite, goldPulse 2s infinite;
+}
+
+.ticket-or #ticket-wrapper {
+    border: 3px solid rgba(255, 215, 0, 0.7);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.8),
+        0 0 80px rgba(255, 215, 0, 0.7),
+        0 0 120px rgba(255, 215, 0, 0.4);
+    animation: goldGlow 2.5s infinite;
+}
+
+@keyframes goldPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes goldGlow {
+
+    0%,
+    100% {
+        box-shadow:
+            0 25px 80px rgba(0, 0, 0, 0.8),
+            0 0 80px rgba(255, 215, 0, 0.7),
+            0 0 120px rgba(255, 215, 0, 0.4);
+    }
+
+    50% {
+        box-shadow:
+            0 25px 80px rgba(0, 0, 0, 0.8),
+            0 0 100px rgba(255, 215, 0, 1),
+            0 0 160px rgba(255, 215, 0, 0.6);
+    }
+}
+
+/* DIAMANT */
+.ticket-diamant #ticket-title {
+    color: #B9F2FF;
+    text-shadow:
+        0 0 40px rgba(185, 242, 255, 1),
+        0 0 80px rgba(185, 242, 255, 0.8);
+    animation: titleShimmer 3s infinite, diamondPulse 2s infinite;
+}
+
+.ticket-diamant #ticket-wrapper {
+    border: 3px solid rgba(185, 242, 255, 0.8);
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(185, 242, 255, 0.9),
+        0 0 160px rgba(185, 242, 255, 0.6),
+        0 0 220px rgba(0, 191, 255, 0.4);
+    animation: diamondSparkle 1.5s infinite;
+}
+
+@keyframes diamondPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+@keyframes diamondSparkle {
+
+    0%,
+    100% {
+        box-shadow:
+            0 30px 100px rgba(0, 0, 0, 0.8),
+            0 0 100px rgba(185, 242, 255, 0.9),
+            0 0 160px rgba(185, 242, 255, 0.6);
+    }
+
+    50% {
+        box-shadow:
+            0 30px 100px rgba(0, 0, 0, 0.8),
+            0 0 130px rgba(185, 242, 255, 1),
+            0 0 200px rgba(185, 242, 255, 0.8),
+            0 0 280px rgba(0, 191, 255, 0.5);
+    }
+}
+
+/* ===== CONFETTIS ===== */
+.confetti {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    animation: confettiFall 4s linear forwards;
+    z-index: 10000;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== PARTICULES DE GRATTAGE ===== */
+.scratch-particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10001;
+    animation: particleFly 0.6s ease-out forwards;
+}
+
+@keyframes particleFly {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ===== EFFETS POUR GROS GAINS ===== */
+.big-win #reward-display {
+    animation: rewardFadeIn 0.6s ease-out, bigWinPulse 2s infinite;
+}
+
+@keyframes bigWinPulse {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 100px rgba(255, 215, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: inset 0 0 150px rgba(255, 215, 0, 0.5);
+    }
+}
+
+.flash-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+    pointer-events: none;
+    animation: flash 0.5s ease-out;
+    z-index: 9998;
+}
+
+@keyframes flash {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}

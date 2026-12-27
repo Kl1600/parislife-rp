@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Supérette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tr4vis.css" />
+</head>
+<body>
+  <div id="shop" class="shop hidden">
+    <button id="quit" class="quit" title="Fermer">✖</button>
+    <aside class="side">
+      <div id="cats" class="cats"></div>
+      <button id="close" class="btn btn-close">Fermer</button>
+    </aside>
+
+    <main class="main">
+      <header class="head">
+        <h1 id="title">Supérette 24/7</h1>
+        <div class="tab">Achat</div>
+        <div class="spacer"></div>
+        <input id="search" class="search" type="text" placeholder="Rechercher un article" />
+        <select id="sort" class="sort">
+          <option value="az">Nom (A-Z)</option>
+          <option value="za">Nom (Z-A)</option>
+          <option value="pa">Prix croissant</option>
+          <option value="pd">Prix décroissant</option>
+        </select>
+      </header>
+
+      <div class="body">
+        <section id="grid" class="grid"></section>
+
+        <section class="cart">
+          <div id="lines" class="lines"></div>
+          <button id="pay" class="total">Total : 0 €</button>
+          <button id="method" class="btn btn-method">En espèces</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Prompt « E » au-dessus du vendeur (inchangé) -->
+  <div id="shopPrompt" class="shopPrompt hidden">
+    <div class="shopPromptKey" id="shopPromptKey">E</div>
+    <div class="shopPromptLabel" id="shopPromptLabel">Boutique</div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

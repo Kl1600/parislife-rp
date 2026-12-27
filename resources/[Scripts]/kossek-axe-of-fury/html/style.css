@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins&family=VT323&display=swap');
+
+* {
+    color: #fff;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+}
+
+.container {
+    position: absolute;
+    text-align: center;
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+
+.high-score {
+    height: 50%;
+}
+
+.score {
+    height: 50%;
+}
+
+.flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;;
+}
+
+.top {
+    font-family: 'Roboto', sans-serif;
+    margin-top: 0;
+    font-size: 90px;
+}
+
+.number {
+    font-family: 'VT323', sans-serif;
+    font-weight: bold;
+    color: #e66b46;
+    font-size: 260px;
+}
+
+.scoreboard-container {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: transparent;
+}
+
+/* .scoreboard-table {
+    overflow-y: auto;
+    max-height: 650px;
+} */
+
+table {
+    font-family: 'Poppins', sans-serif;
+    border-collapse: collapse;
+    border-radius: 5px;
+    overflow: hidden;
+    table-layout: fixed;
+    text-align: center;
+    border-spacing: 0;
+}
+
+thead {
+    background-color: #393939;
+}
+
+tbody, thead tr { display: block; }
+
+tbody {
+    background-color: #222222;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+th {
+    width: 200px;
+    height: 50px;
+    color: #de2333;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+td {
+    background: rgb(34, 34, 34);
+    height: 50px;
+    color: #717770;
+}
+
+tbody tr, tbody td {
+    width: 200px;
+}
+
+::-webkit-scrollbar-track
+{
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+}
+
+::-webkit-scrollbar
+{
+	width: 12px;
+}
+
+::-webkit-scrollbar-thumb
+{
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+	background-color: #de2333;
+}

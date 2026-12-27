@@ -1,0 +1,256 @@
+/* =====================================================================
+   AUTO-ÉCOLE — même design que la supérette (esx_shop) :
+   bleu nuit #0f2463, fond rgba(2, 2, 2, 0.4), Poppins, coins 5px / 3px
+   ===================================================================== */
+:root {
+    --dmv-blue: #0f2463;
+    --dmv-blue-hover: #163180;
+    --dmv-bg: rgba(2, 2, 2, 0.4);
+    --dmv-bg-hover: rgba(2, 2, 2, 0.6);
+    --dmv-green: #2fbf71;
+    --dmv-muted: rgba(255, 255, 255, 0.55);
+}
+
+/* Bulle « E » */
+.dmv-prompt {
+    position: absolute;
+    z-index: 1001;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    background: rgba(18, 18, 20, 0.72);
+    border-radius: 10px;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+}
+.dmv-prompt.hidden { opacity: 0; }
+.dmv-key {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    background: var(--dmv-blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dmv-ptext { color: #e9e9ea; font-size: 16px; font-weight: 500; }
+
+/* =====================================================================
+   Menu — même mise en page que la banque (barre latérale + cadres)
+   ===================================================================== */
+.dmv {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    color: #fff;
+    user-select: none;
+}
+.dmv.hidden { display: none; }
+.dmv * { box-sizing: border-box; margin: 0; padding: 0; }
+.dmv button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; text-align: left; }
+.dmv svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.dmv-bank {
+    position: relative;
+    width: 128vh;
+    height: 72vh;
+    display: flex;
+    background: var(--dmv-bg);
+    border-radius: 0.5vh;
+    overflow: hidden;
+    animation: dmvPop .18s ease-out;
+}
+@keyframes dmvPop { from { opacity: 0; transform: scale(.985); } }
+
+/* Barre latérale */
+.dmv-side {
+    width: 24vh;
+    padding: 3.2vh 2vh 3.6vh;
+    display: flex;
+    flex-direction: column;
+    background: rgba(2, 2, 2, 0.2);
+}
+.dmv-brand { display: flex; align-items: center; gap: 1.2vh; margin: 0 0 3vh 0.6vh; font-size: 1.7vh; font-weight: 600; }
+.dmv-brand img { width: 5vh; height: 5vh; object-fit: contain; }
+.dmv-nav { display: flex; flex-direction: column; gap: 0.6vh; }
+.dmv-side button {
+    height: 5vh;
+    padding: 0 1.2vh;
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    font-size: 1.3vh;
+    border-radius: 0.5vh;
+    transition: background .15s;
+}
+.dmv-side button svg { width: 2.4vh; height: 2.4vh; flex-shrink: 0; }
+.dmv-side button:hover { background: var(--dmv-bg); }
+.dmv-side button.active { background: var(--dmv-blue); }
+.dmv-ok { margin-left: auto; width: 2vh; height: 2vh; border-radius: 50%; background: var(--dmv-green); display: flex; align-items: center; justify-content: center; }
+.dmv-ok svg { width: 1.3vh !important; height: 1.3vh !important; stroke-width: 3; }
+.dmv .dmv-quit { margin-top: auto; background: var(--dmv-blue); }
+.dmv .dmv-quit:hover { background: var(--dmv-blue-hover); }
+
+/* Zone principale */
+.dmv-main { flex: 1; min-width: 0; padding: 3.6vh 3.8vh; display: flex; flex-direction: column; gap: 2.2vh; }
+.dmv-head { display: flex; align-items: center; justify-content: space-between; height: 5vh; }
+.dmv-head h1 { font-size: 2.4vh; font-weight: 600; }
+.dmv .dmv-x {
+    position: absolute;
+    top: 1.2vh;
+    right: 1.2vh;
+    z-index: 2;
+    width: 3.6vh;
+    height: 3.6vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dmv-blue);
+    border-radius: 3px;
+    transition: background .12s, transform .08s;
+}
+.dmv .dmv-x:hover { background: var(--dmv-blue-hover); }
+.dmv .dmv-x:active { transform: scale(0.94); }
+.dmv .dmv-x svg { width: 1.8vh; height: 1.8vh; stroke-width: 2.4; }
+.dmv-badge {
+    padding: 0.8vh 1.4vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--dmv-bg);
+    border-radius: 2px;
+    font-size: 1.3vh;
+    line-height: 1.85vh;
+}
+
+.dmv-page { flex: 1; min-height: 0; display: flex; gap: 2.3vh; }
+.dmv-left { width: 62%; display: flex; flex-direction: column; gap: 2.3vh; }
+.dmv-right { flex: 1; display: flex; flex-direction: column; gap: 2.3vh; }
+
+.dmv-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4vh;
+    padding: 1.6vh;
+    background: var(--dmv-bg);
+    border-radius: 0.5vh;
+}
+.dmv-grow { flex: 1; }
+.dmv-box-head { font-size: 1.55vh; }
+
+/* Lignes (comme les transactions de la banque) */
+.dmv-list { display: flex; flex-direction: column; gap: 0.8vh; }
+.dmv-row {
+    width: 100%;
+    min-height: 5.4vh;
+    padding: 0.8vh 1.6vh;
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    background: var(--dmv-bg);
+    border-radius: 0.3vh;
+    font-size: 1.25vh;
+}
+.dmv .dmv-row { background: var(--dmv-bg); }
+.dmv .dmv-row.click { transition: background .12s; }
+.dmv .dmv-row.click:hover { background: var(--dmv-bg-hover); }
+.dmv-ico {
+    width: 3.4vh;
+    height: 3.4vh;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dmv-blue);
+}
+.dmv-ico svg { width: 1.9vh; height: 1.9vh; }
+.dmv-ico.ok { background: rgba(43, 173, 110, 0.4); }
+.dmv-ico.lock { background: rgba(255, 255, 255, 0.1); }
+.dmv-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dmv-txt b { font-size: 1.3vh; font-weight: 500; }
+.dmv-txt small { font-size: 1.1vh; color: rgba(255, 255, 255, 0.7); }
+.dmv-st { font-weight: 700; white-space: nowrap; }
+.dmv-st.ok { color: rgb(43, 173, 110); }
+.dmv-st.price { color: #fff; }
+.dmv-st.lock { color: var(--dmv-muted); font-weight: 500; }
+
+.dmv-how { display: flex; gap: 0.8vh; }
+.dmv-how div { flex: 1; display: flex; align-items: center; gap: 1vh; padding: 1vh 1.2vh; background: var(--dmv-bg); border-radius: 0.3vh; font-size: 1.15vh; }
+.dmv-how i { width: 2.4vh; height: 2.4vh; flex-shrink: 0; border-radius: 0.3vh; background: var(--dmv-blue); font-style: normal; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+.dmv-rules { display: flex; flex-direction: column; gap: 0.8vh; }
+.dmv-rules div { display: flex; align-items: flex-start; gap: 1vh; font-size: 1.15vh; line-height: 1.6vh; color: rgba(255, 255, 255, 0.85); }
+.dmv-rules svg { width: 1.6vh; height: 1.6vh; flex-shrink: 0; color: #e0a43a; }
+
+/* Colonne de droite : actions */
+.dmv-actions { gap: 1.1vh; }
+.dmv-next { font-size: 1.15vh; color: rgba(255, 255, 255, 0.7); }
+.dmv-price { font-size: 1.55vh; margin-bottom: 0.6vh; }
+.dmv-price b { font-weight: 600; }
+.dmv-act {
+    height: 3.8vh;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 1vh;
+    font-size: 1.45vh;
+    border-radius: 2px;
+    transition: filter .2s;
+}
+.dmv-act svg { width: 2vh; height: 2vh; }
+.dmv-act:hover { filter: brightness(1.2); }
+.dmv-act.blue { background: var(--dmv-blue); }
+.dmv-act.green { background: rgba(43, 173, 110, 0.6); }
+.dmv-done { display: flex; align-items: center; gap: 1vh; font-size: 1.25vh; color: rgb(43, 173, 110); }
+.dmv-done svg { width: 2vh; height: 2vh; stroke-width: 2.6; }
+.dmv-hint { font-size: 1.15vh; color: var(--dmv-muted); }
+
+/* Carte « permis » (comme « Mes cartes » de la banque) */
+.dmv-cards-box { flex: 1; }
+.dmv-license {
+    align-self: center;
+    width: 26vh;
+    height: 15vh;
+    margin: auto 0;
+    padding: 1.3vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 0.6vh;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.14), transparent 45%),
+        linear-gradient(160deg, #1a3a94 0%, #0f2463 55%, #0a1a48 100%);
+    box-shadow: 0 0.6vh 1.6vh rgba(0, 0, 0, 0.35);
+}
+.dmv-lic-top { display: flex; align-items: center; gap: 0.8vh; font-size: 1.25vh; font-weight: 500; }
+.dmv-lic-top img { height: 3vh; }
+.dmv-lic-cats { display: flex; gap: 0.8vh; }
+.dmv-lic-cats span {
+    width: 3.6vh;
+    height: 3.6vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6vh;
+    font-weight: 700;
+    border-radius: 0.4vh;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.45);
+}
+.dmv-lic-cats span.on { background: #fff; color: var(--dmv-blue); }
+.dmv-lic-foot { display: flex; justify-content: space-between; }
+.dmv-lic-foot small { font-size: 0.85vh; font-weight: 300; color: rgba(255, 255, 255, 0.7); }

@@ -1,0 +1,2238 @@
+{
+    "LABEL": "Français",
+    "SEARCH": "Rechercher",
+    "CANCEL": "Annuler",
+    "NOW": "maintenant",
+    "D": "j",
+    "H": "h",
+    "M": "m",
+    "S": "s",
+    "APP_NAMES": {
+        "Police": "Police",
+        "Ambulance": "Ambulance",
+        "Registration": "Enregistrement",
+        "Notes": "Notes",
+        "Browser": "Navigateur",
+        "Settings": "Paramètres",
+        "Photos": "Photos",
+        "Camera": "Caméra",
+        "Calculator": "Calculatrice",
+        "Apps": "Applications",
+        "Clock": "Horloge",
+        "Maps": "Cartes",
+        "Mail": "Courriel",
+        "Services": "Services",
+        "VoiceMemo": "Mémos Vocaux"
+    },
+    "APPS": {
+        "SETTINGS": {
+            "TITLE": "Paramètres",
+            "BACK": "Retour",
+            "DONE": "Terminé",
+            "EDIT": "Modifier",
+            "AIRPLANE_MODE": "Mode Avion",
+            "AIRPLANE_MODE_DESCRIPTION": "Désactiver les appels, les données cellulaires, etc.",
+            "STREAMER_MODE": "Mode Streamer",
+            "STREAMER_MODE_DESCRIPTION": "Masque les informations sensibles",
+            "GENERAL": "Général",
+            "GENERAL_DESCRIPTION": "Paramètres généraux de votre tablette",
+            "ABOUT": "À propos",
+            "NAME": "Nom",
+            "VERSION": "Version",
+            "MODEL_NAME": "Nom du Modèle",
+            "SERIAL_NUMBER": "Numéro de Série",
+            "DEVELOPED_BY": "Développé par",
+            "PURCHASE_AT": "Acheter à",
+            "SONGS": "Chansons",
+            "VIDEOS": "Vidéos",
+            "PHOTOS": "Photos",
+            "APPLICATIONS": "Applications",
+            "CAPACITY": "Capacité",
+            "AVAILABLE": "Disponible",
+            "SOFTWARE_UPDATE": "Mise à jour Logicielle",
+            "AUTOMATIC_UPDATES": "Mises à jour Automatiques",
+            "DATE_TIME": "Date et Heure",
+            "24_HOUR_TIME": "Heure sur 24 Heures",
+            "SET_AUTOMATICALLY": "Réglage Automatique",
+            "TIME_ZONE": "Fuseau Horaire",
+            "LANGUAGE_REGION": "Langue et Région",
+            "LANGUAGE": "Langue",
+            "TEMPERATURE": "Température",
+            "CELCIUS": "Celsius",
+            "FAHRENHEIT": "Fahrenheit",
+            "BATTERY": "Batterie",
+            "BATTERY_DESCRIPTION": "Afficher l'état et l'utilisation de la batterie",
+            "SOUND_HAPTICS": "Son et Haptique",
+            "SOUND_HAPTICS_DESCRIPTION": "Modifier les sons et les vibrations",
+            "SOUND_HAPTICS_PATTERNS": "Modèles de son et d'haptique",
+            "RINGTONE": "Sonnerie",
+            "RINGTONE_VOLUME": "Volume de la Sonnerie",
+            "TEXT_TONE": "Tonalité des Messages",
+            "DEFAULT": "Défaut",
+            "PHONE_STORAGE": "Stockage de la Tablette",
+            "STORAGE": "Stockage",
+            "USED": "Utilisé",
+            "OF": "sur",
+            "DISPLAY_BRIGHTNESS": "Affichage et Luminosité",
+            "DISPLAY_BRIGHTNESS_DESCRIPTION": "Ajuster l'affichage et la luminosité",
+            "DARK": "Sombre",
+            "LIGHT": "Clair",
+            "APPEARANCE": "Apparence",
+            "AUTOMATIC": "Automatique",
+            "BRIGHTNESS": "Luminosité",
+            "FRAME_COLOR": "Couleur du Cadre",
+            "TABLET_SCALE": "Échelle de la Tablette",
+            "WALLPAPER": "Fond d'écran",
+            "WALLPAPER_DESCRIPTION": "Changer le fond d'écran et autres paramètres d'arrière-plan",
+            "WALLPAPERS": "Fonds d'écran",
+            "CHOOSE_NEW_WALLPAPER": "Choisir un Nouveau Fond d'écran",
+            "NOTIFICATIONS": "Notifications",
+            "NOTIFICATIONS_DESCRIPTION": "Choisir les applications autorisées à envoyer des notifications",
+            "ALLOW_NOTIFICATIONS": "Autoriser les Notifications",
+            "SOUNDS": "Sons",
+            "CLOUD_BACKUP": "Sauvegarde Cloud",
+            "YOUR_PROFILE": "Votre Profil",
+            "SUCCESS": "Succès",
+            "SUCCESS_TEXT": "La tablette va redémarrer dans 5 secondes...",
+            "OK": "OK",
+            "ON": "Activé",
+            "OFF": "Désactivé",
+            "RESET_POPUP": {
+                "TITLE": "Réinitialiser la Tablette",
+                "TEXT": "Êtes-vous sûr de vouloir réinitialiser votre tablette ? [CETTE ACTION SUPPRIMERA TOUT]",
+                "CANCEL": "Annuler",
+                "CONFIRM": "Réinitialiser"
+            },
+            "UP_TO_DATE": "Votre tablette est à jour",
+            "BLUR_HOMESCREEN": "Flouter l'Écran d'Accueil"
+        },
+        "NOTES": {
+            "TITLE": "Notes",
+            "SEARCH_PLACEHOLDER": "Rechercher",
+            "FOOTER": "{amount} Notes",
+            "NEW_NOTE": "Nouvelle Note",
+            "LAST_EDITED": "Dernière Modification : {date}",
+            "DELETE_TITLE": "Supprimer {title}",
+            "DELETE_TEXT": "Êtes-vous sûr de vouloir supprimer '{title}' ?",
+            "BUTTON_CANCEL": "Annuler",
+            "BUTTON_DELETE": "Supprimer",
+            "PHONE": "Téléphone",
+            "TABLET": "Tablette"
+        },
+        "CLOCK": {
+            "WORLDCLOCK": {
+                "TITLE": "Horloge Mondiale",
+                "TODAY": "Aujourd'hui",
+                "TOMORROW": "Demain",
+                "YESTERDAY": "Hier",
+                "LOCAL_TIME": "Heure Locale",
+                "HRS": "{time} h"
+            },
+            "ALARM": {
+                "TITLE": "Alarme",
+                "ADD": "Ajouter Alarme",
+                "CANCEL": "Annuler",
+                "EDIT": "Modifier",
+                "DONE": "Terminé",
+                "SAVE": "Sauvegarder",
+                "LABEL": "Libellé",
+                "SOUND": "Son",
+                "SNOOZE": "Répéter",
+                "DELETE_TITLE": "Supprimer Alarme",
+                "DELETE_TEXT": "Êtes-vous sûr de vouloir supprimer cette alarme ?",
+                "BUTTON_CANCEL": "Annuler",
+                "BUTTON_DELETE": "Supprimer",
+                "ALARMS": "Alarmes",
+                "NEW_ALARM": "Nouvelle Alarme",
+                "EDIT_ALARM": "Modifier Alarme"
+            },
+            "STOPWATCH": {
+                "TITLE": "Chronomètre",
+                "START": "Démarrer",
+                "STOP": "Arrêter",
+                "RESET": "Réinitialiser",
+                "LAP": "Tour",
+                "TIME": "Heure",
+                "TOTAL": "Total",
+                "NO_LAPS": "Aucun Tour"
+            },
+            "TIMER": {
+                "TITLE": "Minuteur",
+                "START": "Démarrer",
+                "STOP": "Arrêter",
+                "CANCEL": "Annuler",
+                "HOURS": "Heures",
+                "MINUTES": "Minutes",
+                "SECONDS": "Secondes",
+                "NO_RECENTS": "Aucun Récent"
+            },
+            "ALERT": {
+                "STOP": "Arrêter",
+                "RESTART": "Redémarrer"
+            }
+        },
+        "CAMERA": {
+            "VIDEO": "Vidéo",
+            "PHOTO": "Photo",
+            "LANDSCAPE": "Paysage",
+            "UPLOADING": "Téléchargement en cours"
+        },
+        "APPSTORE": {
+            "TITLE": "Applications",
+            "SEARCH": "Rechercher",
+            "GET": "Obtenir",
+            "OPEN": "Ouvrir",
+            "TODAY": "Aujourd'hui",
+            "POPULAR_APPS": "Applications Populaires",
+            "GAMES": "Jeux",
+            "APPS": "Applications",
+            "WHAT_WE_PLAYING": "À quoi jouons-nous",
+            "INFORMATION": "Information",
+            "PROVIDER": "Fournisseur",
+            "SIZE": "Taille",
+            "COMPATIBILITY": "Compatibilité",
+            "IN_APP_PURCHASES": "Achats intégrés",
+            "WORKS_WITH_PHONE": "Fonctionne avec cette tablette",
+            "NO": "Non",
+            "YES": "Oui",
+            "PURCHASE_APP_POPUP": {
+                "TITLE": "Acheter l'Application",
+                "DESCRIPTION": "Voulez-vous acheter {app} pour {price} ?",
+                "CANCEL": "Annuler",
+                "PROCEED": "Acheter"
+            }
+        },
+        "PHOTOS": {
+            "TITLE": "Photos",
+            "SELECT": "Sélectionner",
+            "CANCEL": "Annuler",
+            "EDIT": "Modifier",
+            "DONE": "Terminé",
+            "DELETE": "Supprimer",
+            "SELECT_ITEMS": "Sélectionner des Éléments",
+            "SELECTED_COUNT": "{count} Éléments sélectionnés",
+            "PHOTOS": "Photos",
+            "ALBUMS": "Albums",
+            "LIBRARY": "Bibliothèque",
+            "GALLERY": "Galerie",
+            "MY_ALBUMS": "Mes Albums",
+            "MEDIA_TYPES": "Types de Média",
+            "FROM_MY_PHONE": "Depuis mon téléphone",
+            "NEW_ALBUM_POPUP": {
+                "TITLE": "Nouvel Album",
+                "DESCRIPTION": "Entrez un nom pour cet album",
+                "PLACEHOLDER": "Titre",
+                "CANCEL": "Annuler",
+                "PROCEED": "Sauvegarder"
+            },
+            "REMOVE_ALBUM": {
+                "TITLE": "Retirer \"{name}\"",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer l'album \"{name}\" ? Les photos ne seront pas supprimées",
+                "CANCEL": "Annuler",
+                "PROCEED": "Retirer"
+            },
+            "RENAME_ALBUM_POPUP": {
+                "TITLE": "Renommer l'Album",
+                "DESCRIPTION": "Entrez un nouveau nom pour cet album",
+                "PLACEHOLDER": "Nouveau nom d'album",
+                "CANCEL": "Annuler",
+                "PROCEED": "Continuer"
+            },
+            "DELETE_IMAGE_POPUP": {
+                "TITLE": "Supprimer l'Image",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette image ?",
+                "CANCEL": "Annuler",
+                "PROCEED": "Supprimer"
+            },
+            "IMPORT_IMAGE_POPUP": {
+                "TITLE": "Importer dans l'Album",
+                "DESCRIPTION": "Importer une image dans cet album",
+                "CANCEL": "Annuler",
+                "PROCEED": "Importer",
+                "PLACEHOLDER": "URL de l'image"
+            },
+            "NO_PHOTOS": "Aucune Photo ou Vidéo",
+            "NO_PHOTOS_INSTRUCTIONS": "Vous pouvez prendre des photos et des vidéos en utilisant la caméra",
+            "PHOTO_COUNT": "{amount} Photos",
+            "VIDEO_COUNT": "{amount} Vidéos",
+            "DELETE_CONTEXT_TITLE": "Voulez-vous supprimer {type} ou les retirer de cet album",
+            "THESE_PHOTOS": "ces photos",
+            "THIS_PHOTO": "cette photo",
+            "REMOVE_FROM_ALBUM": "Retirer de l'Album",
+            "ADD_TO_ALBUM": "Ajouter à l'Album",
+            "ADD_TO_FAVOURITES": "Ajouter aux Favoris",
+            "REMOVE_FROM_FAVOURITES": "Retirer des Favoris",
+            "VIDEOS": "Vidéos",
+            "SELFIES": "Selfies",
+            "SCREENSHOTS": "Captures d'écran",
+            "IMPORTS": "Importations",
+            "DUPLICATES": "Doublons",
+            "YEARS": "Années",
+            "MONTHS": "Mois",
+            "DAYS": "Jours",
+            "ALL_PHOTOS": "Toutes les Photos",
+            "FAVOURITES": "Favoris",
+            "RECENTS": "Récents"
+        },
+        "MAIL": {
+            "TITLE": "Courriel",
+            "YOU": "Vous",
+            "UPDATED_NOW": "Mis à jour à l'instant",
+            "NEW_MESSAGE": "Nouveau Message",
+            "INBOX": "Boîte de Réception",
+            "TO": "À",
+            "FROM": "De",
+            "SUBJECT": "Objet",
+            "MESSAGE": "Message",
+            "CANCEL": "Annuler",
+            "SEND": "Envoyer",
+            "EMAIL": "Courriel",
+            "EMAIL_INVALID": "Adresse courriel invalide",
+            "EMAIL_EXISTS": "L'adresse courriel existe déjà",
+            "PASSWORD": "Mot de Passe",
+            "WRONG_PASSWORD": "Mauvais mot de passe",
+            "LOGIN": "Connexion",
+            "NO_EMAIL": "Vous n'avez pas d'adresse courriel ?",
+            "CREATE_ONE": "En créer une",
+            "UNREAD": "Non lus",
+            "CREATE_MAIL": "Créer un Courriel",
+            "ALREADY_HAVE": "Vous avez déjà une adresse courriel ?",
+            "ADD_EMAIL": "Ajouter un Courriel",
+            "RE": "Re : {subject}",
+            "CHANGE_ACCOUNT": "Changer de Compte",
+            "CHANGE_PASSWORD": "Changer le Mot de Passe",
+            "DELETE_ACCOUNT": "Supprimer le Compte",
+            "SIGN_OUT_POPUP": {
+                "TITLE": "Déconnexion",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir vous déconnecter ?",
+                "CANCEL": "Annuler",
+                "PROCEED": "Continuer"
+            },
+            "DELETE_MAIL_POPUP": {
+                "TITLE": "Supprimer le Courriel",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cet email ?",
+                "CANCEL": "Annuler",
+                "DELETE": "Supprimer"
+            }
+        },
+        "VOICEMEMO": {
+            "TITLE": "Mémo Vocal",
+            "VOICE_RECORDINGS": "Enregistrements Vocaux",
+            "SEARCH_RECORDINGS": "Rechercher des enregistrements",
+            "DEFAULT_NAME": "Nouvel Enregistrement",
+            "DELETE_POPUP": {
+                "TITLE": "Supprimer le mémo vocal",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer ce mémo vocal ?",
+                "CANCEL": "Annuler",
+                "PROCEED": "Continuer"
+            },
+            "NO_MICROPHONE_POPUP": {
+                "TITLE": "Pas de Microphone",
+                "DESCRIPTION": "Nous n'avons pas accès à votre microphone, assurez-vous d'en avoir un connecté et acceptez la popup en haut à droite de votre écran",
+                "OK": "OK"
+            },
+            "EMPTY_RECORDING_POPUP": {
+                "TITLE": "Enregistrement Vide",
+                "DESCRIPTION": "Vous ne pouvez pas enregistrer un mémo sans audio",
+                "OK": "OK"
+            }
+        },
+        "SERVICES": {
+            "ACTIONS": "Actions",
+            "COMPANIES": "Entreprises",
+            "MESSAGES": "Messages",
+            "SETTINGS": "Paramètres",
+            "CLOSED": "Fermé",
+            "YOUR_MESSAGES": "Vos Messages",
+            "JOB_MESSAGES": "Messages de Service",
+            "DUTY": "Service",
+            "DUTY_DESCRIPTION": "Basculer votre statut de service",
+            "GO_ON_DUTY": "Prendre son Service",
+            "GO_OFF_DUTY": "Quitter son Service",
+            "JOB_CALLS": "Appels de Service",
+            "JOB_CALLS_DESCRIPTION": "{toggle} la réception des appels des clients.",
+            "ENABLE": "Activer",
+            "DISABLE": "Désactiver",
+            "DISABLE_CALLS": "Désactiver les Appels",
+            "ENABLE_CALLS": "Activer les Appels",
+            "BALANCE": "Solde",
+            "CURRENT_BALANCE": "Solde actuel de l'entreprise",
+            "MANAGE_EMPLOYEES": "Gérer les Employés",
+            "HIRE": "Embaucher",
+            "SET_GRADE": "Définir le Grade",
+            "UNEMPLOYED": "Vous êtes sans emploi",
+            "ALL": "Tous",
+            "AVAILABLE": "Disponible",
+            "SEARCH_EMPLOYEES": "Rechercher Employés",
+            "PERSONAL": "Personnel",
+            "JOB": "Service",
+            "PLACEHOLDER": "Message Texte",
+            "NOT_DELIVERED": "Non distribué",
+            "SENT_LOCATION": "A partagé sa position, cliquez pour ouvrir dans Cartes",
+            "SENT_LOCATION_SHORT": "A partagé sa position",
+            "SEND_LOCATION_POPUP": {
+                "TITLE": "Partager la Position",
+                "TEXT": "Voulez-vous partager votre position ?",
+                "CANCEL": "Annuler",
+                "SEND": "Envoyer"
+            },
+            "DELETE_CONVERSATION": {
+                "TITLE": "Supprimer la conversation",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette conversation ?",
+                "CANCEL": "Annuler",
+                "DELETE": "Supprimer"
+            },
+            "DEPOSIT_POPUP": {
+                "TITLE": "Déposer",
+                "DESCRIPTION": "Déposer de l'argent sur le compte de l'entreprise",
+                "AMOUNT": "Montant",
+                "CANCEL": "Annuler",
+                "PROCEED": "Continuer"
+            },
+            "WITHDRAW_POPUP": {
+                "TITLE": "Retirer",
+                "DESCRIPTION": "Retirer de l'argent du compte de l'entreprise",
+                "NOT_ENOUGH_MONEY": "Il n'y a pas assez d'argent sur le compte de l'entreprise",
+                "AMOUNT": "Montant",
+                "CANCEL": "Annuler",
+                "PROCEED": "Continuer"
+            },
+            "HIRE_POPUP": {
+                "TITLE": "Embaucher",
+                "DESCRIPTION": "Embaucher un nouvel employé",
+                "PLACEHOLDER": "ID",
+                "CANCEL": "Annuler",
+                "PROCEED": "Continuer"
+            },
+            "FIRE_POPUP": {
+                "TITLE": "Licencier",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir licencier {name} ?",
+                "PLACEHOLDER": "ID",
+                "CANCEL": "Annuler",
+                "PROCEED": "Continuer"
+            }
+        },
+        "POLICE": {
+            "CANCEL": "Annuler",
+            "CLOSE": "Fermer",
+            "BACK": "Retour",
+            "EDIT": "Modifier",
+            "DELETE": "Supprimer",
+            "REMOVE": "Retirer",
+            "SAVE": "Sauvegarder",
+            "CREATE": "Créer",
+            "OK": "OK",
+            "ADD": "Ajouter",
+            "NEW": "Nouveau",
+            "PROCEED": "Continuer",
+            "YES": "Oui",
+            "NO": "Non",
+            "ALL": "Tous",
+            "ADD_TAB": "Ajouter un Onglet",
+            "SEARCH": "Rechercher",
+            "SEARCH_FOR": "Rechercher {query} pour commencer",
+            "NO_RESULTS_FOR": "Aucun résultat trouvé pour '{query}'",
+            "CLEAR_HISTORY": "Effacer l'Historique",
+            "HOME": {
+                "TITLE": "Accueil",
+                "CREATE": "Créer",
+                "RECENT_REPORTS": "Rapports Récents",
+                "REPORT_FOOTER": "{timestamp} - {author}",
+                "BULLETIN_BOARD": "Tableau d'Affichage",
+                "PIN": "Épingler",
+                "UNPIN": "Désépingler",
+                "SEARCH_BULLETIN": "Rechercher dans le Tableau",
+                "SEARCH_UNITS": "Rechercher Unités",
+                "DELETE_BULLETIN": {
+                    "TITLE": "Supprimer l'Affichage",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette publication ?",
+                    "CANCEL": "Annuler",
+                    "DELETE": "Supprimer"
+                },
+                "RECENT_WARRANTS": "Mandats Récents",
+                "ACTIVE_UNITS": "Unités Actives"
+            },
+            "BULLETIN": {
+                "TITLE": "Tableau",
+                "LABEL": "Tableau d'Affichage",
+                "SEARCH": "Rechercher Affichage",
+                "SEARCH_PLACEHOLDER": "Rechercher Tableau",
+                "SEARCH_FOR": "Rechercher {query} pour commencer",
+                "NO_RESULTS_FOR": "Aucun résultat trouvé pour '{query}'",
+                "NEW_BULLETIN": "Nouvelle Publication",
+                "DELETE_BULLETIN": {
+                    "TITLE": "Supprimer l'Affichage",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette publication ?"
+                }
+            },
+            "DISPATCH": {
+                "TITLE": "Dispatch",
+                "SEARCH_ALARMS": "Rechercher Alarmes",
+                "SHOW_OFFICERS": "Afficher Agents",
+                "SHOW_EMPLOYEES": "Afficher Employés",
+                "SHOW_ALARMS": "Afficher Alarmes",
+                "SHOW_POPUPS": "Afficher Popups",
+                "OPTIONS": "Options",
+                "OFFICERS": "Agents",
+                "ALARMS": "Alarmes",
+                "MAP": "Carte",
+                "LIST": "Liste",
+                "RESPOND": "Répondre",
+                "RESPONDED": "Répondu",
+                "COLLAPSE": "Réduire",
+                "EXPAND": "Développer",
+                "DISMISS": "Rejeter",
+                "VIEW_IN_TABLET": "Voir dans la Tablette",
+                "SET_WAYPOINT": "Définir Point GPS",
+                "LOS_SANTOS": "Los Santos",
+                "CAYO_PERICO": "Cayo Perico",
+                "OLD_NOTIFICATION": "{count} ancienne notification",
+                "OLD_NOTIFICATIONS": "{count} anciennes notifications",
+                "NEW_NOTIFICATION": "{count} nouvelle notification",
+                "NEW_NOTIFICATIONS": "{count} nouvelles notifications",
+                "PRIORITY_LEVELS": {
+                    "HIGH": "Haute",
+                    "MEDIUM": "Moyenne",
+                    "LOW": "Basse"
+                },
+                "PRIORITY": "Priorité",
+                "TIME": "Heure",
+                "CODE": "Code",
+                "LOCATION": "Localisation",
+                "RESPONDERS": "Intervenants",
+                "ACTIONS": "Actions",
+                "NONE": "Aucune",
+                "REMOVE": "Retirer",
+                "REMOVE_ALL": "Tout Retirer",
+                "VIEW": "Voir",
+                "JUST_NOW": "À l'instant",
+                "MINUTES_AGO": "il y a {minutes}m",
+                "HOURS_AGO": "il y a {hours}h",
+                "REMOVE_ALARM": {
+                    "TITLE": "Retirer l'Alarme",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer cette alarme ? (Ceci la retirera du dispatch pour tous les employés)",
+                    "CANCEL": "Annuler",
+                    "REMOVE": "Retirer"
+                },
+                "REMOVE_ALL_ALARMS": {
+                    "TITLE": "Retirer Toutes les Alarmes",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer toutes les alarmes ? (Ceci les retirera du dispatch pour tous les employés)"
+                },
+                "REMOVE_FOR_YOURSELF": "Retirer pour soi",
+                "REMOVE_FOR_EVERYONE": "Retirer pour tous"
+            },
+            "UNITS": {
+                "TITLE": "Unités",
+                "AVALIABLE_OFFICERS": "Agents Disponibles",
+                "SEARCH_OFFICERS": "Rechercher Agents",
+                "DROP_OFFICER": "Déposer agent ici",
+                "DROP_OFFICER_AVAILABLE": "Déposer agent ici pour le rendre disponible",
+                "OFFICER": "Agent",
+                "OFFICERS": "Agents",
+                "NO_UNITS": "Ajouter une unité pour commencer",
+                "ADD_UNIT": {
+                    "TITLE": "Ajouter Unité",
+                    "DESCRIPTION": "Créer une nouvelle unité",
+                    "PLACEHOLDER": "Nom de l'Unité"
+                },
+                "RENAME_UNIT": {
+                    "TITLE": "Renommer Unité",
+                    "DESCRIPTION": "Renommer l'unité",
+                    "PLACEHOLDER": "Nom de l'Unité"
+                },
+                "DELETE_UNIT": {
+                    "TITLE": "Supprimer Unité",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette unité ?"
+                }
+            },
+            "PROFILES": {
+                "TITLE": "Profil",
+                "PERSON": "Personne",
+                "SEARCH": "Rechercher Profils",
+                "REMOVE_AVATAR": "Retirer Avatar",
+                "IDENTIFIER": "Identifiant",
+                "FINGERPRINT": "Empreinte Digitale",
+                "DOB": "DDN",
+                "PHONE_NR": "Numéro de Téléphone",
+                "GENDER": "Sexe",
+                "JOB": "Emploi",
+                "MALE": "Homme",
+                "FEMALE": "Femme",
+                "NOTES": "Notes",
+                "NOTES_PLACEHOLDER": "Entrez des notes ici...",
+                "LICENSES": {
+                    "TITLE": "Permis / Licences",
+                    "ADD_LICENSE": "Ajouter Permis",
+                    "ADD": "Ajouter",
+                    "NO_LICENSES": "Aucun Permis/Licence",
+                    "REVOKE_LICENSE": {
+                        "TITLE": "Révoquer Permis",
+                        "DESCRIPTION": "Êtes-vous sûr de vouloir révoquer le permis/la licence {license} ?",
+                        "CANCEL": "Annuler",
+                        "REVOKE": "Révoquer"
+                    }
+                },
+                "ADD_AVATAR": {
+                    "TITLE": "Ajouter Avatar",
+                    "SET_PHOTO": "Définir Photo",
+                    "PASTE_URL": "Coller URL",
+                    "PASTE_URL_DESCRIPTION": "Entrez une URL d'image",
+                    "PASTE_URL_PLACEHOLDER": "URL de l'image",
+                    "INVALID_URL": "URL Invalide",
+                    "INVALID_URL_DESCRIPTION": "L'URL entrée n'est pas une URL d'image valide",
+                    "OK": "OK"
+                },
+                "VEHICLES": "Véhicules",
+                "NO_VEHICLES": "Aucun Véhicule",
+                "PROPERTIES": "Propriétés",
+                "NO_PROPERTIES": "Aucune Propriété",
+                "REPORTS": "Rapports",
+                "NO_REPORTS": "Aucun Rapport",
+                "CASES": "Casiers judiciaires",
+                "NO_CASES": "Aucun Dossier",
+                "WEAPONS": "Armes",
+                "NO_WEAPONS": "Aucune Arme",
+                "WARRANTS": "Mandats",
+                "NO_WARRANTS": "Aucun Mandat",
+                "ACTIVE_WARRANTS": "Mandats Actifs",
+                "INVOLVED": "Impliqué",
+                "CHARGES": "Chefs d'Inculpation",
+                "NO_CHARGES": "Aucun Chef d'Inculpation",
+                "FINE_PLAYER": {
+                    "TITLE": "Amende",
+                    "DESCRIPTION": "Voulez-vous donner une amende à {name} ?",
+                    "DESCRIPTION_DETAILS": "Veuillez remplir le montant et la description",
+                    "FINE_WITH_OFFENCE": "Amende avec infraction",
+                    "FINE_WITHOUT_OFFENCE": "Amende sans infraction",
+                    "CANCEL": "Annuler",
+                    "PROCEED": "Continuer",
+                    "FINE": "Amende",
+                    "AMOUNT_PLACEHOLDER": "Montant",
+                    "DESCRIPTION_PLACEHOLDER": "Description",
+                    "SEND_FINE": "Envoyer Amende",
+                    "SUCCESS": "Succès",
+                    "FINE_SENT": "Amende envoyée à {name}",
+                    "OK": "OK"
+                }
+            },
+            "VEHICLES": {
+                "TITLE": "Véhicules",
+                "VEHICLE": "Véhicule",
+                "SEARCH": "Rechercher Véhicules",
+                "REMOVE_PICTURE": "Retirer Image",
+                "DETAILS": "Détails",
+                "ADD_PHOTO": {
+                    "TITLE": "Ajouter Photo",
+                    "SELECT_PHOTO": "Sélectionner Photo",
+                    "PASTE_URL": "Coller URL",
+                    "PASTE_URL_DESCRIPTION": "Entrez une URL d'image",
+                    "PASTE_URL_PLACEHOLDER": "URL de l'image",
+                    "INVALID_URL": "URL Invalide",
+                    "INVALID_URL_DESCRIPTION": "L'URL entrée n'est pas une URL d'image valide",
+                    "OK": "OK"
+                },
+                "MODEL": "Modèle",
+                "PLATE": "Plaque",
+                "COLOR": "Couleur",
+                "LOCATION": "Localisation",
+                "OWNER": "Propriétaire",
+                "NOTES": "Notes",
+                "NOTES_PLACEHOLDER": "Entrez des notes ici...",
+                "SET_WAYPOINT": "Définir Point GPS",
+                "OPEN_IN_MAPS": "Ouvrir dans Cartes",
+                "WAYPOINT_SET": "Point GPS défini",
+                "WAYPOINT_SET_DESCRIPTION": "Le point GPS a été défini sur la position du véhicule",
+                "CASES": "Casiers judiciaires",
+                "NO_CASES": "Aucun Dossier",
+                "WARRANTS": "Mandats",
+                "NO_WARRANTS": "Aucun Mandat",
+                "ACTIVE_WARRANTS": "Mandats Actifs"
+            },
+            "PROPERTIES": {
+                "TITLE": "Propriétés",
+                "PROPERTY": "Propriété",
+                "SEARCH": "Rechercher Propriétés",
+                "REMOVE_PICTURE": "Retirer Image",
+                "DETAILS": "Détails",
+                "ADD_PHOTO": {
+                    "TITLE": "Ajouter Photo",
+                    "SELECT_PHOTO": "Sélectionner Photo",
+                    "PASTE_URL": "Coller URL",
+                    "PASTE_URL_DESCRIPTION": "Entrez une URL d'image",
+                    "PASTE_URL_PLACEHOLDER": "URL de l'image",
+                    "INVALID_URL": "URL Invalide",
+                    "INVALID_URL_DESCRIPTION": "L'URL entrée n'est pas une URL d'image valide",
+                    "OK": "OK"
+                },
+                "LABEL": "Libellé",
+                "ADDRESS": "Adresse",
+                "OWNER": "Propriétaire",
+                "LOCATION": "Localisation",
+                "OPEN_IN_MAPS": "Ouvrir dans Cartes",
+                "NOTES": "Notes",
+                "NOTES_PLACEHOLDER": "Entrez des notes ici..."
+            },
+            "WEAPONS": {
+                "TITLE": "Armes",
+                "WEAPON": "Arme",
+                "SEARCH": "Rechercher Armes",
+                "REMOVE_PICTURE": "Retirer Image",
+                "DETAILS": "Détails",
+                "ADD_PHOTO": {
+                    "TITLE": "Ajouter Photo",
+                    "SELECT_PHOTO": "Sélectionner Photo",
+                    "PASTE_URL": "Coller URL",
+                    "PASTE_URL_DESCRIPTION": "Entrez une URL d'image",
+                    "PASTE_URL_PLACEHOLDER": "URL de l'image",
+                    "INVALID_URL": "URL Invalide",
+                    "INVALID_URL_DESCRIPTION": "L'URL entrée n'est pas une URL d'image valide",
+                    "OK": "OK"
+                },
+                "MODEL_MAKE": "Modèle",
+                "SERIAL_NUMBER": "Numéro de Série",
+                "NOTES": "Notes",
+                "NOTES_PLACEHOLDER": "Entrez des notes ici...",
+                "LINKED_REPORTS": "Rapports Liés",
+                "NO_LINKED_REPORTS": "Aucun Rapport Lié",
+                "LINKED_CASES": "Dossiers Liés",
+                "NO_LINKED_CASES": "Aucun Dossier Lié",
+                "UNREGISTERED": "Non Enregistrée",
+                "OWNER": "Propriétaire",
+                "SELECT_MODEL": "Sélectionner Modèle",
+                "SELECT_OWNER": "Sélectionner Propriétaire",
+                "DELETE_WEAPON": {
+                    "TITLE": "Supprimer Arme",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette arme ?"
+                }
+            },
+            "REPORTS": {
+                "TITLE": "Rapports",
+                "REPORT": "Rapport",
+                "SEARCH": "Rechercher Rapports",
+                "FOOTER": "{author} - ID du Rapport : {id}",
+                "NEW_REPORT_TITLE": "Rapport d'intervention / Plainte - Nom de l'intervention - Date",
+                "TYPE": "Type",
+                "DESCRIPTION": "Description",
+                "DESCRIPTION_PLACEHOLDER": "Entrez une description...",
+                "GALLERY": "Galerie",
+                "NO_ATTACHMENTS": "Aucune Pièce Jointe",
+                "WEAPONS_INVOLVED": "Armes Impliquées",
+                "NO_WEAPONS_INVOLVED": "Aucune Arme Impliquée",
+                "REMOVE_WEAPON": {
+                    "TITLE": "Retirer Arme",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer cette arme du rapport ?"
+                },
+                "OFFICERS_INVOLVED": "Agents Impliqués",
+                "NO_OFFICERS_INVOLVED": "Aucun Agent Impliqué",
+                "REMOVE_OFFICER": {
+                    "TITLE": "Retirer Agent",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer {name} du rapport ?"
+                },
+                "CIVILLIANS_INVOLVED": "Civils Impliqués",
+                "NO_CIVILLIANS_INVOLVED": "Aucun Civil Impliqué",
+                "REMOVE_CIVILIAN": {
+                    "TITLE": "Retirer Civil",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer {name} du rapport ?"
+                },
+                "SUSPECTS_INVOLVED": "Suspects Impliqués",
+                "NO_SUSPECTS_INVOLVED": "Aucun Suspect Impliqué",
+                "REMOVE_SUSPECT": {
+                    "TITLE": "Retirer Suspect",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer {name} du rapport ?"
+                },
+                "DELETE_REPORT": {
+                    "TITLE": "Supprimer Rapport",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer ce rapport ?"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "NO_TYPE": "Vous devez sélectionner un type de rapport",
+                    "TITLE_LENGTH": "Le titre doit faire au moins 3 caractères",
+                    "DESCRIPTION_LENGTH": "La description doit faire au moins 10 caractères"
+                }
+            },
+            "CASES": {
+                "TITLE": "Casiers Judiciaires",
+                "SEARCH": "Rechercher casiers",
+                "CASE": "Dossier",
+                "FOOTER": "{author} - ID du Dossier : {id}",
+                "TITLE_PLACEHOLDER": "Nouveau Dossier",
+                "DESCRIPTION": "Description",
+                "DESCRIPTION_PLACEHOLDER": "Entrez une description...",
+                "EVIDENCE": "Preuves",
+                "NO_EVIDENCE": "Aucune Preuve Jointe",
+                "OPEN_STASH": "Ouvrir Cachette (Stash)",
+                "VEHICLES_INVOLVED": "Véhicules Impliqués",
+                "NO_VEHICLES_INVOLVED": "Aucun Véhicule Impliqué",
+                "VIEW_PROFILE": "Voir Profil",
+                "CHARGES": "{amount} chefs d'inculpation",
+                "NO_CHARGES": "Aucun Chef d'Inculpation",
+                "REMOVE_VEHICLE": {
+                    "TITLE": "Retirer Véhicule",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer le véhicule du dossier ?"
+                },
+                "REMOVE_WARRANT": {
+                    "TITLE": "Retirer Mandat",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer le mandat du dossier ?"
+                },
+                "OFFICERS_INVOLVED": "Agents Impliqués",
+                "NO_OFFICERS_INVOLVED": "Aucun Agent Impliqué",
+                "REMOVE_OFFICER": {
+                    "TITLE": "Retirer Agent",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer l'agent du dossier ?"
+                },
+                "CIVILLIANS_INVOLVED": "Civils Impliqués",
+                "NO_CIVILLIANS_INVOLVED": "Aucun Civil Impliqué",
+                "REMOVE_CIVILIAN": {
+                    "TITLE": "Retirer Civil",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer le civil du dossier ?"
+                },
+                "CRIMINALS_INVOLVED": "Criminels Impliqués",
+                "NO_CRIMINALS_INVOLVED": "Aucun Criminel Impliqué",
+                "REMOVE_CRIMINAL": {
+                    "TITLE": "Retirer Criminel",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer le criminel du dossier ?"
+                },
+                "ADD_CHARGE": "Ajouter Chef d'Inculpation",
+                "FINE": "Amende ({amount} recommandée)",
+                "SENTENCE": "Peine ({amount} minutes recommandés)",
+                "SEND_FINE": {
+                    "TITLE": "Envoyer Amende",
+                    "DESCRIPTION": "Voulez-vous envoyer une amende de {fine} à {name} ?"
+                },
+                "JAIL_PLAYER": {
+                    "TITLE": "Incarcérer",
+                    "DESCRIPTION": "Voulez-vous envoyer {name} en prison pour {sentence} mois ?",
+                    "JAILED_DESCRIPTION": "Incarcération automatique pour {charges}"
+                },
+                "DELETE_CASE": {
+                    "TITLE": "Supprimer Dossier",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer ce dossier ?"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "TITLE_LENGTH": "Le titre doit faire au moins 3 caractères",
+                    "DESCRIPTION_LENGTH": "La description doit faire au moins 10 caractères",
+                    "OK": "OK"
+                }
+            },
+            "WARRANTS": {
+                "TITLE": "Mandats",
+                "SEARCH": "Rechercher Mandats",
+                "HIGH_PRIORITY": "Priorité Haute",
+                "MEDIUM_PRIORITY": "Priorité Moyenne",
+                "LOW_PRIORITY": "Priorité Basse",
+                "FOOTER": "{author} - ID du Mandat : {id}",
+                "TITLE_PLACEHOLDER": "Nouveau Mandat",
+                "DESCRIPTION": "Description",
+                "DESCRIPTION_PLACEHOLDER": "Entrez une description...",
+                "TYPE": "Type",
+                "STATUS": "Statut",
+                "PRIORITY": "Priorité",
+                "GALLERY": "Galerie",
+                "NO_ATTACHMENTS": "Aucune Pièce Jointe",
+                "LINKED_REPORTS": "Rapports Liés",
+                "NO_LINKED_REPORTS": "Aucun Rapport Lié",
+                "SELECT_VEHICLE": "Sélectionner Véhicule",
+                "NO_VEHICLE_SELECTED": "Aucun Véhicule Sélectionné",
+                "SELECT_PERSON": "Sélectionner Personne",
+                "NO_PERSON_SELECTED": "Aucune Personne Sélectionnée",
+                "ACTIVE": "Actif",
+                "INACTIVE": "Inactif",
+                "CLOSED": "Clôturé",
+                "REMOVE_REPORT": {
+                    "TITLE": "Retirer Rapport",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer ce rapport du mandat ?"
+                },
+                "DELETE_WARRANT": {
+                    "TITLE": "Supprimer Mandat",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer ce mandat ?"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "TITLE_LENGTH": "Le titre doit faire au moins 3 caractères",
+                    "DESCRIPTION_LENGTH": "La description doit faire au moins 10 caractères",
+                    "NO_TYPE": "Vous devez sélectionner un type de mandat",
+                    "NO_TARGET": "Vous devez sélectionner une cible pour le mandat",
+                    "OK": "OK"
+                }
+            },
+            "EVIDENCE": {
+                "TITLE": "Preuves"
+            },
+            "OFFENCES": {
+                "TITLE": "Infractions",
+                "SEARCH": "Rechercher Infractions",
+                "MONTHS": "{amount} Minutes",
+                "FINE": "{amount} Amende",
+                "SELECT_SEVERITY": "Sélectionner Gravité",
+                "SEVERITIES": {
+                    "INFRACTION": "Infraction",
+                    "MISDEMEANOR": "Délit",
+                    "FELONY": "Crime"
+                },
+                "NO_OFFENCES_FOUND": "Aucune Infraction Trouvée",
+                "ADD_OFFENCE": {
+                    "TITLE": "Ajouter Infraction",
+                    "DESCRIPTION": "Créer une nouvelle infraction",
+                    "PLACEHOLDER": "Entrez le titre de l'infraction",
+                    "DESCRIPTION_PLACEHOLDER": "Entrez une description..."
+                },
+                "EDIT_OFFENCE": {
+                    "TITLE": "Modifier Infraction",
+                    "DESCRIPTION": "Modifier les détails de l'infraction"
+                },
+                "SET_JAILTIME": {
+                    "TITLE": "Peine de Prison Recommandée",
+                    "DESCRIPTION": "Définir la peine de prison recommandée pour l'infraction",
+                    "PLACEHOLDER": "Peine de prison recommandée (en minutes) (0 pour amende uniquement)"
+                },
+                "SET_FINE": {
+                    "TITLE": "Amende Recommandée",
+                    "DESCRIPTION": "Définir l'amende recommandée pour l'infraction",
+                    "PLACEHOLDER": "Montant de l'amende recommandée (0 pour prison uniquement)"
+                },
+                "DELETE_OFFENCE": {
+                    "TITLE": "Supprimer Infraction",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette infraction ?"
+                },
+                "ADD_CATEGORY": {
+                    "TITLE": "Ajouter Catégorie",
+                    "DESCRIPTION": "Ajouter une nouvelle catégorie à la liste des infractions",
+                    "PLACEHOLDER": "Entrez le nom de la catégorie"
+                },
+                "EDIT_CATEGORY": {
+                    "TITLE": "Modifier Catégorie",
+                    "DESCRIPTION": "Modifier les détails de la catégorie",
+                    "PLACEHOLDER": "Entrez le nouveau nom de la catégorie"
+                },
+                "DELETE_CATEGORY": {
+                    "TITLE": "Supprimer Catégorie",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette catégorie ?"
+                }
+            },
+            "EMPLOYEES": {
+                "TITLE": "Employés",
+                "SEARCH": "Rechercher Employés"
+            },
+            "CHAT": {
+                "TITLE": "Chat",
+                "SEARCH": "Rechercher Discussions",
+                "PLACEHOLDER": "Envoyer un message...",
+                "JOINED_CHATS": "Discussions Rejointes",
+                "PUBLIC_CHATS": "Discussions Publiques",
+                "JOINED": "Rejointes",
+                "PUBLIC": "Publiques",
+                "PRIVATE_CHATS": "Discussions Privées",
+                "ROOM_ID": "ID du Salon : {id}",
+                "TOGGLE_PRIVATE": "Basculer Privé",
+                "CHANGE_AVATAR": "Changer Avatar",
+                "SET_AVATAR": "Définir Avatar",
+                "REMOVE_AVATAR": "Retirer Avatar",
+                "MANAGE": "Gérer",
+                "LEAVE": {
+                    "TITLE": "Quitter",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir quitter ce salon de discussion ?"
+                },
+                "KICK": {
+                    "TITLE": "Expulser",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir expulser {name} du salon de discussion ?"
+                },
+                "CREATE_CHATROOM": {
+                    "TITLE": "Créer Salon de Discussion",
+                    "DESCRIPTION": "Entrez un nom pour le salon",
+                    "PLACEHOLDER": "Nom du Salon",
+                    "CREATE": "Créer",
+                    "SET_VISIBILITY": "Définir Visibilité",
+                    "PUBLIC": "Public",
+                    "PRIVATE": "Privé"
+                },
+                "JOIN_CHAT": {
+                    "TITLE": "Rejoindre Discussion",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir rejoindre {channel} ?",
+                    "JOIN": "Rejoindre"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "FAILED_JOIN": "Échec de la connexion au salon",
+                    "FAILED_INVITE": "Échec de l'invitation de {name} au salon",
+                    "FAILED_SET_AVATAR": "Échec de la définition de l'avatar du salon",
+                    "FAILED_REMOVE_AVATAR": "Échec de la suppression de l'avatar du salon",
+                    "FAILED_GET_MEMBERS": "Échec de la récupération des membres du salon",
+                    "FAILED_KICK": "Échec de l'expulsion de {name} du salon",
+                    "FAILED_LEAVE": "Échec pour quitter le salon"
+                },
+                "SUCCESS": {
+                    "TITLE": "Succès",
+                    "INVITED": "Vous avez invité {name} au salon",
+                    "KICKED": "Vous avez expulsé {name} du salon"
+                }
+            },
+            "PHONE": {
+                "TITLE": "Téléphone",
+                "MESSAGES": "Messages",
+                "TRIANGULATE": {
+                    "TITLE": "Trianguler",
+                    "DESCRIPTION": "Entrez le numéro de téléphone à trianguler",
+                    "PLACEHOLDER": "Numéro de Téléphone",
+                    "SUCCESS": {
+                        "TITLE": "Triangulation Réussie",
+                        "DESCRIPTION": "Le numéro de téléphone est enregistré sur une antenne dans la zone. Vérifiez la carte pour la position."
+                    },
+                    "FAILED": {
+                        "TITLE": "Triangulation Échouée",
+                        "DESCRIPTION": "Le numéro de téléphone n'est enregistré sur aucune antenne dans la zone."
+                    }
+                },
+                "CALLS": {
+                    "TITLE": "Appels",
+                    "CALL_HISTORY": "Historique des Appels",
+                    "CALL_STATUS": "Statut des Appels",
+                    "SEARCH": "Rechercher Appels",
+                    "NO_CALLER_ID": "ID Appelant Inconnu",
+                    "UNKNOWN": "Inconnu",
+                    "INCOMING": "Entrant",
+                    "OUTGOING": "Sortant",
+                    "IN_CALL": "En Communication",
+                    "NOT_IN_CALL": "Pas en Communication",
+                    "SUBSCRIBED": "Abonné",
+                    "NOT_SUBSCRIBED": "Non Abonné",
+                    "YES": "Oui",
+                    "NO": "Non",
+                    "GET_NOTIFIED": "Être Notifié",
+                    "LISTEN_TO_CALL": "Écouter l'Appel",
+                    "LISTEN_TO_CALL_DESCRIPTION": "Êtes-vous sûr de vouloir écouter cet appel ?",
+                    "STOP_LISTENING": "Arrêter l'Écoute",
+                    "STOP_LISTENING_DESCRIPTION": "Êtes-vous sûr de vouloir arrêter l'écoute de cet appel ?",
+                    "SUBSCRIBE_TO_CALLS": "S'abonner aux Appels",
+                    "SUBSCRIBE_TO_CALLS_DESCRIPTION": "Êtes-vous sûr de vouloir vous abonner aux appels ?",
+                    "UNSUBSCRIBE_FROM_CALLS": "Se désabonner des Appels",
+                    "UNSUBSCRIBE_FROM_CALLS_DESCRIPTION": "Êtes-vous sûr de vouloir vous désabonner des appels ?",
+                    "FOOTER": "par {name}",
+                    "WIRETAP_PHONENUMBER": {
+                        "TITLE": "Mise sur Écoute",
+                        "DESCRIPTION": "Entrez le numéro de téléphone à mettre sur écoute",
+                        "PLACEHOLDER": "Numéro de Téléphone"
+                    },
+                    "REMOVE_WIRETAP": {
+                        "TITLE": "Retirer Écoute",
+                        "DESCRIPTION": "Êtes-vous sûr de vouloir retirer l'écoute du numéro {phoneNumber} ?"
+                    },
+                    "CALL_ENDED": {
+                        "TITLE": "Appel Terminé",
+                        "DESCRIPTION": "L'appel que vous écoutiez a pris fin."
+                    }
+                },
+                "UNLOCK": {
+                    "TITLE": "Déverrouillage",
+                    "NO_PHONES": "Il n'y a pas de téléphones dans votre inventaire",
+                    "SEARCH": "Rechercher un Téléphone",
+                    "SELECT_PHONE": "Sélectionner un Téléphone",
+                    "PHONE": "Téléphone",
+                    "PROCESSED": "Traité",
+                    "PROCESSING": "Traitement en cours",
+                    "LOCKED": "Verrouillé",
+                    "PROCESS_PHONE": "Traiter le Téléphone",
+                    "PHONE_PROCESSED": "Téléphone Traité",
+                    "REMAINING_TIME": "Restant : {time}",
+                    "PROCESSING_PHONE": "Traitement de {phone}...",
+                    "ATTEMPTS": "Tentatives : {attempts}/{maxAttempts}",
+                    "RESET_PIN": {
+                        "TITLE": "Réinitialiser Code PIN",
+                        "SUCCESS": "Code PIN du téléphone réinitialisé avec succès."
+                    },
+                    "SUCCESS": {
+                        "TITLE": "Téléphone Traité",
+                        "DESCRIPTION": "Le téléphone a été traité avec succès."
+                    },
+                    "FAILED": {
+                        "TITLE": "Échec du Traitement",
+                        "DESCRIPTION": "Le téléphone n'a pas pu être traité. Veuillez réessayer."
+                    }
+                }
+            },
+            "JAIL": {
+                "TITLE": "Prison",
+                "SEARCH": "Rechercher Détenu",
+                "JAILED_PERSON": "Personne Incarcérée",
+                "JAILED_BY": "Incarcéré par",
+                "JAILED_BY_NAME": "Incarcéré par {name}",
+                "REMAINING_TIME": "Temps Restant",
+                "REMAINING_TIME_DATE": "Temps restant {time} ({date})",
+                "ORIGINAL_SENTENCE": "Peine Initiale",
+                "RELEASE_DATE": "Date de Libération",
+                "DESCRIPTION": "Description",
+                "DESCRIPTION_PLACEHOLDER": "Entrez une description...",
+                "RELEASED": "Libéré",
+                "LESS_THAN_MINUTE": "Moins d'une minute",
+                "UNJAIL": "Libérer",
+                "PROFILE": "Profil",
+                "JAILED_AT": "Incarcéré à",
+                "LINKED_CASE": "Dossier Lié",
+                "NO_LINKED_CASE": "Aucun Dossier Lié",
+                "REMOVE_LINKED_CASE": {
+                    "TITLE": "Retirer Dossier Lié",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer le dossier lié ?"
+                },
+                "JAIL_PERSON": {
+                    "TITLE": "Incarcérer",
+                    "DESCRIPTION": "Remplissez les détails ci-dessous pour incarcérer {name}",
+                    "SENTENCE_PLACEHOLDER": "Peine (en minutes)",
+                    "REASON_PLACEHOLDER": "Raison",
+                    "JAIL_WITH_CASE": "Incarcérer avec dossier lié",
+                    "JAIL_WITHOUT_CASE": "Incarcérer sans dossier lié",
+                    "PROCEED": "Continuer"
+                },
+                "UNJAIL_PERSON": {
+                    "TITLE": "Libérer",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir libérer {name} ?",
+                    "PROCEED": "Continuer"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "MISSING_DETAILS": "Vous devez entrer une peine et une raison"
+                }
+            },
+            "LOGS": {
+                "TITLE": "Journaux",
+                "SEARCH": "Rechercher Journaux",
+                "FILTER": "Filtrer",
+                "CREATED": "Créé",
+                "UPDATED": "Mis à jour",
+                "DELETED": "Supprimé",
+                "VIEW_FOOTER": "Voir {type} ({id})",
+                "TAG_TYPES": {
+                    "PROFILE": "profil",
+                    "VEHICLE": "véhicule",
+                    "REPORT": "rapport",
+                    "WARRANT": "mandat",
+                    "INCIDENT": "dossier"
+                },
+                "CREATE_TAG_TITLE": "Tag créé",
+                "CREATE_TAG_DESCRIPTION": "Création d'un tag {type} \"{name}\"",
+                "DELETE_TAG_TITLE": "Tag supprimé",
+                "DELETE_TAG_DESCRIPTION": "Suppression du tag {type} \"{name}\"",
+                "UPDATE_PROFILE_TITLE": "Profil mis à jour",
+                "UPDATE_PROFILE_DESCRIPTION": "Mise à jour du profil de {name}",
+                "UPDATE_VEHICLE_TITLE": "Véhicule mis à jour",
+                "UPDATE_VEHICLE_DESCRIPTION": "Mise à jour du véhicule {plate}",
+                "UPDATE_PROPERTY_TITLE": "Propriété mise à jour",
+                "UPDATE_PROPERTY_DESCRIPTION": "Mise à jour d'une propriété",
+                "UPDATE_WEAPON_TITLE": "Arme mise à jour",
+                "UPDATE_WEAPON_DESCRIPTION": "Mise à jour de l'arme avec le numéro de série {serial}",
+                "CREATE_REPORT_TITLE": "Rapport créé",
+                "CREATE_REPORT_DESCRIPTION": "Création d'un rapport {type} avec le titre \"{title}\"",
+                "UPDATE_REPORT_TITLE": "Rapport mis à jour",
+                "UPDATE_REPORT_DESCRIPTION": "Mise à jour du rapport {type} avec le titre \"{title}\"",
+                "DELETE_REPORT_TITLE": "Rapport supprimé",
+                "DELETE_REPORT_DESCRIPTION": "Suppression du rapport avec l'ID {id}",
+                "ISSUED_LICENSE_TITLE": "Permis/Licence délivré(e)",
+                "ISSUED_LICENSE_DESCRIPTION": "Délivrance du permis/de la licence {license} à {name}",
+                "REVOKED_LICENSE_TITLE": "Permis/Licence révoqué(e)",
+                "REVOKED_LICENSE_DESCRIPTION": "Révocation du permis/de la licence {license} de {name}",
+                "PINNED_BULLETIN_TITLE": "Publication épinglée",
+                "PINNED_BULLETIN_DESCRIPTION": "Épinglage d'une publication avec l'ID {id}",
+                "UNPINNED_BULLETIN_TITLE": "Publication désépinglée",
+                "UNPINNED_BULLETIN_DESCRIPTION": "Désépinglage de la publication avec l'ID {id}",
+                "CREATE_BULLETIN_TITLE": "Publication créée",
+                "CREATE_BULLETIN_DESCRIPTION": "Création d'une publication avec le titre \"{title}\"",
+                "UPDATE_BULLETIN_TITLE": "Publication mise à jour",
+                "UPDATE_BULLETIN_DESCRIPTION": "Mise à jour de la publication avec le titre \"{title}\"",
+                "DELETE_BULLETIN_TITLE": "Publication supprimée",
+                "DELETE_BULLETIN_DESCRIPTION": "Suppression de la publication avec l'ID {id}",
+                "CREATE_WARRANT_TITLE": "Mandat créé",
+                "CREATE_WARRANT_DESCRIPTION": "Création d'un mandat {type} avec le titre \"{title}\"",
+                "UPDATE_WARRANT_TITLE": "Mandat mis à jour",
+                "UPDATE_WARRANT_DESCRIPTION": "Mise à jour du mandat \"{title}\"",
+                "CREATE_CASE_TITLE": "Dossier créé",
+                "CREATE_CASE_DESCRIPTION": "Création d'un dossier avec le titre \"{title}\"",
+                "UPDATE_CASE_TITLE": "Dossier mis à jour",
+                "UPDATE_CASE_DESCRIPTION": "Mise à jour du dossier avec le titre \"{title}\"",
+                "DELETE_CASE_TITLE": "Dossier supprimé",
+                "DELETE_CASE_DESCRIPTION": "Suppression du dossier avec l'ID {id}"
+            },
+            "TAGS": {
+                "TITLE": "Tags",
+                "ADD": "Ajouter",
+                "NO_TAGS": "Aucun Tag",
+                "CREATE_TAG": {
+                    "TITLE": "Créer Tag",
+                    "DESCRIPTION": "Entrez un nom de tag",
+                    "PLACEHOLDER": "Nom du Tag",
+                    "CANCEL": "Annuler",
+                    "NEXT": "Suivant",
+                    "SELECT_COLOR": "Sélectionner une couleur"
+                },
+                "DELETE_TAG": {
+                    "TITLE": "Supprimer Tag",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer ce tag ?",
+                    "CANCEL": "Annuler",
+                    "DELETE": "Supprimer"
+                },
+                "REMOVE_TAG": {
+                    "TITLE": "Retirer Tag",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer le tag '{tag}' ?",
+                    "CANCEL": "Annuler",
+                    "REMOVE": "Retirer"
+                }
+            },
+            "MISC": {
+                "SOON": "Bientôt",
+                "UNKNOWN": "Inconnu",
+                "MINUTES": "{minutes}m",
+                "HOURS": "{hours}h",
+                "DAYS": "{days}j",
+                "FORMATTED_DATE": "{day} {month} {year} à {hours}:{minutes}",
+                "CHANGE_AVATAR": "Changer Avatar",
+                "REMOVE_AVATAR": "Retirer Avatar",
+                "SET_CALLSIGN": "Définir Indicatif",
+                "CALLSIGN": {
+                    "TITLE": "Indicatif",
+                    "DESCRIPTION": "Entrez un indicatif",
+                    "CANCEL": "Annuler",
+                    "PROCEED": "Continuer",
+                    "ERROR": {
+                        "TITLE": "Erreur",
+                        "DESCRIPTION": "L'indicatif entré ne respecte pas le format requis ({format}). Veuillez réessayer."
+                    }
+                }
+            }
+        },
+        "AMBULANCE": {
+            "TITLE": "Ambulance",
+            "SEARCH": "Rechercher",
+            "CANCEL": "Annuler",
+            "CLOSE": "Fermer",
+            "BACK": "Retour",
+            "EDIT": "Modifier",
+            "DELETE": "Supprimer",
+            "REMOVE": "Retirer",
+            "SAVE": "Sauvegarder",
+            "CREATE": "Créer",
+            "PROCEED": "Continuer",
+            "OK": "OK",
+            "ADD": "Ajouter",
+            "NEW": "Nouveau",
+            "SEARCH_FOR": "Rechercher {query} pour commencer",
+            "NO_RESULTS_FOR": "Aucun résultat trouvé pour '{query}'",
+            "CLEAR_HISTORY": "Effacer l'Historique",
+            "HOME": {
+                "TITLE": "Accueil",
+                "CREATE": "Créer",
+                "RECENT_REPORTS": "Rapports Récents",
+                "REPORT_FOOTER": "{timestamp} - {author}",
+                "BULLETIN_BOARD": "Tableau d'Affichage",
+                "PIN": "Épingler",
+                "UNPIN": "Désépingler",
+                "SEARCH_BULLETIN": "Rechercher dans le Tableau",
+                "SEARCH_UNITS": "Rechercher Unités",
+                "ADD_BULLETIN": {
+                    "TITLE": "Ajouter Affichage",
+                    "DESCRIPTION": "Créer une nouvelle publication",
+                    "PLACEHOLDER": "Titre",
+                    "CONTENT": "Contenu",
+                    "CANCEL": "Annuler",
+                    "PROCEED": "Continuer"
+                },
+                "DELETE_BULLETIN": {
+                    "TITLE": "Supprimer Affichage",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette publication ?",
+                    "CANCEL": "Annuler",
+                    "DELETE": "Supprimer"
+                },
+                "ACTIVE_UNITS": "Unités Actives"
+            },
+            "BULLETIN": {
+                "TITLE": "Tableau"
+            },
+            "DISPATCH": {
+                "TITLE": "Dispatch",
+                "TOGGLE_EMPLOYEES": "Basculer Employés",
+                "TOGGLE_ALARMS": "Basculer Alarmes",
+                "EMPLOYEES": "Employés",
+                "ALARMS": "Alarmes",
+                "RESPOND": "Répondre",
+                "RESPONDED": "Répondu",
+                "COLLAPSE": "Réduire",
+                "EXPAND": "Développer",
+                "DISMISS": "Rejeter",
+                "VIEW_IN_TABLET": "Voir dans la Tablette",
+                "SET_WAYPOINT": "Définir Point GPS",
+                "OLD_NOTIFICATION": "{count} ancienne notification",
+                "OLD_NOTIFICATIONS": "{count} anciennes notifications",
+                "NEW_NOTIFICATION": "{count} nouvelle notification",
+                "NEW_NOTIFICATIONS": "{count} nouvelles notifications",
+                "PRIORITY_LEVELS": {
+                    "HIGH": "Haute",
+                    "MEDIUM": "Moyenne",
+                    "LOW": "Basse"
+                },
+                "JUST_NOW": "À l'instant",
+                "MINUTES_AGO": "il y a {minutes}m",
+                "HOURS_AGO": "il y a {hours}h"
+            },
+            "UNITS": {
+                "TITLE": "Unités",
+                "EMPLOYEE": "Employé",
+                "EMPLOYEES": "Employés",
+                "AVALIABLE_EMPLOYEES": "Employés Disponibles",
+                "SEARCH_EMPLOYEES": "Rechercher Employés",
+                "DROP_EMPLOYEE": "Déposer employé",
+                "DROP_EMPLOYEE_AVAILABLE": "Déposer employé ici pour le rendre disponible"
+            },
+            "JOURNALS": {
+                "TITLE": "Journaux",
+                "PROFILES": "Profils",
+                "PERSON": "Personne",
+                "SEARCH": "Rechercher Profils",
+                "REMOVE_AVATAR": "Retirer Avatar",
+                "IDENTIFIER": "Identifiant",
+                "FINGERPRINT": "Empreinte Digitale",
+                "DOB": "DDN",
+                "PHONE_NR": "Numéro de Téléphone",
+                "GENDER": "Sexe",
+                "JOB": "Emploi",
+                "MALE": "Homme",
+                "FEMALE": "Femme",
+                "HEIGHT": "Taille",
+                "HEIGHT_FORMAT": "{height}cm",
+                "BLOOD_TYPE": "Groupe Sanguin",
+                "NOTES": "Notes",
+                "NOTES_PLACEHOLDER": "Entrez des notes ici...",
+                "DIAGNOSES_DISEASES": "Diagnostics / Maladies",
+                "NO_DIAGNOSES": "Aucun Diagnostic / Maladie",
+                "REPORTS": "Rapports",
+                "NO_REPORTS": "Aucun Rapport",
+                "ADD_AVATAR": {
+                    "TITLE": "Ajouter Avatar",
+                    "SET_PHOTO": "Définir Photo",
+                    "PASTE_URL": "Coller URL",
+                    "PASTE_URL_DESCRIPTION": "Entrez une URL d'image",
+                    "PASTE_URL_PLACEHOLDER": "URL de l'image",
+                    "INVALID_URL": "URL Invalide",
+                    "INVALID_URL_DESCRIPTION": "L'URL entrée n'est pas une URL d'image valide",
+                    "OK": "OK"
+                },
+                "BILL_PLAYER": {
+                    "TITLE": "Facturer",
+                    "DESCRIPTION": "Voulez-vous facturer {name} ?",
+                    "BILL": "Facture",
+                    "DESCRIPTION_DETAILS": "Veuillez remplir le montant et la description",
+                    "AMOUNT_PLACEHOLDER": "Montant",
+                    "DESCRIPTION_PLACEHOLDER": "Description",
+                    "CANCEL": "Annuler",
+                    "PROCEED": "Continuer",
+                    "SUCCESS": "Succès",
+                    "BILL_SENT": "Facture envoyée à {name}",
+                    "OK": "OK"
+                }
+            },
+            "REPORTS": {
+                "TITLE": "Rapports",
+                "REPORT": "Rapport",
+                "SEARCH": "Rechercher Rapports",
+                "FOOTER": "{author} - ID du Rapport : {id}",
+                "NEW_REPORT_TITLE": "Nouveau Rapport",
+                "TYPE": "Type",
+                "DESCRIPTION": "Description",
+                "DESCRIPTION_PLACEHOLDER": "Entrez une description...",
+                "GALLERY": "Galerie",
+                "NO_ATTACHMENTS": "Aucune Pièce Jointe",
+                "INJURIES_CONDITIONS": "Blessures / Conditions",
+                "NO_INJURIES": "Aucune Blessure / Condition",
+                "DOCTORS_INVOLVED": "Médecins Impliqués",
+                "NO_DOCTORS_INVOLVED": "Aucun Médecin Impliqué",
+                "ADD_PATIENT": "Ajouter Patient",
+                "REMOVE_INJURY": {
+                    "TITLE": "Retirer Blessure",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer la blessure du rapport ?"
+                },
+                "REMOVE_DOCTOR": {
+                    "TITLE": "Retirer Médecin",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer {name} du rapport ?"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "NO_TYPE": "Vous devez sélectionner un type de rapport",
+                    "TITLE_LENGTH": "Le titre doit faire au moins 3 caractères",
+                    "DESCRIPTION_LENGTH": "La description doit faire au moins 10 caractères"
+                }
+            },
+            "EMPLOYEES": {
+                "TITLE": "Employés",
+                "SEARCH": "Rechercher Employés"
+            },
+            "CHAT": {
+                "TITLE": "Chat",
+                "SEARCH": "Rechercher Discussions",
+                "PLACEHOLDER": "Envoyer un message...",
+                "JOINED_CHATS": "Discussions Rejointes",
+                "PUBLIC_CHATS": "Discussions Publiques",
+                "JOINED": "Rejointes",
+                "PUBLIC": "Publiques",
+                "PRIVATE_CHATS": "Discussions Privées",
+                "ROOM_ID": "ID du Salon : {id}",
+                "TOGGLE_PRIVATE": "Basculer Privé",
+                "CHANGE_AVATAR": "Changer Avatar",
+                "SET_AVATAR": "Définir Avatar",
+                "REMOVE_AVATAR": "Retirer Avatar",
+                "MANAGE": "Gérer",
+                "LEAVE": {
+                    "TITLE": "Quitter",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir quitter ce salon de discussion ?"
+                },
+                "KICK": {
+                    "TITLE": "Expulser",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir expulser {name} du salon de discussion ?"
+                },
+                "CREATE_CHATROOM": {
+                    "TITLE": "Créer Salon de Discussion",
+                    "DESCRIPTION": "Entrez un nom pour le salon",
+                    "PLACEHOLDER": "Nom du Salon",
+                    "CREATE": "Créer",
+                    "SET_VISIBILITY": "Définir Visibilité",
+                    "PUBLIC": "Public",
+                    "PRIVATE": "Privé"
+                },
+                "JOIN_CHAT": {
+                    "TITLE": "Rejoindre Discussion",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir rejoindre {channel} ?",
+                    "JOIN": "Rejoindre"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "FAILED_JOIN": "Échec de la connexion au salon",
+                    "FAILED_INVITE": "Échec de l'invitation de {name} au salon",
+                    "FAILED_SET_AVATAR": "Échec de la définition de l'avatar du salon",
+                    "FAILED_REMOVE_AVATAR": "Échec de la suppression de l'avatar du salon",
+                    "FAILED_GET_MEMBERS": "Échec de la récupération des membres du salon",
+                    "FAILED_KICK": "Échec de l'expulsion de {name} du salon",
+                    "FAILED_LEAVE": "Échec pour quitter le salon"
+                },
+                "SUCCESS": {
+                    "TITLE": "Succès",
+                    "INVITED": "Vous avez invité {name} au salon",
+                    "KICKED": "Vous avez expulsé {name} du salon"
+                }
+            },
+            "CONDITIONS": {
+                "TITLE": "Conditions",
+                "CONDITION": "Condition",
+                "SEARCH": "Rechercher Conditions",
+                "SELECT_SEVERITY": "Sélectionner Gravité",
+                "SEVERITIES": {
+                    "MINOR": "Mineure",
+                    "MODERATE": "Modérée",
+                    "SEVERE": "Sévère",
+                    "CRITICAL": "Critique"
+                },
+                "NO_CONDITIONS_FOUND": "Aucune Condition Trouvée",
+                "ADD_CONDITION": {
+                    "TITLE": "Ajouter Condition",
+                    "DESCRIPTION": "Créer une nouvelle condition",
+                    "PLACEHOLDER": "Entrez le titre de la condition"
+                },
+                "DELETE_CONDITION": {
+                    "TITLE": "Supprimer Condition",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette condition ?"
+                },
+                "ADD_CATEGORY": {
+                    "TITLE": "Ajouter Catégorie",
+                    "DESCRIPTION": "Ajouter une nouvelle catégorie à la liste des conditions",
+                    "PLACEHOLDER": "Entrez le nom de la catégorie"
+                },
+                "DELETE_CATEGORY": {
+                    "TITLE": "Supprimer Catégorie",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette catégorie ?"
+                }
+            },
+            "LOGS": {
+                "TITLE": "Logs",
+                "SEARCH": "Parcourir les Logs",
+                "FILTER": "Filtrer",
+                "CREATED": "Créer le",
+                "UPDATED": "Mis à Jour le",
+                "DELETED": "Supprimer",
+                "VIEW_FOOTER": "Visionner {type} ({id})",
+                "TAG_TYPES": {
+                    "PROFILE": "profile",
+                    "VEHICLE": "vehicule",
+                    "REPORT": "rapport",
+                    "WARRANT": "mandat",
+                    "INCIDENT": "incident"
+                },
+                "CREATE_TAG_TITLE": "Créer un Tag",
+                "CREATE_TAG_DESCRIPTION": "Créer le tag {type} \"{name}\"",
+                "DELETE_TAG_TITLE": "Supprimer un Tag",
+                "DELETE_TAG_DESCRIPTION": "Supprimer le tag {type} \"{name}\"",
+                "UPDATE_PROFILE_TITLE": "Profile mis à jour",
+                "UPDATE_PROFILE_DESCRIPTION": "Mis à jour le profil de {name}",
+                "UPDATE_VEHICLE_TITLE": "Véhicule mis à jour",
+                "UPDATE_VEHICLE_DESCRIPTION": "Mis à jour le véhicule {plate}",
+                "UPDATE_PROPERTY_TITLE": "Updated a property",
+                "UPDATE_PROPERTY_DESCRIPTION": "Updated a property",
+                "UPDATE_WEAPON_TITLE": "Updated a weapon",
+                "UPDATE_WEAPON_DESCRIPTION": "Updated the weapon with serial number {serial}",
+                "CREATE_REPORT_TITLE": "Created a report",
+                "CREATE_REPORT_DESCRIPTION": "Création d'un rapport {type} avec le titre \"{title}\"",
+                "UPDATE_REPORT_TITLE": "Rapport mis à jour",
+                "UPDATE_REPORT_DESCRIPTION": "Mis à jour le rapport {type} avec le titre \"{title}\"",
+                "DELETE_REPORT_TITLE": "Deleted a report",
+                "DELETE_REPORT_DESCRIPTION": "Deleted a report with the id {id}",
+                "ISSUED_LICENSE_TITLE": "Délivrance d'un permis",
+                "ISSUED_LICENSE_DESCRIPTION": "Permis {license} délivré à {name}",
+                "REVOKED_LICENSE_TITLE": "Permis retirer",
+                "REVOKED_LICENSE_DESCRIPTION": "Retrait du permis {license} de {name}",
+                "PINNED_BULLETIN_TITLE": "Épingler un bulletin",
+                "PINNED_BULLETIN_DESCRIPTION": "Bulletin épingler avec l'id {id}",
+                "UNPINNED_BULLETIN_TITLE": "Bulletin désépingler",
+                "UNPINNED_BULLETIN_DESCRIPTION": "Bulletin avec l'id {id} a été désépingler",
+                "CREATE_BULLETIN_TITLE": "Créer un bulletin",
+                "CREATE_BULLETIN_DESCRIPTION": "Bulletin créer avec le titre \"{title}\"",
+                "UPDATE_BULLETIN_TITLE": "Bulletin mis à jour",
+                "UPDATE_BULLETIN_DESCRIPTION": "Bulletin nommé \"{title}\" a été mis à jour",
+                "DELETE_BULLETIN_TITLE": "Bulletin supprimer",
+                "DELETE_BULLETIN_DESCRIPTION": "Suppresion du bulletin avec id {id}",
+                "CREATE_WARRANT_TITLE": "Mandat créer",
+                "CREATE_WARRANT_DESCRIPTION": "Création d'un mandat {type} avec title \"{title}\"",
+                "UPDATE_WARRANT_TITLE": "Mandat mis à jour",
+                "UPDATE_WARRANT_DESCRIPTION": "Mise à jour du mandat: \"{title}\"",
+                "CREATE_CASE_TITLE": "Dossier créer",
+                "CREATE_CASE_DESCRIPTION": "Created a case with the title \"{title}\"",
+                "UPDATE_CASE_TITLE": "Updated a case",
+                "UPDATE_CASE_DESCRIPTION": "Mise à jour du dossier: \"{title}\"",
+                "DELETE_CASE_TITLE": "Deleted a case",
+                "DELETE_CASE_DESCRIPTION": "Deleted a case with the id {id}"
+            },
+            "TAGS": {
+                "TITLE": "Tags",
+                "ADD": "Ajouter",
+                "NO_TAGS": "Aucun Tags",
+                "CREATE_TAG": {
+                    "TITLE": "Créer Tag",
+                    "DESCRIPTION": "Saisir le nom du Tag",
+                    "PLACEHOLDER": "Nom",
+                    "CANCEL": "Annuler",
+                    "NEXT": "Prochain",
+                    "SELECT_COLOR": "Choisir une couleure"
+                },
+                "DELETE_TAG": {
+                    "TITLE": "Supprimer le Tag",
+                    "DESCRIPTION": "Êtes-vous sur de vouloir supprimer ce Tag?",
+                    "CANCEL": "Annuler",
+                    "DELETE": "Supprimer"
+                },
+                "REMOVE_TAG": {
+                    "TITLE": "Retirer le Tag",
+                    "DESCRIPTION": "Êtes-vous sur de vouloir retirer le tag '{tag}'?",
+                    "CANCEL": "Annuler",
+                    "REMOVE": "Retirer"
+                }
+            },
+            "MISC": {
+                "SOON": "Prochainement",
+                "UNKNOWN": "Inconnu",
+                "MINUTES": "{minutes}m",
+                "HOURS": "{hours}h",
+                "DAYS": "{days}j",
+                "FORMATTED_DATE": "{day} {month} {year} à {hours}:{minutes}",
+                "CHANGE_AVATAR": "Changer l'Avatar",
+                "REMOVE_AVATAR": "Supprimer l'Avatar",
+                "SET_CALLSIGN": "Définir l'identifiant radio",
+                "CALLSIGN": {
+                    "TITLE": "Indicatif",
+                    "DESCRIPTION": "Saisir un Indicatif",
+                    "CANCEL": "Annuler",
+                    "PROCEED": "Procéder",
+                    "ERROR": {
+                        "TITLE": "Erreur",
+                        "DESCRIPTION": "L'indicatif que vous avez saisi ne respecte pas le format requis ({format}). Veuillez réessayer."
+                    }
+                }
+            }
+        },
+        "AMBULANCE": {
+            "TITLE": "Hopital",
+            "SEARCH": "Chercher",
+            "CANCEL": "Annuler",
+            "CLOSE": "Fermer",
+            "BACK": "Retour",
+            "EDIT": "Modifier",
+            "DELETE": "Supprimer",
+            "REMOVE": "Retirer",
+            "SAVE": "Sauvgarder",
+            "CREATE": "Créer",
+            "PROCEED": "Procéder",
+            "OK": "OK",
+            "ADD": "Ajouter",
+            "NEW": "Nouveau",
+            "SEARCH_FOR": "Recherche pour {query} pour démarrer",
+            "NO_RESULTS_FOR": "Aucun résultat pour '{query}'",
+            "CLEAR_HISTORY": "Effacer l'historique",
+            "HOME": {
+                "TITLE": "Accueil",
+                "CREATE": "Créer",
+                "RECENT_REPORTS": "Rapports récents",
+                "REPORT_FOOTER": "{timestamp} - {author}",
+                "BULLETIN_BOARD": "Tableau d'affichage",
+                "PIN": "Épingler",
+                "UNPIN": "Retirer",
+                "SEARCH_BULLETIN": "Chercher un Bulletin",
+                "SEARCH_UNITS": "Chercher une Unitée",
+                "ADD_BULLETIN": {
+                    "TITLE": "Ajouter un Bulletin",
+                    "DESCRIPTION": "Créer un nouveau rapport",
+                    "PLACEHOLDER": "Titre",
+                    "CONTENT": "Contenu",
+                    "CANCEL": "Annuler",
+                    "PROCEED": "Procéder"
+                },
+                "DELETE_BULLETIN": {
+                    "TITLE": "Supprimer Bulletin",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer ce rapport?",
+                    "CANCEL": "Annuler",
+                    "DELETE": "Supprimer"
+                },
+                "ACTIVE_UNITS": "Unitées Actives"
+            },
+            "BULLETIN": {
+                "TITLE": "Bulletin"
+            },
+            "DISPATCH": {
+                "TITLE": "Dispatch",
+                "TOGGLE_EMPLOYEES": "Afficher Employés",
+                "TOGGLE_ALARMS": "Afficher Alarmes",
+                "EMPLOYEES": "Employés",
+                "ALARMS": "Alarmes",
+                "RESPOND": "Répondre",
+                "RESPONDED": "Accepter",
+                "COLLAPSE": "Réduire",
+                "EXPAND": "Agrandir",
+                "DISMISS": "Rejeter",
+                "VIEW_IN_TABLET": "Voir sur Tablette",
+                "SET_WAYPOINT": "Définir le point du GPS",
+                "OLD_NOTIFICATION": "{count} ancienne notification",
+                "OLD_NOTIFICATIONS": "{count} anciennes notifications",
+                "NEW_NOTIFICATION": "{count} nouvelle notification",
+                "NEW_NOTIFICATIONS": "{count} nouvelles notifications",
+                "PRIORITY_LEVELS": {
+                    "HIGH": "Haute",
+                    "MEDIUM": "Moyen",
+                    "LOW": "Basse"
+                },
+                "JUST_NOW": "Maintenant",
+                "MINUTES_AGO": "Il y a {minutes} minutes",
+                "HOURS_AGO": "Il y a {hours} heures"
+            },
+            "UNITS": {
+                "TITLE": "Unités",
+                "EMPLOYEE": "Employé",
+                "EMPLOYEES": "Employés",
+                "AVALIABLE_EMPLOYEES": "Employés disponible",
+                "SEARCH_EMPLOYEES": "Chercher un Employé",
+                "DROP_EMPLOYEE": "Lâcher l'Employé",
+                "DROP_EMPLOYEE_AVAILABLE": "Déposer un employé ici pour mettre à disposition"
+            },
+            "JOURNALS": {
+                "TITLE": "Journals",
+                "PROFILES": "Profiles",
+                "PERSON": "Personne",
+                "SEARCH": "Chercher Profiles",
+                "REMOVE_AVATAR": "Retirer l'Avatar",
+                "IDENTIFIER": "Identifiant",
+                "FINGERPRINT": "Empreinte Digitale",
+                "DOB": "Date de Naissance",
+                "PHONE_NR": "Numéro de téléphone",
+                "GENDER": "Sexe",
+                "JOB": "Emploi",
+                "MALE": "Homme",
+                "FEMALE": "Femme",
+                "HEIGHT": "Taille",
+                "HEIGHT_FORMAT": "{height}cm",
+                "BLOOD_TYPE": "Groupe Sanguing",
+                "NOTES": "Notes",
+                "NOTES_PLACEHOLDER": "Ajouter des notes...",
+                "DIAGNOSES_DISEASES": "Diagnostics / Maladies",
+                "NO_DIAGNOSES": "Aucun Diagnostics / Maladies",
+                "REPORTS": "Rapports",
+                "NO_REPORTS": "Aucun Rapport",
+                "ADD_AVATAR": {
+                    "TITLE": "Ajouter un Avatar",
+                    "SET_PHOTO": "Définir l'image",
+                    "PASTE_URL": "Coller l'URL",
+                    "PASTE_URL_DESCRIPTION": "Saisir l'URL d'une image",
+                    "PASTE_URL_PLACEHOLDER": "URL d'Image",
+                    "INVALID_URL": "URL Invalide",
+                    "INVALID_URL_DESCRIPTION": "L'URL que vous avez saisi n'est pas valid",
+                    "OK": "OK"
+                },
+                "BILL_PLAYER": {
+                    "TITLE": "Facturer le Joueur",
+                    "DESCRIPTION": "Voulez-vous facturer {name}?",
+                    "BILL": "Facturer",
+                    "DESCRIPTION_DETAILS": "Merci de renseigner la somme et la raison.",
+                    "AMOUNT_PLACEHOLDER": "Somme",
+                    "DESCRIPTION_PLACEHOLDER": "Description",
+                    "CANCEL": "Annuler",
+                    "PROCEED": "Valider",
+                    "SUCCESS": "Succès",
+                    "BILL_SENT": "Facture envoyéà {name}",
+                    "OK": "OK"
+                }
+            },
+            "REPORTS": {
+                "TITLE": "Rapports",
+                "REPORT": "Rapport",
+                "SEARCH": "Chercher un Rapport",
+                "FOOTER": "{author} - ID de Rapport: {id}",
+                "NEW_REPORT_TITLE": "Nouveau Rapport",
+                "TYPE": "Type",
+                "DESCRIPTION": "Description",
+                "DESCRIPTION_PLACEHOLDER": "Saisir la description...",
+                "GALLERY": "Gallérie",
+                "NO_ATTACHMENTS": "Aucune pièce jointe",
+                "INJURIES_CONDITIONS": "Blessures / Conditions",
+                "NO_INJURIES": "Aucune Blessures / Conditions",
+                "DOCTORS_INVOLVED": "Médecins Impliqués",
+                "NO_DOCTORS_INVOLVED": "Aucun Médecins Impliqués",
+                "ADD_PATIENT": "Ajouter un Patient",
+                "REMOVE_INJURY": {
+                    "TITLE": "Retirer une Blessure",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir retirer la blessure du rapport?"
+                },
+                "REMOVE_DOCTOR": {
+                    "TITLE": "Retirer le Médecin",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer {name} du rapport?"
+                },
+                "ERROR": {
+                    "TITLE": "Erreur",
+                    "NO_TYPE": "Vous devez sélectionner un type de rapport",
+                    "TITLE_LENGTH": "Le titre doit être au moins 3 charactères de longs",
+                    "DESCRIPTION_LENGTH": "La description doit comporter au moins 10 caractères"
+                }
+            },
+            "EMPLOYEES": {
+                "TITLE": "Employés",
+                "SEARCH": "Chercher Employees"
+            },
+            "CHAT": {
+                "TITLE": "Chat",
+                "SEARCH": "Chercher Chats",
+                "PLACEHOLDER": "Envoyer un message...",
+                "JOINED_CHATS": "Chats Rejoins",
+                "PUBLIC_CHATS": "Chats Publiques",
+                "JOINED": "Rejoint",
+                "PUBLIC": "Publique",
+                "PRIVATE_CHATS": "Chats privés",
+                "ROOM_ID": "ID du Chat: {id}",
+                "TOGGLE_PRIVATE": "Basculer le status privé",
+                "CHANGE_AVATAR": "Changer l'Avatar",
+                "SET_AVATAR": "Définir l'Avatar",
+                "REMOVE_AVATAR": "Retirer l'Avatar",
+                "MANAGE": "Gérer",
+                "LEAVE": {
+                    "TITLE": "Quitter",
+                    "DESCRIPTION": "Êtes-vous sur de vouloir quitter ce Chat?"
+                },
+                "KICK": {
+                    "TITLE": "Expulser",
+                    "DESCRIPTION": "Êtes-vous sur de vouloir expulser {name} de ce Chat?"
+                },
+                "CREATE_CHATROOM": {
+                    "TITLE": "Créer un Chat",
+                    "DESCRIPTION": "Saisir un nom pour le Chat",
+                    "PLACEHOLDER": "Nom du Chat",
+                    "CREATE": "Créer",
+                    "SET_VISIBILITY": "Définir la Visibilité",
+                    "PUBLIC": "Publique",
+                    "PRIVATE": "Privé"
+                },
+                "JOIN_CHAT": {
+                    "TITLE": "Rejoindre le Chat",
+                    "DESCRIPTION": "Êtes-vous sur de rejoindre {channel}?",
+                    "JOIN": "Rejoindre"
+                },
+                "ERROR": {
+                    "TITLE": "Erreure",
+                    "FAILED_JOIN": "Impossible de rejoindre le Chat",
+                    "FAILED_INVITE": "Échec de l'invitation {name} dans le Chat",
+                    "FAILED_SET_AVATAR": "Échec du changement de l'avatar du Chat",
+                    "FAILED_REMOVE_AVATAR": "Échec du retrait de l'avatar du Chat",
+                    "FAILED_GET_MEMBERS": "Échec de l'obtention des membres du Chat",
+                    "FAILED_KICK": "Échec de l'expulsion de {name} du Chat",
+                    "FAILED_LEAVE": "Échec pour quitter le Chat"
+                },
+                "SUCCESS": {
+                    "TITLE": "Succès",
+                    "INVITED": "Vous avez inviter {name} dans le Chat",
+                    "KICKED": "Vous avez expulser {name} du Chat"
+                }
+            },
+            "CONDITIONS": {
+                "TITLE": "Conditions",
+                "CONDITION": "Condition",
+                "SEARCH": "Rechercher une Condition",
+                "SELECT_SEVERITY": "Sélectionner la gravité",
+                "SEVERITIES": {
+                    "MINOR": "Mineur",
+                    "MODERATE": "Modéré",
+                    "SEVERE": "Sévère",
+                    "CRITICAL": "Critique"
+                },
+                "NO_CONDITIONS_FOUND": "Aucune condition trouvée",
+                "ADD_CONDITION": {
+                    "TITLE": "Ajouter une condition",
+                    "DESCRIPTION": "Créer une nouvelle condition",
+                    "PLACEHOLDER": "Saisir le titre de la condition"
+                },
+                "DELETE_CONDITION": {
+                    "TITLE": "Supprimer Condition",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette condition?"
+                },
+                "ADD_CATEGORY": {
+                    "TITLE": "Ajouter Catégorie",
+                    "DESCRIPTION": "Ajouter une nouvelle catégorie à la liste des conditions",
+                    "PLACEHOLDER": "Saisir le nom de la catégorie"
+                },
+                "DELETE_CATEGORY": {
+                    "TITLE": "Supprimer la Catégorie",
+                    "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette catégorie?"
+                }
+            },
+            "LOGS": {
+                "TITLE": "Logs"
+            }
+        },
+        "BROWSER": {
+            "TITLE": "Navigateur",
+            "SEARCH_PLACEHOLDER": "Saisir votre recherche ou votre URL",
+            "FAILED_LOAD_PAGE": "La page n'a pas pu être chargée ou elle ne prend pas en charge l'iframing?"
+        },
+        "REGISTRATION": {
+            "TITLE": "Enregistrement",
+            "SELECT_CHARACTER": "Sélectionner un personnage",
+            "PLEASE_SELECT_CHARACTER": "Veuillez sélectionner un personnage",
+            "CREATE_NEW": "Créer un nouveau",
+            "EDIT": "Modifier",
+            "SAVE": "Sauvegarder",
+            "DELETE": "Supprimer",
+            "CANCEL": "Annuler",
+            "DELETE_CHARACTER": "Supprimer le personnage",
+            "DESCRIPTION": "Description",
+            "DESCRIPTION_PLACEHOLDER": "Ceci est une description...",
+            "ADD": "Ajouter",
+            "CHARACTER_INFO": "Informations sur le personnage",
+            "REMOVE_AVATAR": "Supprimer l'avatar",
+            "FIRSTNAME": "Prénom",
+            "LASTNAME": "Nom",
+            "DOB": "Date de naissance",
+            "PHONE_NUMBER": "Numéro de téléphone",
+            "GENDER": "Genre",
+            "MALE": "Homme",
+            "FEMALE": "Femme",
+            "JOB": "Métier",
+            "HEIGHT": "Taille",
+            "FORMATTED_HEIGHT": "{height}cm",
+            "VEHICLES": "Véhicules",
+            "VEHICLE": "Véhicule",
+            "REMOVE_PICTURE": "Supprimer l'image",
+            "SEARCH_VEHICLES": "Rechercher des véhicules",
+            "MODEL": "Modèle",
+            "PLATE": "Plaque",
+            "COLOR": "Couleur",
+            "CREATE": "Créer",
+            "DELETE_VEHICLE": "Supprimer le véhicule",
+            "DELETE_VEHICLE_POPUP": {
+                "TITLE": "Supprimer le véhicule",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer ce véhicule ?"
+            },
+            "LICENSES": "Licences",
+            "ADD_LICENSE": "Ajouter une licence",
+            "DELETE_LICENSE_POPUP": {
+                "TITLE": "Supprimer la licence",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette licence ?"
+            },
+            "PROPERTIES": "Propriétés",
+            "ADD_PROPERTY_POPUP": {
+                "TITLE": "Nouvelle propriété",
+                "DESCRIPTION": "Créer une nouvelle propriété",
+                "LABEL": "Étiquette de la propriété",
+                "ADDRESS": "Adresse de la propriété"
+            },
+            "DELETE_PROPERTY_POPUP": {
+                "TITLE": "Supprimer la propriété",
+                "DESCRIPTION": "Êtes-vous sûr de vouloir supprimer cette propriété ?"
+            },
+            "ERROR": {
+                "TITLE": "Erreure",
+                "MISSING_FIELDS": "Il vous manque les champs suivant: {fields}",
+                "OK": "OK"
+            }
+        },
+        "MAPS": {
+            "GO": "Go"
+        }
+    },
+    "COMPONENTS": {
+        "CONTEXT_MENU": {
+            "CANCEL": "Annuler"
+        },
+        "IMAGE": {
+            "SAVE_TO_GALLERY": "Sauvgarder vers la Gallerie"
+        },
+        "GALLERY": {
+            "CANCEL": "Annuler",
+            "EXTERNAL_URL": "URL Externe",
+            "EXTERNAL_URL_BLACKLISTED": "Cet URL est interdite",
+            "NO_IMAGES": "Aucune images"
+        },
+        "NOTIFICATIONS": {
+            "SENT_PHOTO": "A envoyé une photo",
+            "SENT_GIF": "A envoyé un GIF",
+            "NOW": "maintenant"
+        },
+        "SHARE": {
+            "COPY_PHOTO": "Copier l'image",
+            "COPY_VIDEO": "Copier la Vidéo",
+            "USE_WALLPAPER": "Utiliser comme fond d'écran",
+            "COPY_NUMBER": "Copier le Numéro",
+            "COPY_LINK": "Copier le Liens",
+            "AIRDROP_SENT": "Envoyé",
+            "AIRDROP_ACCEPTED": "Accepté",
+            "AIRDROP_DECLINED": "Refusé",
+            "AIRDROP_NO_USERS": "Aucun téléphone proche",
+            "WALLPAPER_POPUP": {
+                "TITLE": "Utiliser comme fond d'écran",
+                "TEXT": "Êtes-vous sûr de vouloir définir cette image comme fond d'écran ??",
+                "CANCEL": "Annuler",
+                "PROCEED": "Procéder"
+            },
+            "COPY_POPUP": {
+                "TITLE": "Succès",
+                "DESCRIPTION": "Copié avec succès dans le presse-papier",
+                "OK": "OK"
+            }
+        },
+        "AIRDROP": {
+            "TITLE": "AirShare",
+            "TEXT": "{sender} aimerais partager un(e) {type}",
+            "VIDEO": "vidéo",
+            "PHOTO": "photo",
+            "CONTACT": "contact",
+            "LOCATION": "localisation",
+            "NOTE": "note",
+            "VOICEMEMO": "note vocale",
+            "PLAYLIST": "playliste",
+            "DECLINE": "Refuser",
+            "ACCEPT": "Accepter"
+        },
+        "BATTERY": {
+            "LOW_BATTERY": "Batterie faible",
+            "BATTERY_REMAINING": "{percent}% restant",
+            "LOW_POWER_MODE": "Mode faible consommation",
+            "CLOSE": "Fermer"
+        },
+        "COLOR_PICKER": {
+            "COLOR": "Couleure"
+        }
+    },
+    "SETUP": {
+        "HELLO": "Bonjour",
+        "SELECT_LANGUAGE": "Choissisez votre langue",
+        "NEXT": "Cliquez pour ouvrir",
+        "APPEARANCE": "Thème",
+        "APPEARANCE_TEXT": "Choissisez le thème sombre ou clair pour votre appareil",
+        "CONTINUE": "Continuer",
+        "WELCOME_TO": "Bienvenu(e) sur",
+        "CLICK": "Cliquez pour démarrer"
+    },
+    "HOMESCREEN": {
+        "DONE": "Terminé",
+        "CLOSE_ALL": "Tout Fermer",
+        "REMOVE_APP_POPUP": {
+            "TITLE": "Supprimer '{app}'?",
+            "DESCRIPTION": "La suppression de cette application ne supprime PAS ses données. L'application peut être réinstallée ultérieurement à partir de l'App Store..",
+            "CANCEL": "Annuler",
+            "PROCEED": "Supprimer"
+        }
+    },
+    "LOCKSCREEN": {
+        "DELETE": "Supprimer",
+        "FONT_AND_COLOR": "Police et Couleure"
+    },
+    "MISC": {
+        "GENDERS": {
+            "MALE": "Homme",
+            "FEMALE": "Femme"
+        },
+        "AIRPLANE_MODE_POPUP": {
+            "TITLE": "Erreur",
+            "DESCRIPTION": "Vous essayez d'effectuer une action qui nécessite un accès à Internet, désactivez le mode avion pour continuer..",
+            "OK": "OK"
+        }
+    },
+    "BACKEND": {
+        "CAMERA": {
+            "TAKE_PHOTO": "{key} Prendre en photo",
+            "FLIP_CAMERA": "{key} Retourner la caméra",
+            "TOGGLE_FLASH": "{key} Flash",
+            "TOGGLE_CURSOR": "{key} Curseur",
+            "CHANGE_MODE": "{key} {key2} Mode Photo",
+            "ROLL": "{key} {key2} Roulis",
+            "FREEZE": "{key} Immobiliser",
+            "UNFREEZE": "{key} Désimmobiliser",
+            "TOGGLE_TIP": "{key} Caché l'aide"
+        },
+        "SERVICES": {
+            "NEW_MESSAGE": "Nouveau Message",
+            "ANONYMOUS": "Anonyme"
+        },
+        "MISC": {
+            "X_TABLET": "Tablet de {firstname}"
+        },
+        "MAIL": {
+            "AUTOMATIC_PASSWORD": {
+                "SENDER": "Système",
+                "SUBJECT": "Votre Mot de Passe",
+                "MESSAGE": "Bonjour,\n\nVoici votre address mail: {address} et votre mot de passe: {password}"
+            }
+        },
+        "LOGS": {
+            "TOOK_PHOTO": "A pris une photo",
+            "TOOK_VIDEO": "A pris une vidéo",
+            "NEW_DISPATCH": "Nouvel Alerte: {title}"
+        },
+        "BASE_DISPATCH": {
+            "VEHICLE_CLASSES": {
+                "0": "compacte",
+                "1": "berline",
+                "2": "SUV",
+                "3": "coupé",
+                "4": "voiture musclée",
+                "5": "classique sportive",
+                "6": "voiture de sport",
+                "7": "supercar",
+                "8": "moto",
+                "9": "tout-terrain",
+                "10": "véhicule industriel",
+                "11": "véhicule utilitaire",
+                "12": "fourgon",
+                "13": "vélo",
+                "14": "bateau",
+                "15": "hélicoptère",
+                "16": "avion",
+                "17": "véhicule de service",
+                "18": "véhicule d'urgence",
+                "19": "véhicule militaire",
+                "20": "véhicule commercial",
+                "21": "train",
+                "22": "formule"
+            },
+            "VEHICLE_DATA": {
+                "BODY_TYPE": "Type de carrosserie",
+                "MANUFACTURER": "Fabricant",
+                "MODEL": "Modèle",
+                "COLOR": "Couleur",
+                "PLATE": "Plaque"
+            },
+            "VEHICLE_THEFT": {
+                "CODE": "10-31",
+                "TITLE": "Vol de véhicule - {plate}",
+                "DESCRIPTION": "Un(e) {gender_lower} a été vu(e) en train de voler un(e) {class} {color_lower} {manufacturer} {model} immatriculé(e) {plate}."
+            },
+            "VEHICLE_JACKING": {
+                "CODE": "10-31",
+                "TITLE": "Car-jacking - {plate}",
+                "DESCRIPTION": "Un(e) {gender_lower} a été vu(e) en train de car-jacker un(e) {class} {color_lower} {manufacturer} {model} immatriculé(e) {plate}."
+            },
+            "WEAPON_TYPES": {
+                "DIGISCANNER": "Scanner numérique",
+                "FIREEXTINGUISHER": "Extincteur",
+                "HACKINGDEVICE": "Appareil de piratage",
+                "HEAVY": "Lourd",
+                "MELEE": "Corps à corps",
+                "METALDETECTOR": "Détecteur de métaux",
+                "MG": "Mitrailleuse",
+                "NIGHTVISION": "Vision nocturne",
+                "PARACHUTE": "Parachute",
+                "PETROLCAN": "Bidon d'essence",
+                "PISTOL": "Pistolet",
+                "RIFLE": "Fusil",
+                "SHOTGUN": "Fusil à pompe",
+                "SMG": "PM",
+                "SNIPER": "Fusil de précision",
+                "STUNGUN": "Pistolet à impulsion",
+                "THROWN": "Jetable",
+                "TRANQILIZER": "Tranquillisant",
+                "UNARMED": "Non armé",
+                "UNKNOWN": "Arme à feu"
+            },
+            "GUNSHOT": {
+                "CODE": "Code 3",
+                "TITLE": "Coup de feu - {location}",
+                "DESCRIPTION": "Suspect : {gender_upper} \n Type d'arme : {weapon_type_upper}"
+            },
+            "EXPLOSION": {
+                "TITLE": "Explosion",
+                "DESCRIPTION": "Une explosion a été entendue à {location}.",
+                "CODE": "Code 3"
+            },
+            "ARMED": {
+                "TITLE": "{gender} armé(e)",
+                "DESCRIPTION": "Un(e) {gender_lower} a été vu(e) armé(e) d’un(e) {weapon_type_lower} à {location}.",
+                "CODE": "Individu armé"
+            }
+        },
+        "POLICE": {
+            "EVIDENCE_LABEL": "Preuves: Dossier n°{id}",
+            "NEW_BULLETIN_NOTIFICATION": {
+                "TITLE": "Nouveau Bulletin",
+                "CONTENT": "{title}"
+            },
+            "NEW_CASE_NOTIFICATION": {
+                "TITLE": "Nouveau Dossier",
+                "CONTENT": "{title}"
+            },
+            "NEW_REPORT_NOTIFICATION": {
+                "TITLE": "Nouveau Rapport",
+                "CONTENT": "{title}"
+            },
+            "NEW_WARRANT_NOTIFICATION": {
+                "TITLE": "Nouveau Mandat",
+                "CONTENT": "{title}"
+            },
+            "NEW_CHAT_CHANNEL_NOTIFICATION": {
+                "TITLE": "Nouvelle Conversation",
+                "CONTENT": "{channel}"
+            },
+            "CHAT_MESSAGE_NOTIFICATION": {
+                "TITLE": "Nouveau Message dans {channel}",
+                "CONTENT": "{message}"
+            },
+            "LOGS": {
+                "CREATE_OFFENCE_CATEGORY": {
+                    "TITLE": "Création d'une catégorie d'infraction",
+                    "DESCRIPTION": "'{name}' a créé la catégorie"
+                },
+                "DELETE_OFFENCE_CATEGORY": {
+                    "TITLE": "Suppression d'une catégorie d'infraction",
+                    "DESCRIPTION": "Supprimer la catégorie '{name}'"
+                },
+                "UPDATE_OFFENCE_CATEGORY": {
+                    "TITLE": "Mise à jour d'une catégorie d'infraction",
+                    "DESCRIPTION": "A renommer la catégorie '{oldName}' à {newName}"
+                },
+                "CREATE_OFFENCE": {
+                    "TITLE": "Création d'une infaction",
+                    "DESCRIPTION": "Création de l'infraction {class} '{name}' dans '{category}'"
+                },
+                "DELETE_OFFENCE": {
+                    "TITLE": "Suppression d'une infraction",
+                    "DESCRIPTION": "Suppression de l'infraction '{name}' dans '{category}'"
+                },
+                "UPDATE_OFFENCE": {
+                    "TITLE": "Mettre à jour l'infraction",
+                    "DESCRIPTION": "Mise à jour de l'infraction '{name}' dans '{category}'"
+                }
+            },
+            "WIRETAP_NOTIFICATION": {
+                "TITLE": "Appel sur écoute",
+                "CONTENT": "Le numéro de téléphone mis sur écoute {number} est dans un appel."
+            },
+            "CANT_JAIL_YOURSELF_NOTIFICATION": {
+                "TITLE": "Impossible d'emprisonner",
+                "CONTENT": "Vous ne pouvez pas vous emprisonner vous-même."
+            }
+        },
+        "AMBULANCE": {
+            "NOTIFICATIONS": {
+                "CHAT": {
+                    "NEW_CHANNEL": {
+                        "TITLE": "Nouvelle conversation",
+                        "CONTENT": "{channel}"
+                    },
+                    "NEW_MESSAGE": {
+                        "TITLE": "Nouveau message dans {channel}",
+                        "CONTENT": "{message}"
+                    }
+                },
+                "NEW_BULLETIN": {
+                    "TITLE": "Nouveau bulletin",
+                    "CONTENT": "{title}"
+                },
+                "NEW_REPORT": {
+                    "TITLE": "Nouveau rapport",
+                    "CONTENT": "{title}"
+                }
+            },
+            "TAG_TYPES": {
+                "PROFILE": "profile",
+                "REPORT": "rapport",
+                "PROPERTY": "propriété",
+                "WEAPON": "armes"
+            },
+            "LOGS": {
+                "CREATE_CONDITION_CATEGORY": {
+                    "TITLE": "Créé une catégorie de conditions",
+                    "DESCRIPTION": "A créé la catégorie '{name}'"
+                },
+                "DELETE_CONDITION_CATEGORY": {
+                    "TITLE": "Suppression d'une catégorie de condition",
+                    "DESCRIPTION": "A supprimé la catégorie '{name}'"
+                },
+                "UPDATE_CONDITION_CATEGORY": {
+                    "TITLE": "Mise à jour d'une catégorie de conditions",
+                    "DESCRIPTION": "Renommer la catégorie de conditions de '{oldName}' a {newName}"
+                },
+                "CREATE_CONDITION": {
+                    "TITLE": "Création d'une condition",
+                    "DESCRIPTION": "A créé une condition {severity} nommé '{name}' dans '{category}'"
+                },
+                "DELETE_CONDITION": {
+                    "TITLE": "Suppression d'une condition",
+                    "DESCRIPTION": "A supprimé la conditon nommée '{name}' dans '{category}'"
+                },
+                "UPDATE_CONDITION": {
+                    "TITLE": "Mise à jour d'une condition",
+                    "DESCRIPTION": "A mis à jour de la condition '{name}' dans '{category}'"
+                },
+                "CREATE_BULLETIN": {
+                    "TITLE": "Création d'un rapport",
+                    "DESCRIPTION": "A créer un rapport '{title}'"
+                },
+                "UPDATE_BULLETIN": {
+                    "TITLE": "Mise à jour d'un bulletin",
+                    "DESCRIPTION": "Mise à jour du bulletin '{title}'"
+                },
+                "DELETE_BULLETIN": {
+                    "TITLE": "Suppression d'un rapport",
+                    "DESCRIPTION": "A supprimé le rapport: {id}"
+                },
+                "PIN_BULLETIN": {
+                    "TITLE": "A épinglé un rapport",
+                    "DESCRIPTION": "Le rapport {id} a été épinglé"
+                },
+                "UNPIN_BULLETIN": {
+                    "TITLE": "Retrait de rapport épinglé",
+                    "DESCRIPTION": "A retirer des épinglés le rapport {id}"
+                },
+                "DELETE_TAG": {
+                    "TITLE": "Suppression d'un tag",
+                    "DESCRIPTION": "A supprimé le tag '{name}'"
+                },
+                "UPDATE_PROFILE": {
+                    "TITLE": "Mise à jour de Profile",
+                    "DESCRIPTION": "Mise à jour du profile de {name}"
+                },
+                "CREATE_REPORT": {
+                    "TITLE": "Création d'un rapport",
+                    "DESCRIPTION": "A créer un rapport {type} intitulé '{title}' pour {patient} avec ud {id}"
+                },
+                "UPDATE_REPORT": {
+                    "TITLE": "Mise à jour de Rapport",
+                    "DESCRIPTION": "Mise à jour du rapport {type} intitulé '{title}' avec ud {id}"
+                }
+            }
+        }
+    }
+}

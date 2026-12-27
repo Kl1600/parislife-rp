@@ -1,0 +1,281 @@
+/* =====================================================================
+   PRLF_Quete - style repris de PMMS (pack volta)
+   Noir transparent, blocs encadrés d'un fin liseré, sans flou,
+   + contour bleu foncé Parislife sur chaque fenêtre.
+   ===================================================================== */
+#prlf-quete {
+    /* repris de pmms/ui/style.css */
+    --panel: rgba(0, 0, 0, 0.38);
+    --surface: rgba(0, 0, 0, 0.42);
+    --surface-hover: rgba(0, 0, 0, 0.55);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.12);
+    --text: rgba(255, 255, 255, 0.95);
+    --muted: rgba(255, 255, 255, 0.5);
+    --track: rgba(0, 0, 0, 0.5);
+    --radius: 8px;
+    --radius-sm: 6px;
+    --radius-xs: 4px;
+    --font: "Segoe UI", Inter, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+
+    /* Parislife : contour bleu foncé */
+    --prlf: #1e3fd6;
+    --prlf-line: rgba(30, 63, 214, 0.75);
+    --prlf-glow: 0 0 0 1px rgba(30, 63, 214, 0.25), 0 0 18px rgba(30, 63, 214, 0.22);
+    --prlf-ring: #3b82f6;
+    --ok: #34d17f;
+    --danger: #ef4444;
+}
+
+
+#prlf-quete .hidden { opacity: 0 !important; pointer-events: none !important; }
+
+/* fenêtre de base (comme le cadre de PMMS) */
+#prlf-quete .panel, #prlf-quete .dialogue, #prlf-quete .toast, #prlf-quete .modal {
+    background: var(--panel);
+    border: 1px solid var(--prlf-line);
+    border-radius: var(--radius);
+    box-shadow: var(--prlf-glow), 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Panneau ---------- */
+#prlf-quete .panel {
+    position: absolute;
+    top: 26vh;
+    right: 1.2vw;
+    width: 21vw;
+    min-width: 300px;
+    max-width: 390px;
+    padding: 10px;
+    transition: opacity .25s ease;
+}
+
+#prlf-quete .panel-label {
+    position: absolute;
+    top: -1.55em;
+    left: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.75);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* barre du haut (comme « Sélectionner le lecteur… ») */
+#prlf-quete .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 2.65rem;
+    padding: 0 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+}
+#prlf-quete .panel-title { flex: 1; font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#prlf-quete .count { font-size: 0.85rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* progression (comme la barre de lecture de PMMS) */
+#prlf-quete .steps { padding: 12px 6px 10px; }
+#prlf-quete .steps-bar { position: relative; height: 4px; border-radius: 2px; background: var(--track); }
+#prlf-quete .steps-fill { position: relative; height: 100%; width: 0; border-radius: 2px; background: var(--prlf-ring); transition: width .6s ease; }
+#prlf-quete .steps-thumb {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: rgba(42, 42, 48, 0.98);
+    border: 2.5px solid var(--prlf-ring);
+}
+
+#prlf-quete .block {
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+#prlf-quete .step-title { font-size: 1rem; font-weight: 600; margin-bottom: 3px; }
+#prlf-quete .objective { font-size: 0.88rem; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
+
+#prlf-quete .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#prlf-quete .chip {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: var(--radius-xs);
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--line-strong);
+    color: rgba(255, 255, 255, 0.85);
+    font-variant-numeric: tabular-nums;
+}
+#prlf-quete .chip:empty { display: none; }
+#prlf-quete .chip-progress { border-color: rgba(52, 209, 127, 0.45); }
+
+#prlf-quete .hint { margin-top: 8px; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+#prlf-quete .hint:empty { display: none; }
+
+/* récompense + pied (comme la barre « Fermer ») */
+#prlf-quete .reward, #prlf-quete .panel-foot {
+    margin-top: 6px;
+    padding: 7px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+}
+#prlf-quete .reward b { color: var(--text); font-weight: 600; }
+#prlf-quete .reward:empty { display: none; }
+#prlf-quete .panel-foot { font-size: 0.72rem; color: rgba(255, 255, 255, 0.42); }
+#prlf-quete .panel-foot kbd {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.7rem;
+    padding: 0 5px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* ---------- Dialogue ---------- */
+#prlf-quete .dialogue {
+    position: absolute;
+    left: 50%;
+    bottom: 13vh;
+    transform: translateX(-50%);
+    width: 40vw;
+    min-width: 420px;
+    max-width: 700px;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    transition: opacity .3s ease;
+}
+#prlf-quete .avatar {
+    flex: 0 0 2.9rem;
+    height: 2.9rem;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--prlf-line);
+    border-radius: var(--radius-sm);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+#prlf-quete .dialogue-body {
+    flex: 1;
+    padding: 6px 12px 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+#prlf-quete .dialogue-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+#prlf-quete .dialogue-role { margin-left: 8px; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+#prlf-quete .dialogue-text { font-size: 0.92rem; line-height: 1.5; color: rgba(255, 255, 255, 0.85); min-height: 1.4em; }
+
+/* ---------- Étape réussie ---------- */
+#prlf-quete .toast {
+    position: absolute;
+    top: 12vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    transition: opacity .3s ease;
+}
+#prlf-quete .toast-check {
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid rgba(52, 209, 127, 0.6);
+    border-radius: var(--radius-sm);
+    color: var(--ok);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+#prlf-quete .toast-title { font-size: 0.95rem; font-weight: 600; }
+#prlf-quete .toast-sub { font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
+#prlf-quete .toast-sub:empty { display: none; }
+
+/* ---------- Choix / fin ---------- */
+#prlf-quete .overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.45);
+    transition: opacity .35s ease;
+}
+#prlf-quete .modal {
+    width: 44vw;
+    min-width: 460px;
+    max-width: 720px;
+    padding: 10px;
+    text-align: center;
+}
+#prlf-quete .modal-head {
+    padding: 14px 16px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+#prlf-quete .modal-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+#prlf-quete .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+#prlf-quete .modal-text { font-size: 0.9rem; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+
+#prlf-quete .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+#prlf-quete .choice-btn {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: inherit;
+    font-size: inherit;
+    transition: background .15s ease, border-color .15s ease;
+}
+#prlf-quete .choice-btn:hover { background: var(--surface-hover); border-color: var(--prlf-ring); }
+#prlf-quete .choice-btn.illegal:hover { border-color: var(--danger); }
+#prlf-quete .choice-btn:disabled { opacity: .5; cursor: default; }
+#prlf-quete .choice-label { display: block; font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+#prlf-quete .choice-text { display: block; font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+
+#prlf-quete .finish .modal-head { padding: 20px 16px 16px; }
+#prlf-quete .finish-badge {
+    width: 3.2rem;
+    height: 3.2rem;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid rgba(52, 209, 127, 0.6);
+    border-radius: var(--radius-sm);
+    color: var(--ok);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+/* ----- intégration dans PRLF_Arrivee ----- */
+#prlf-quete {
+    font-family: var(--font);
+    font-size: clamp(11px, 1.65vh, 15px);
+    color: var(--text);
+}
+#prlf-quete *, #prlf-quete *::before, #prlf-quete *::after { box-sizing: border-box; margin: 0; }
+#prlf-quete .q-overlay-on { pointer-events: auto; } /* le body de PRLF_Arrivee bloque la souris */
+#prlf-quete .overlay { pointer-events: auto; }
+#prlf-quete .choice-btn { pointer-events: auto; }

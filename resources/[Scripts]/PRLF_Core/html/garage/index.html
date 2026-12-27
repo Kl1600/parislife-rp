@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Garage</title>
+    <link rel="stylesheet" href="assets/garage.css" />
+</head>
+<body>
+<div class="garage-main" style="display: none">
+    <div class="garage-container">
+        <div class="garage-container-leftbloc">
+            <div class="top-bar">
+                <h1 class="top-bar-title"></h1>
+                <div class="top-bar-search">
+                    <input type="search" class="search-bar" placeholder="Rechercher" />
+                    <div class="select-menu filter">
+                        <div class="select">
+                            <label class="select-label">Tous</label>
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" class="select-arrow" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.9997 10.8284L7.04996 15.7782L5.63574 14.364L11.9997 8L18.3637 14.364L16.9495 15.7782L11.9997 10.8284Z"></path>
+                            </svg>
+                        </div>
+                        <div class="options" style="display: none"></div>
+                    </div>
+                    <div class="top-bar-close" id="closeBtn" title="Fermer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="garage-container-leftbloc-cards"></div>
+        </div>
+        <div class="garage-container-details"></div>
+    </div>
+</div>
+
+<script>
+// =====================================================================
+//  Garage des métiers (module « garage » du PRLF_Core)
+//  Design repris de fb-garage, branché sur ConfigGarage.
+// =====================================================================
+function resourceName() {
+    if (typeof GetParentResourceName === 'function') return GetParentResourceName();
+    try { return window.parent.GetParentResourceName(); } catch (e) { return 'PRLF_Core'; }
+}
+const RES = resourceName();
+function post(name, body = {}) {
+    return fetch(`https://${RES}/${name}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+        body: JSON.stringify(body),
+    }).then((r) => r.json()).catch(() => null);
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// image de remplacement si le modèle n'a pas de photo
+const NO_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60"><g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linejoin="round">' +
+    '<path d="M10 42h100v-8l-10-4-14-12H44L30 30l-16 4z"/><circle cx="34" cy="44" r="7"/><circle cx="88" cy="44" r="7"/></g></svg>');
+// Photo : img de la config > assets/vehicules/<modèle>.png > photo GTA (docs.fivem.net) > silhouette
+function imgSources(v) {
+    const byModel = v.model && `assets/vehicules/${String(v.model).toLowerCase()}.png`;
+    // accepte aussi le nom affiché du véhicule (ex. « Paris.M - Remorque.png »)
+    const byName = v.name && `assets/vehicules/${encodeURIComponent(String(v.name))}.png`;
+    // pas encore de photo : voiture de face + « En cours » (assets/en-cours.svg)
+    return [v.img, byModel, byName, v.imgWeb, 'assets/en-cours.svg', NO_IMG].filter(Boolean);
+}
+function nextImg(el) {
+    const list = JSON.parse(el.dataset.srcs || '[]');
+    const i = Number(el.dataset.i || 0) + 1;
+    if (i >= list.length) { el.onerror = null; return; }
+    el.dataset.i = i;
+    el.src = list[i];
+}
+function imgTag(v, alt) {
+    const list = imgSources(v);
+    return `<img src="${esc(list[0])}" data-srcs='${esc(JSON.stringify(list))}' data-i="0" alt="${esc(alt)}" loading="lazy" onerror="nextImg(this)" />`;
+}
+
+let vehicles = [];
+let garage = {};
+let currentMode = 'Tous';
+let searchValue = '';
+let selectedId = null;
+
+const cardsContainer = document.querySelector('.garage-container-leftbloc-cards');
+const detailsContainer = document.querySelector('.garage-container-details');
+const select = document.querySelector('.select');
+const options = document.querySelector('.options');
+const label = document.querySelector('.select-label');
+const arrow = document.querySelector('.select-arrow');
+const main = document.querySelector('.garage-main');
+const searchBar = document.querySelector('.search-bar');
+const title = document.querySelector('.top-bar-title');
+
+function createVehicleCard(v) {
+    const card = document.createElement('div');
+    card.className = 'card-container card-container--out' + (v.id === selectedId ? ' card-container--selected' : '');
+    card.dataset.id = v.id;
+    card.innerHTML = `
+        <div class="vehicle-name">
+            <span class="vehicle-name--name">${esc(v.name)}</span>
+            <div class="vehicle-name--details">
+                <span class="vehicle-name--spawner">${esc(v.model)}</span> -
+                <span class="vehicle-name--id">${esc(v.category)}</span>
+            </div>
+        </div>
+        <div class="carimg">${imgTag(v, v.name)}</div>
+        <div class="button-container">
+            <div class="details-button details-button--details"><label>Détails</label></div>
+            <div class="details-button details-button--takeout"><label>Sortir le Véhicule</label></div>
+        </div>`;
+    card.querySelector('.details-button--details').addEventListener('click', () => showVehicleDetails(v));
+    // clic sur la carte : elle est sélectionnée et ses détails s'affichent à droite
+    // (le survol ne change rien, il faut cliquer)
+    card.addEventListener('click', (e) => { if (!e.target.closest('.details-button--takeout')) showVehicleDetails(v); });
+    card.querySelector('.details-button--takeout').addEventListener('click', () => takeOutVehicle(v.id));
+    cardsContainer.appendChild(card);
+}
+
+function createPerfCard(name, file, percent) {
+    percent = Math.max(0, Math.min(100, Math.round(percent || 0)));
+    const active = Math.round(percent / 10);
+    const bars = Array.from({ length: 10 }).map((_, i) =>
+        `<div class="jauge-bar-fill${i < active ? ' jauge-bar-fill--active' : ''}"></div>`).join('');
+    return `
+        <div class="performances-card">
+            <div class="performances-card-img"><img src="./assets/${file}.svg" loading="lazy" /></div>
+            <div class="perf-jauge">
+                <label>${name}</label>
+                <div class="jauge-bar">
+                    <div class="jauge-bar-value" style="flex-grow:1">${bars}</div>
+                </div>
+            </div>
+        </div>`;
+}
+
+function showVehicleDetails(v) {
+    selectedId = v ? v.id : null;
+    document.querySelectorAll('.card-container').forEach((c) =>
+        c.classList.toggle('card-container--selected', Number(c.dataset.id) === selectedId));
+    if (!v) {
+        detailsContainer.innerHTML = '<div class="vehicle-details"><div class="vehicle-details-empty">Sélectionnez un véhicule pour voir ses détails.</div></div>';
+        return;
+    }
+    const st = v.stats || {};
+    detailsContainer.innerHTML = `
+        <div class="vehicle-details">
+            <div class="vehicle-details-img">${imgTag(v, v.name)}</div>
+            <div class="vehicle-details-txt">
+                <span class="vehicle-details-txt--name">${esc(v.name)}</span>
+                <span class="vehicle-details-txt--brand">${esc(v.brand || v.model)}</span>
+            </div>
+            <div class="performances">
+                ${createPerfCard('Vitesse max', 'vitesse-max', st.speed)}
+                ${createPerfCard('Accélération', 'acceleration', st.accel)}
+                ${createPerfCard('Frein', 'frein', st.brake)}
+                ${createPerfCard('Suspension', 'suspension', st.susp)}
+            </div>
+            <div class="vehicle-details-info">
+                <div class="vehicle-details-infos">
+                    <label class="vehicle-details-infos--title">Plaque véhicule</label>
+                    <label class="vehicle-details-infos--details">${esc(v.plate)}</label>
+                </div>
+                <div class="vehicle-details-infos">
+                    <label class="vehicle-details-infos--title">Propriétaire</label>
+                    <label class="vehicle-details-infos--details">${esc(v.owner)}</label>
+                </div>
+                <div class="vehicle-details-infos">
+                    <label class="vehicle-details-infos--title">Catégorie</label>
+                    <label class="vehicle-details-infos--details">${esc(v.category)}</label>
+                </div>
+                <div class="vehicle-details-infos">
+                    <label class="vehicle-details-infos--title">Places</label>
+                    <label class="vehicle-details-infos--details">${esc(v.seats)}</label>
+                </div>
+            </div>
+            <div class="vehicle-details-buttons">
+                <div class="vehicle-details-getout">
+                    <label class="vehicle-details-getout-button" id="detailsTakeout">Sortir le Véhicule</label>
+                </div>
+            </div>
+        </div>`;
+    document.getElementById('detailsTakeout').addEventListener('click', () => takeOutVehicle(v.id));
+}
+
+let busy = false;
+function takeOutVehicle(id) {
+    if (busy) return;
+    busy = true;
+    setTimeout(() => (busy = false), 1500);
+    post('garage_takeout', { id });
+}
+
+function filtered() {
+    const q = searchValue.toLowerCase();
+    return vehicles.filter((v) => {
+        if (currentMode !== 'Tous' && v.category !== currentMode) return false;
+        if (!q) return true;
+        return [v.name, v.model, v.plate, v.brand].some((t) => String(t || '').toLowerCase().includes(q));
+    });
+}
+
+function renderVehicles() {
+    cardsContainer.innerHTML = '';
+    const list = filtered();
+    list.forEach(createVehicleCard);
+    if (!list.length) {
+        const no = document.createElement('div');
+        no.className = 'no-vehicles';
+        no.textContent = vehicles.length ? 'Aucun véhicule ne correspond à la recherche' : 'Aucun véhicule dans ce garage';
+        cardsContainer.appendChild(no);
+    }
+    if (!list.some((v) => v.id === selectedId)) showVehicleDetails(list[0] || null);
+}
+
+function renderFilter() {
+    const cats = ['Tous', ...new Set(vehicles.map((v) => v.category).filter(Boolean))];
+    options.innerHTML = '';
+    cats.forEach((c) => {
+        const o = document.createElement('div');
+        o.className = 'option';
+        o.innerHTML = `<label>${esc(c)}</label>`;
+        o.addEventListener('click', () => {
+            currentMode = c;
+            label.textContent = c;
+            options.style.display = 'none';
+            arrow.style.transform = 'rotate(90deg)';
+            renderVehicles();
+        });
+        options.appendChild(o);
+    });
+    // une seule catégorie : le filtre ne sert à rien
+    document.querySelector('.select-menu.filter').style.display = cats.length > 2 ? '' : 'none';
+}
+
+select.addEventListener('click', () => {
+    const open = options.style.display === 'none' || options.style.display === '';
+    options.style.display = open ? 'block' : 'none';
+    arrow.style.transform = open ? 'rotate(180deg)' : 'rotate(90deg)';
+});
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.select-menu')) { options.style.display = 'none'; arrow.style.transform = 'rotate(90deg)'; }
+});
+searchBar.addEventListener('input', (e) => { searchValue = e.target.value.trim(); renderVehicles(); });
+document.getElementById('closeBtn').addEventListener('click', () => post('garage_close'));
+
+function open(data) {
+    garage = data.garage || {};
+    vehicles = data.vehicles || [];
+    title.textContent = garage.name || 'Garage';
+    currentMode = 'Tous';
+    label.textContent = 'Tous';
+    searchValue = '';
+    searchBar.value = '';
+    selectedId = null;
+    renderFilter();
+    renderVehicles();
+    main.style.display = 'flex';
+}
+
+window.addEventListener('message', (event) => {
+    const d = event.data || {};
+    if (d.action === 'garageOpen') open(d);
+    else if (d.action === 'garageClose') { main.style.display = 'none'; busy = false; }
+});
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && main.style.display !== 'none') post('garage_close');
+});
+</script>
+</body>
+</html>

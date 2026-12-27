@@ -1,0 +1,48 @@
+<!-- ══════════════════ By Sscript ══════════════════ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>
+/* PRLF_Core2 : cette interface tourne dans une page commune.
+   Les appels vers « https://<ressource>/<callback> » sont redirigés vers PRLF_Core2 (callback préfixé). */
+(function () {
+  var APP = 'mortier', RES = 'PRLF_Core2';
+  window.GetParentResourceName = function () { return RES; };
+  function fix(u) {
+    if (typeof u !== 'string') return u;
+    var m = u.match(/^https?:\/\/([^\/]+)\/(.*)$/);
+    if (!m) return u;
+    var host = m[1];
+    if (host.indexOf('.') !== -1 || host.indexOf('cfx-nui') === 0) return u; // vrai site / fichier local
+    return 'https://' + RES + '/' + APP + '__' + m[2];
+  }
+  var f = window.fetch;
+  window.fetch = function (u, o) { return f.call(this, fix(u), o); };
+  var op = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (meth, u) {
+    var a = Array.prototype.slice.call(arguments); a[1] = fix(u);
+    return op.apply(this, a);
+  };
+})();
+</script>
+
+    <!-- By Sscript -->
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- By Sscript -->
+    <div id="hud" class="hud hidden">
+        <div class="row">
+            <div class="badge" id="ammoBadge">8</div>
+            <div class="txt">Obus restants</div>
+        </div>
+        <div class="row">
+            <div class="badge" id="cdBadge"></div>
+            <div class="txt" id="cdTxt">Prêt</div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
+<!-- ══════════════════ By Sscript ══════════════════ -->

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TAZE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <!-- Même feuille de style que la banque / le menu entreprise -->
+    <link rel="stylesheet" href="../bank/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="sd" class="screen hidden">
+    <div class="bank sd-win">
+        <button class="x-close" data-close type="button" aria-label="Fermer">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <aside class="side">
+            <div class="taze-brand"><b>TAZE</b><span>Parislife RP</span></div>
+            <nav class="side-list" id="sideList">
+                <button data-page="overview" class="active">
+                    <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Vue d'ensemble</span>
+                </button>
+                <button data-page="team">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.8 4.8 0 0121 19"/></svg><span>Équipe</span>
+                </button>
+                <button data-page="ranking">
+                    <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"/></svg><span>Classement</span>
+                </button>
+                <button data-page="referents">
+                    <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.6l-5.2 2.5 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Référents</span><i class="badge hidden" id="bRemontees"></i>
+                </button>
+                <button data-page="myrefs">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0113 0"/><path d="M17.5 3.5l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z"/></svg><span class="nowrap">Métiers référents</span><i class="badge hidden" id="bMyRemontees"></i>
+                </button>
+                <button data-page="players">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20.5a7.5 7.5 0 0115 0"/></svg><span>Joueurs</span><i class="badge green hidden" id="bOnline"></i>
+                </button>
+                <button data-page="analysis">
+                    <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.2"/></svg><span>Analyse</span>
+                </button>
+                <button data-page="inactive">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Inactivité</span><i class="badge hidden" id="bInactive"></i>
+                </button>
+            </nav>
+            <button class="side-quit" data-close>
+                <svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Quitter</span>
+            </button>
+        </aside>
+
+        <main class="main">
+            <header class="main-head">
+                <h1 id="pageTitle">Vue d'ensemble</h1>
+                <span class="live" id="liveInfo" title="Mise à jour automatique"><i></i><span id="liveTime">En direct</span></span>
+                <div class="seg" id="period">
+                    <button data-d="1">Aujourd'hui</button>
+                    <button data-d="7" class="active">7 jours</button>
+                    <button data-d="30">30 jours</button>
+                    <button data-d="90">90 jours</button>
+                </div>
+            </header>
+
+            <!-- Vue d'ensemble -->
+            <div class="page" id="page-overview">
+                <div class="kpis" id="kpis"></div>
+                <div class="ov-jobs" id="ovJobs"><div class="empty">Chargement des métiers…</div></div>
+                <div class="sd-row">
+                    <div class="box chart-box sd-chart">
+                        <div class="chart-head">
+                            <span>Activité du staff</span>
+                            <div class="legend">
+                                <div class="lg in"><span></span>Reports pris en charge</div>
+                                <div class="lg out"><span></span>Jails</div>
+                            </div>
+                        </div>
+                        <div class="chart" id="chart"></div>
+                        <div class="chart-week" id="chartInfo"></div>
+                    </div>
+                    <div class="box sd-online">
+                        <div class="box-head"><span>En ligne maintenant</span><b class="sd-count" id="onlineCount">0</b></div>
+                        <div class="tx-list scroll" id="onlineList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Équipe -->
+            <div class="page hidden" id="page-team">
+                <div class="history">
+                    <div class="history-head">
+                        <div class="seg" id="rankFilter"></div>
+                        <input class="input sd-search" id="search" placeholder="Rechercher un membre">
+                    </div>
+                    <div class="sd-cols" id="teamCols">
+                        <button data-sort="name">Membre</button><button data-sort="last">Dernière connexion</button><button data-sort="play">Temps de jeu</button>
+                        <button data-sort="reports">Reports</button><button data-sort="resp">Réponse moy.</button><button data-sort="sanctions">Jails</button><button data-sort="rating">Note</button><button data-sort="objective">Objectif sem.</button>
+                    </div>
+                    <div class="list scroll" id="teamList"></div>
+                </div>
+            </div>
+
+            <!-- Classement -->
+            <div class="page hidden" id="page-ranking">
+                <div class="history">
+                    <div class="history-head">
+                        <div class="seg" id="rankBy">
+                            <button data-k="reports" class="active">Reports</button>
+                            <button data-k="playMin">Temps de jeu</button>
+                            <button data-k="sanctions">Jails</button>
+                            <button data-k="ratingAvg">Note</button>
+                        </div>
+                        <button class="ghost sd-dir" id="rankDir" data-dir="desc">Décroissant ↓</button>
+                    </div>
+                    <div class="list scroll" id="rankList"></div>
+                </div>
+            </div>
+
+            <!-- Inactivité -->
+            <div class="page hidden" id="page-inactive">
+                <div class="history">
+                    <div class="history-head">
+                        <p class="hint" id="inactiveHint"></p>
+                        <div class="seg" id="inactiveSort">
+                            <button data-s="oldest" class="active">Plus ancien d'abord</button>
+                            <button data-s="recent">Plus récent d'abord</button>
+                            <button data-s="rank">Par rang</button>
+                            <button data-s="name">Par nom</button>
+                        </div>
+                    </div>
+                    <div class="list scroll" id="inactiveList"></div>
+                    <div class="ref-section sd-abs-title" id="absentTitle"></div>
+                    <div class="list" id="absentList"></div>
+                </div>
+            </div>
+
+            <!-- Référents : liste des métiers et de leurs référents -->
+            <div class="page hidden" id="page-referents">
+                <div class="history" id="refListView">
+                    <div class="history-head">
+                        <p class="hint" id="refRule"></p>
+                        <input class="input sd-search" id="refSearch" placeholder="Rechercher un métier ou un référent">
+                    </div>
+                    <div class="scroll ref-list" id="refCats"></div>
+                </div>
+                <div class="ref-detail hidden" id="refDetailView">
+                    <div><button class="ghost" id="refBack">‹ Retour à la liste</button></div>
+                    <div class="box ref-detail-box" id="refDetail"></div>
+                </div>
+            </div>
+
+            <!-- Joueurs : toutes les données de chaque joueur -->
+            <div class="page hidden" id="page-players">
+                <div class="history" id="plListView">
+                    <div class="history-head">
+                        <div class="seg" id="plTabs">
+                            <button data-tab="players" class="active">Joueurs <b class="rank-count" id="plTotal">0</b></button>
+                            <button data-tab="online">Joueurs connectés <b class="rank-count on" id="plOnlineCount">0</b></button>
+                        </div>
+                        <input class="input sd-search" id="plSearch" placeholder="Nom RP, pseudo, identifiant ou ID Discord">
+                    </div>
+                    <div class="sd-cols pl-cols" id="plCols">
+                        <button data-sort="name">Joueur</button><button data-sort="job">Métier</button><button data-sort="job2">Job 2</button>
+                        <button data-sort="bank">Banque</button><button data-sort="cash">Liquide</button><button data-sort="play">Temps de jeu</button>
+                        <button data-sort="recent">Dernière connexion</button><button data-sort="new">Nouveau</button>
+                    </div>
+                    <div class="list scroll" id="plList"></div>
+                    <div class="pl-pager"><button class="ghost" id="plPrev">‹ Précédent</button><span id="plInfo"></span><button class="ghost" id="plNext">Suivant ›</button></div>
+                </div>
+                <div class="pl-detail hidden" id="plDetailView">
+                    <div><button class="ghost" id="plBack">‹ Retour à la liste</button></div>
+                    <div class="box pl-detail-box" id="plDetail"></div>
+                </div>
+            </div>
+
+            <!-- Analyse : messages envoyés, efficacité, joueurs -->
+            <div class="page hidden" id="page-analysis">
+                <div class="history-head an-head">
+                    <div class="seg" id="anTabs">
+                        <button data-an="general" class="active">Vue générale</button>
+                        <button data-an="jobs">Métiers</button>
+                        <button data-an="illegal">Illégal</button>
+                        <button data-an="afk">Zone AFK</button>
+                        <button data-an="vehicles">Véhicules</button>
+                    </div>
+                    <input class="input sd-search hidden" id="jobSearch" placeholder="Rechercher un métier">
+                </div>
+                <div class="an-wrap scroll" id="anBody"><div class="empty">Chargement…</div></div>
+            </div>
+
+            <!-- Fiche membre -->
+            <div class="page hidden" id="page-member">
+                <div class="sd-member-head">
+                    <button class="ghost" id="backBtn">‹ Retour</button>
+                    <div class="sd-member-id">
+                        <div class="sd-avatar" id="mAvatar"></div>
+                        <div><b id="mName">—</b><small id="mSub">—</small></div>
+                    </div>
+                </div>
+                <div class="sd-rp" id="mRp">
+                    <div class="kpi"><small>Identité RP</small><b id="rpName">—</b><i id="rpSub">&nbsp;</i></div>
+                    <div class="kpi"><small>Métier</small><b id="rpJob">—</b><i id="rpJobSince">&nbsp;</i></div>
+                    <div class="kpi"><small>Job 2 / Organisation</small><b id="rpJob2">—</b><i id="rpJob2Since">&nbsp;</i></div>
+                    <div class="kpi"><small>Argent en banque</small><b id="rpBank">—</b><i id="rpBankSub">&nbsp;</i></div>
+                </div>
+                <div class="kpis" id="mKpis"></div>
+                <div class="sd-two">
+                    <div class="box sd-obj" id="mObjective">
+                        <div class="box-head"><span>Objectif de la semaine</span><small class="hint" id="mObjWeek"></small></div>
+                        <div id="mObjBody"></div>
+                    </div>
+                    <div class="box sd-abs" id="mAbsences">
+                        <div class="box-head"><span>Absences</span></div>
+                        <div id="mAbsList"></div>
+                        <div class="sd-abs-form" id="mAbsForm">
+                            <input class="input" id="absStart" placeholder="Du (20/10)">
+                            <input class="input" id="absEnd" placeholder="Au (27/10)">
+                            <input class="input sd-abs-reason" id="absReason" placeholder="Raison">
+                            <button class="btn blue" id="absAdd">Déclarer</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="box sd-manage hidden" id="mManage">
+                    <div class="box-head"><span>Gestion du rang</span><small class="hint">En jeu et sur Discord</small></div>
+                    <div class="sd-manage-row" id="mManageBtns"></div>
+                    <div class="sd-discord" id="mDiscord">
+                        <span class="sd-discord-label">Discord</span>
+                        <b id="mDiscordId">Non lié</b>
+                        <input class="input" id="mDiscordInput" placeholder="Identifiant Discord du membre" inputmode="numeric">
+                        <button class="btn blue" id="mDiscordBtn">Lier</button>
+                    </div>
+                </div>
+                <div class="box sd-history">
+                    <div class="box-head"><span>Dernières actions</span></div>
+                    <div class="tx-list scroll" id="mHistory"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</section>
+<!-- Fenêtre de confirmation (même que la banque) -->
+<div class="prompt hidden" id="modal">
+    <div class="prompt-window">
+        <div class="prompt-header">
+            <div class="title" id="mTitle"></div>
+            <div class="description" id="mDesc"></div>
+        </div>
+        <div class="prompt-buttons">
+            <button class="prompt-button red" id="mCancel">Annuler</button>
+            <button class="prompt-button green" id="mOk">Confirmer</button>
+        </div>
+    </div>
+</div>
+<!-- Détail des messages privés -->
+<div class="prompt hidden" id="dmModal">
+    <div class="prompt-window dm-window">
+        <div class="prompt-header">
+            <div class="title" id="dmTitle">Messages privés</div>
+            <div class="description" id="dmInfo"></div>
+        </div>
+        <div class="dm-filters">
+            <div class="seg" id="dmTabs">
+                <button data-dm="all" class="active">Tous</button>
+                <button data-dm="ok">Envoyés</button>
+                <button data-dm="ko">Impossibles</button>
+            </div>
+            <input class="input" id="dmSearch" placeholder="Rechercher un joueur">
+        </div>
+        <div class="dm-cols"><span>Joueur</span><span>Message</span><span>Date</span><span>Résultat</span></div>
+        <div class="dm-list scroll" id="dmList"></div>
+        <div class="prompt-buttons"><button class="prompt-button red" id="dmClose">Fermer</button></div>
+    </div>
+</div>
+<!-- Appel des absents d'un métier (même design que la fenêtre de confirmation) -->
+<div class="prompt hidden" id="callModal">
+    <div class="prompt-window call-window">
+        <div class="prompt-header">
+            <div class="title" id="callTitle">Appeler les absents</div>
+            <div class="description" id="callInfo">Chargement…</div>
+        </div>
+        <div class="prompt-data">
+            <textarea class="input call-text" id="callText" maxlength="900" placeholder="Message envoyé en privé sur Discord"></textarea>
+            <div class="description call-hint">Les mots <b>{name}</b> (prénom nom RP) et <b>{job}</b> (métier) sont remplacés automatiquement.</div>
+        </div>
+        <div class="prompt-buttons">
+            <button class="prompt-button red" id="callCancel">Annuler</button>
+            <button class="prompt-button green" id="callSend">Envoyer</button>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

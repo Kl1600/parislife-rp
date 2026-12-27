@@ -1,0 +1,430 @@
+/* Garage PRLF_Core : design repris de fb-garage (styles du garage uniquement) */
+@import "https://fonts.googleapis.com/css?family=Poppins:200,400,500,600,700";
+:root {
+    --black: rgba(0, 0, 0, 1);
+    --black-40: rgba(0, 0, 0, .4);
+    --black-60: rgba(0, 0, 0, .6);
+    --black2-10: rgba(2, 2, 2, .1);
+    --black2-20: rgba(2, 2, 2, .2);
+    --black2-30: rgba(2, 2, 2, .3);
+    --black2-40: rgba(2, 2, 2, .4);
+    --black2-50: rgba(2, 2, 2, .5);
+    --black2-60: rgba(2, 2, 2, .6);
+    --black2-70: rgba(2, 2, 2, .7);
+    --black2-80: rgba(2, 2, 2, .8);
+    --black2-90: rgba(2, 2, 2, .9);
+    --black14-85: rgba(14, 14, 14, .85);
+    --noir-85: rgba(20, 20, 20, .851);
+    --grey: rgb(127, 127, 127);
+    --grey-dark-50: rgba(127, 127, 127, .5);
+    --global-main-color-dark-50: rgba(32, 4, 51, .5);
+    --global-main-color: rgba(83, 18, 127, 1);
+    --global-main-color-10: rgba(83, 18, 127, .1);
+    --global-main-color-20: rgba(83, 18, 127, .2);
+    --global-main-color-30: rgba(83, 18, 127, .3);
+    --global-main-color-40: rgba(83, 18, 127, .4);
+    --global-main-color-50: rgba(83, 18, 127, .5);
+    --global-main-color-60: rgba(83, 18, 127, .6);
+    --global-main-color-70: rgba(83, 18, 127, .7);
+    --global-main-color-80: rgba(83, 18, 127, .8);
+    --global-main-color-90: rgba(83, 18, 127, .9);
+    --orange: #c96e06;
+    --orange-dark: #a2682a;
+    --orange-dark-50: rgba(194, 110, 6, .5);
+    --light-orange: #b27935;
+    --green: #358e75;
+    --green-dark: #1e5042;
+    --green-dark-50: rgba(30, 80, 66, .5);
+    --green2: #2bad6e;
+    --green-40: rgba(43, 173, 110, .4);
+    --red: #c33131;
+    --red-dark: #722020;
+    --red-dark-50: rgba(114, 32, 32, .5);
+    --red-40: rgba(195, 49, 49, .4);
+    --blue: #3974c8;
+    --blue-40: #3975c83f;
+    --blue-dark-50: rgba(57, 116, 200, .5);
+    --dark-blue: rgba(61, 112, 184, .6);
+    --dark-blue2: rgba(12, 56, 119, .6);
+    --white: rgba(255, 255, 255, 1);
+    --white-90: rgba(255, 255, 255, .9);
+    --white-80: rgba(255, 255, 255, .8);
+    --white-70: rgba(255, 255, 255, .7);
+    --white-50: rgba(255, 255, 255, .5);
+    --white-30: rgba(255, 255, 255, .3);
+    --degrade-violet: linear-gradient(360deg, rgba(83, 18, 127, .15) 0%, rgba(2, 2, 2, 0) 100%, rgba(2, 2, 2, 0) 100%);
+    --degrade-violet2: linear-gradient(360deg, rgba(127, 18, 18, .15) 0%, rgba(2, 2, 2, 0) 100%, rgba(2, 2, 2, 0) 100%);
+    --degrade-violet-housebuilding: linear-gradient(90deg, rgba(83, 18, 127, .36) 0%, rgba(2, 2, 2, .36) 0%, rgba(83, 18, 127, .31) 100%);
+    --degrade-rouge: linear-gradient(to right, rgba(2, 2, 2, .4), rgba(171, 27, 27, .31));
+    --degrade-bleu: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(36, 48, 62, .31) 100%);
+    --degrade-orange: linear-gradient(to right, rgba(2, 2, 2, .36) 0%, rgba(171, 96, 27, .31) 100%);
+    --degrade-vert: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(26, 102, 65, 031) 100%);
+    --degrade-brown: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(80, 49, 21, .31) 100%);
+    --degrade-cyan: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(0, 255, 255, .31) 100%);
+    --degrade-gray: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(128, 128, 128, .31) 100%);
+    --degrade-pink: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(255, 192, 203, .31) 100%);
+    --degrade-purple: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(128, 0, 128, .31) 100%);
+    --degrade-white: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(255, 255, 255, .31) 100%);
+    --degrade-yellow: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(255, 193, 7, .31) 100%);
+    --font-family: "Poppins";
+    --font-family-bold: "Poppins-Bold";
+    --font-family-medium: "Poppins-Medium";
+    --font-family-regular: "Poppins-Regular"
+}
+.select-menu{position: relative;
+    text-align: center;
+    color: var(--white);
+    height: 2.77vh}
+.select-menu .select{background-color: var(--black2-40);
+    cursor: pointer;
+    border-radius: .18vh;
+    height: 100%;
+    padding-left: .89vh;
+    padding-right: 2.13vh;
+    display: flex;
+    align-items: center;
+    border-bottom: rgba(0, 0, 0, 0) .09vh solid}
+.select-menu .select:focus{border: none;
+    outline: none}
+.select-menu .select.active{border-bottom: var(--black2-40) .09vh solid;
+    border-radius: 0;
+    border-top-left-radius: .18vh;
+    border-top-right-radius: .18vh}
+.select-menu .select.active .select-arrow{transform: rotate(180deg)}
+.select-menu .select .select-arrow{position: absolute;
+    transform: rotate(90deg);
+    transition: transform .3s ease;
+    right: 5%}
+.select-menu .options{background-color: var(--black2-40);
+    border-bottom-left-radius: .18vh;
+    border-bottom-right-radius: .18vh;
+    position: absolute;
+    z-index: 5;
+    width: 100%;
+    text-align: left;
+    overflow-y: auto}
+.select-menu .options .option{padding: .18vh .92vh;
+    cursor: pointer}
+.select-menu .options .option:hover{background-color: var(--global-main-color)}
+.search-bar{height: 3.2vh;
+    color: var(--white);
+    background-color: var(--black2-40);
+    border-radius: .18vh;
+    border: .09vh solid rgba(0, 0, 0, 0);
+    padding: 0 .92vh;
+    margin: 0;
+    font-size: 1.12vh}
+.search-bar:focus{border: .09vh solid var(--white);
+    outline: none}
+.search-bar::-webkit-input-placeholder{font-family: var(--font-family), sans-serif;
+    color: var(--white)}
+.garage-main{position: absolute;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin: auto;
+    height: 100vh;
+    width: 100vw;
+    gap: 2%}
+.garage-main ::-webkit-scrollbar{height: .8vh;
+    width: .35vw;
+    border-radius: .3vh}
+.garage-main ::-webkit-scrollbar-thumb{background-color: var(--global-main-color);
+    border-radius: .3vh}
+.garage-main ::-webkit-scrollbar-track{background-color: var(--black2-40);
+    border-radius: .3vh}
+.garage-main .garage-container{display: flex;
+    justify-content: center;
+    width: 78vw;
+    height: 75vh}
+.garage-main .garage-container-leftbloc{display: flex;
+    flex-direction: column;
+    margin: auto;
+    height: 86vh;
+    width: 58vw;
+    margin-top: -2.5vh}
+.garage-main .garage-container-leftbloc-cards{display: flex;
+    height: 78.6vh;
+    width: 58vw;
+    padding-left: .2%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5%;
+    overflow: auto;
+    margin-top: 1.5%}
+.garage-main .garage-container-leftbloc-cards:has(.no-vehicles){justify-content: center;
+    align-items: center}
+.garage-main .garage-container-leftbloc-cards .no-vehicles{display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    font-size: 2.5vh;
+    text-align: center;
+    background-color: var(--black2-40);
+    border-radius: .3vh;
+    padding: 1vh 2vh;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px var(--black2-40)}
+.garage-main .garage-container-details{margin-left: .5%;
+    margin-top: 1.2%;
+    width: 19.47vw;
+    height: 75vh}
+.top-bar{display: flex;
+    flex-direction: row;
+    color: var(--white);
+    z-index: 1;
+    width: 57.6vw;
+    height: 5.6vh;
+    justify-content: space-between;
+    margin-top: -2.8%}
+.top-bar-title{text-transform: uppercase;
+    font-size: 3.65vh;
+    padding-left: .5%;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px var(--black2-40)}
+.top-bar-search{display: flex;
+    justify-self: flex-end;
+    align-self: center;
+    gap: 5%}
+.top-bar-search .filter{display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 16.5vh;
+    height: unset;
+    font-size: 1.12vh}
+.top-bar-search .filter .select{width: 100%;
+    font-size: 1.12vh}
+.card-container{display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 13.7vw;
+    height: 25.4vh;
+    border-radius: .2vh;
+    background-color: var(--black2-40);
+    color: var(--white)}
+.card-container--selected{border: 1px solid var(--white)}
+.card-container.disabled{opacity: 75%}
+.card-container .vehicle-name{margin-top: -.5vh;
+    font-size: 18px;
+    width: 12vw}
+.card-container .vehicle-name--details{font-size: 1.1vh}
+.card-container .carimg img{margin: auto;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 10vw;
+    max-height: 9vh;
+    object-fit: cover}
+.card-container .button-container{display: flex;
+    justify-content: space-between;
+    gap: .5vw}
+.card-container .details-button{display: flex;
+    height: 3.77vh;
+    font-size: 1.2vh;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    border-radius: .2vh}
+.card-container .details-button--details{background-color: var(--black2-40);
+    width: 5vw;
+    cursor: pointer}
+.card-container .details-button--details:hover{outline: 1px solid var(--white);
+    filter: brightness(.85)}
+.card-container .details-button--takeout{background-color: var(--green2);
+    width: 6.2vw;
+    cursor: pointer}
+.card-container .details-button--takeout:hover{outline: 1px solid var(--white);
+    filter: brightness(.85)}
+.card-container .details-button--takeout.disabled{background-color: var(--black2-40);
+    cursor: not-allowed;
+    outline: var(--red) 1px solid}
+.card-container .details-button--impossible{background-color: var(--red);
+    width: 6.2vw;
+    cursor: not-allowed}
+.vehicle-details{display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 19.47vw;
+    height: 78.5vh;
+    border-radius: .46vh;
+    background-color: var(--black2-40);
+    color: var(--white);
+    gap: 1%}
+.vehicle-details-img{display: flex;
+    justify-content: center}
+.vehicle-details-img img{width: 80%}
+.vehicle-details-txt--name{all: unset;
+    width: 92%;
+    margin-top: 2%;
+    padding: .5vh;
+    background-color: #0000;
+    color: var(--white);
+    font-size: 1.5vh}
+.vehicle-details-txt{display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 5.2%;
+    width: 92%}
+.vehicle-details-txt--name{font-size: 1.8vh}
+.vehicle-details-txt--brand{font-size: 1.2vh}
+.vehicle-details-info{display: flex;
+    flex-wrap: wrap;
+    width: 92%;
+    gap: 2%}
+.vehicle-details-infos{display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 49%}
+.vehicle-details-infos--title{font-size: 1.8vh}
+.vehicle-details-infos--details{font-size: 1.4vh}
+.vehicle-details-buttons{display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap-reverse;
+    margin-top: 2%;
+    width: 92%;
+    height: 15vh;
+    gap: 2%}
+.vehicle-details-buttons-options{display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .2vh;
+    background-color: var(--black2-40);
+    width: 49%;
+    height: 4vh;
+    font-size: 1.5vh;
+    cursor: pointer}
+.vehicle-details-getout{display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    cursor: pointer}
+.vehicle-details-getout-button{display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 92%;
+    height: 5vh;
+    margin-top: 5%;
+    background-color: var(--global-main-color);
+    border-radius: .2vh;
+    font-size: 1.8vh}
+.vehicle-details-getout-button:hover{outline: 1px solid var(--white);
+    filter: brightness(.85)}
+.vehicle-details-getout-button.disabled{outline: var(--red) 1px solid;
+    background-color: var(--black2-40);
+    cursor: not-allowed}
+.vehicle-details .performances{display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%}
+.vehicle-details .performances .performances-card{display: flex;
+    flex-direction: row;
+    width: 92%;
+    margin-bottom: 2%;
+    height: 4vh;
+    background: var(--black2-40);
+    border-radius: .2vh}
+.vehicle-details .performances .performances-card-img{display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 4vh;
+    height: 4vh;
+    background-color: var(--black2-40);
+    border-radius: .2vh}
+.vehicle-details .performances .performances-card .perf-jauge{display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 90%;
+    gap: 10%;
+    padding: 0 4%;
+    font-size: 1.1vh}
+.jauge-bar{display: flex;
+    width: 100%}
+.jauge-bar .jauge-bar-value{display: flex;
+    height: .65vh;
+    width: 100%;
+    overflow: hidden}
+.jauge-bar .jauge-bar-fill{height: 100%;
+    width: 10%;
+    background: var(--black2-40)}
+.jauge-bar .jauge-bar-fill--active{width: 10%;
+    background: var(--white)}
+.jauge-bar .jauge-bar-fill:not(:first-child){margin-left: 2.2%}
+.jauge-bar .jauge-bar-min-value,
+.jauge-bar .jauge-bar-max-value,
+.jauge-bar .jauge-bar-value:not(:first-child),
+.jauge-bar .jauge-bar-value:not(:last-child){width: 0%}
+body{overflow: hidden;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale}
+/* ===================== ParislifeRP ===================== */
+/* couleur principale : bleu Parislife (au lieu du violet d'origine) */
+:root {
+    --global-main-color: #0f2463;
+    --global-main-color-dark-50: rgba(15, 36, 99, .5);
+}
+html, body { background: transparent; overflow: hidden; }
+.garage-main { background: transparent; }
+.card-container { cursor: default; transition: outline .15s; }
+.card-container--selected { outline: 1px solid var(--white); }
+.card-container .carimg { display: flex; align-items: center; justify-content: center; height: 9vh; width: 100%; }
+.card-container .carimg img { object-fit: contain; }
+.vehicle-details-img { height: 18vh; align-items: center; width: 100%; }
+.vehicle-details-img img { max-height: 100%; object-fit: contain; }
+.vehicle-details-txt--name { all: unset; display: block; font-size: 1.8vh; padding: .5vh 0; color: var(--white); }
+.vehicle-details-empty { display: flex; align-items: center; justify-content: center; text-align: center; padding: 2vh; font-size: 1.4vh; color: var(--white-70, rgba(255,255,255,.7)); }
+.top-bar-close {
+    display: flex; align-items: center; justify-content: center;
+    width: 3.2vh; height: 3.2vh; border-radius: .18vh; cursor: pointer;
+    background: var(--global-main-color); color: var(--white);
+}
+.top-bar-close:hover { outline: 1px solid var(--white); filter: brightness(.85); }
+.top-bar-close svg { width: 1.6vh; height: 1.6vh; }
+.top-bar-search { gap: 1.2vh; }
+.select-menu .options .option label { cursor: pointer; }
+.card-container .details-button label, .vehicle-details-getout-button { cursor: pointer; }
+/* les cartes restent en haut, l'une sous l'autre (pas d'espace étiré entre les lignes) */
+.garage-main .garage-container-leftbloc-cards { align-content: flex-start; row-gap: 1.6vh; }
+/* boutons « Sortir le Véhicule » des cartes en bleu foncé Parislife (au lieu du vert) */
+.card-container .details-button--takeout { background-color: var(--global-main-color); }
+/* pas de contour permanent sur la carte sélectionnée ;
+   contour bleu foncé Parislife seulement au passage du curseur */
+.card-container, .card-container--selected { border: 1px solid transparent; outline: none; }
+/* survol : comme les catégories de la boutique (le fond s'assombrit, sans contour) */
+.card-container { background-color: rgba(2, 2, 2, .4); border-radius: 3px; transition: background-color .15s; }
+.card-container:hover { background-color: rgba(2, 2, 2, .6); }
+
+/* fenêtre : même voile transparent que la boutique (rgba(2, 2, 2, .4), arrondi 5 px) */
+.garage-main .garage-container {
+    box-sizing: content-box;
+    height: auto;
+    align-items: flex-start;
+    padding: 2.6vh 1.6vh 2vh;
+    background: rgba(2, 2, 2, .4);
+    border-radius: 5px;
+}
+.garage-main .garage-container-leftbloc { height: 78vh; margin: 0; }
+.garage-main .garage-container-leftbloc-cards { height: 70vh; }
+.top-bar { margin-top: 0; width: 100%; padding-right: 1vh; box-sizing: border-box; }
+.garage-main .garage-container-details { margin-top: 0; height: 78vh; }
+.vehicle-details { height: 78vh; background-color: rgba(2, 2, 2, .4); border-radius: 5px; }
+.garage-main .garage-container-details { margin-left: 1.4vh; }
+
+/* boutons : pas de contour blanc au survol, même effet que la boutique
+   (bleu #0f2463 -> #163180, fonds sombres 0.4 -> 0.6) */
+.vehicle-details-getout-button,
+.card-container .details-button,
+.top-bar-close { transition: background-color .15s; }
+.vehicle-details-getout-button:hover,
+.card-container .details-button--takeout:hover,
+.top-bar-close:hover { outline: none; filter: none; background-color: #163180; }
+.card-container .details-button--details:hover { outline: none; filter: none; background-color: rgba(2, 2, 2, .6); }
+.card-container { cursor: pointer; }
+/* carte sélectionnée : fond un peu plus sombre (comme au survol), sans contour */
+.card-container.card-container--selected { background-color: rgba(2, 2, 2, .6); }

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt_BR">
+  <head>
+    <meta charset="utf-8">  
+
+    <title>
+      Loading Screen XLife
+    </title>
+
+    <meta content="" name="description">
+    <meta content="" name="author">
+    <meta content="" name="keywords">
+    <meta content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, target-densitydpi=device-dpi" name="viewport">
+    
+    <link href="css/bootstrap.min.css" media="all" rel="stylesheet" type="text/css">
+    <link href="css/style-dark.css" media="all" rel="stylesheet" type="text/css">
+    <link href="css/css.css" rel="stylesheet">
+    <link href="css/fontawesome-all.min.css" media="all" rel="stylesheet" type="text/css">
+    <link href="css/colors/yellow-2.css" media="screen" rel="stylesheet" title="yellow-2" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Raleway:100,200,300,400,500,600,700,800,900%7CDosis:200,300,400,500,600,700,800%7COswald:300,400,700%7CMontserrat:400,700" rel="stylesheet" type="text/css">
+    <style>
+      /* ParislifeRP : pas d'effet de zoom au démarrage, la vidéo s'affiche directement */
+      .hero-bg, .hero-bg-show {
+        -webkit-transform: none !important; transform: none !important;
+        -webkit-transition: none !important; transition: none !important;
+        opacity: 1 !important;
+      }
+      /* ParislifeRP : barre de volume en haut */
+      #prlf-vol {
+        position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+        z-index: 999999; display: flex; align-items: center; gap: 12px;
+        padding: 10px 18px; border-radius: 30px;
+        background: transparent; border: 0; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); /* fond noir retiré */
+        font-family: Montserrat, Arial, sans-serif; color: #fff; user-select: none;
+      }
+      #prlf-vol button {
+        background: none; border: 0; color: #fff; font-size: 18px; width: 26px;
+        cursor: none; padding: 0; outline: none;
+      }
+      #prlf-vol button:hover { color: #6f8fe6; }
+      #prlf-vol input[type=range] {
+        -webkit-appearance: none; appearance: none; width: 180px; height: 6px; margin: 0;
+        border-radius: 3px; outline: none; cursor: none;
+        background: linear-gradient(to right, #2a4bb0 var(--v, 30%), rgba(255,255,255,.25) var(--v, 30%));
+      }
+      #prlf-vol input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+        background: #fff; border: 3px solid #2a4bb0; cursor: none;
+      }
+      /* ParislifeRP : curseur flèche, la pointe exactement sur la souris */
+      #cursor { left: 0 !important; top: 0 !important; transform: translate3d(-1px, -1px, 0); will-change: transform; border-radius: 0 !important; width: 14px; height: 22px; }
+      #cursor circle, #cursor line { display: none; }
+      html, body, * { cursor: none !important; }
+      .film-grain { display: none !important; } /* effet grain retiré */
+      #prlf-vol .pct { min-width: 42px; text-align: right; font-size: 13px; font-weight: 700; }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ParislifeRP : barre de volume -->
+    <div id="prlf-vol">
+      <button id="prlf-vol-btn" title="Couper / remettre le son"><i class="fas fa-volume-up"></i></button>
+      <input id="prlf-vol-range" type="range" min="0" max="100" step="1" value="30">
+      <span class="pct" id="prlf-vol-pct">30%</span>
+    </div>
+
+
+    <div id="preloader">
+      <div id="preloader-status">
+        <div class="preloader-position preloader-effect">
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-fullscreen hero-bg">
+      <div class="slide-YT hero-fullscreen">
+        <div class="slide bg-img-YT" style="background: transparent !important;"></div>
+        
+        <div class="video-background">
+          <div class="fullscreen-bg">
+            <video 
+              class="fullscreen-bg__video" 
+              id="bgvideo"
+              autoplay 
+              loop 
+              playsinline
+              oncontextmenu="return false;"
+            >
+              <source src="img/Parislife.mp4" type="video/mp4">
+              Votre navigateur ne supporte pas la vidéo.
+            </video>
+          </div>
+        </div>
+      </div>
+      <div class="preload-content"></div>
+    </div>
+
+    <svg id="cursor" width="14" height="22" viewBox="0 0 330 512">
+      <path d="M15 15 L15 405 L110 330 L185 490 L255 455 L185 305 L310 300 Z"
+            fill="#ffffff" stroke="#000000" stroke-width="26" stroke-linejoin="round"/>
+    </svg>
+
+
+    <div class="upper-page current" id="home">
+
+      <div class="line-left left-position"></div>
+
+      <div class="line-right right-position">
+      </div>
+
+      <div class="transparent-borders OFF"></div>
+      <div class="center-container-home">
+
+        <div class="center-block-home">
+
+          <div class="upper-content">
+
+            <div class="container sections">
+
+              <div class="row">
+
+                <!-- musique désactivée : le son vient maintenant de la vidéo -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      /* ParislifeRP : deux vidéos superposées au même endroit (relance instantanée) */
+      .fullscreen-bg { display: grid; }
+      .fullscreen-bg__video { grid-area: 1 / 1; transition: none; }
+      .fullscreen-bg__video.prlf-hidden { visibility: hidden; }
+    </style>
+    <script>
+      // ParislifeRP : le son vient de la vidéo.
+      // Barre en haut (curseur + bouton), ou E = volume +, A = volume -, Espace = couper/remettre le son
+      // Boucle instantanée : une 2e copie de la vidéo attend, déjà chargée, au tout début.
+      // Juste avant la fin, on bascule sur elle : aucun temps de chargement ni d'image figée.
+      var vidA = document.getElementById("bgvideo");
+      vidA.removeAttribute("loop"); vidA.loop = false;
+      var vidB = vidA.cloneNode(true);
+      vidB.id = "bgvideo2";
+      vidB.removeAttribute("autoplay"); vidB.autoplay = false;
+      vidB.preload = "auto";
+      vidB.classList.add("prlf-hidden");
+      vidB.muted = true;
+      vidA.parentNode.appendChild(vidB);
+      vidB.load();
+
+      var vid = vidA;      // vidéo affichée
+      var spare = vidB;    // vidéo prête, en attente au début
+      var range = document.getElementById("prlf-vol-range");
+      var pct = document.getElementById("prlf-vol-pct");
+      var btnIcon = document.querySelector("#prlf-vol-btn i");
+
+      var start = 0.3;
+      try { var saved = localStorage.getItem("prlf_loading_volume"); if (saved !== null && !isNaN(+saved)) start = +saved; } catch (e) {}
+      var volume = start, muted = (start === 0);
+
+      function applySound() {
+          vid.volume = volume; vid.muted = muted;
+          spare.volume = volume; spare.muted = true;   // la vidéo en attente reste muette
+      }
+      function refresh() {
+          var v = muted ? 0 : Math.round(volume * 100);
+          range.value = v;
+          range.style.setProperty("--v", v + "%");
+          pct.textContent = v + "%";
+          btnIcon.className = "fas " + (v === 0 ? "fa-volume-mute" : (v < 50 ? "fa-volume-down" : "fa-volume-up"));
+      }
+      function setVolume(v) {
+          v = Math.max(0, Math.min(1, v));
+          volume = v; muted = (v === 0);
+          try { localStorage.setItem("prlf_loading_volume", v); } catch (e) {}
+          applySound(); refresh();
+      }
+      var lastVolume = start > 0 ? start : 0.3;
+      function toggleMute() {
+          if (muted || volume === 0) { setVolume(lastVolume || 0.3); }
+          else { lastVolume = volume; muted = true; applySound(); refresh(); }
+      }
+
+      applySound();
+      refresh();
+      // si le navigateur bloque le son au démarrage, on relance la vidéo en muet puis on remet le son
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () {
+          vid.muted = true; vid.play();
+          setTimeout(function () { applySound(); refresh(); }, 500);
+      });
+
+      // bascule instantanée vers la vidéo en attente
+      var swapping = false;
+      function swap() {
+          if (swapping) return;
+          swapping = true;
+          var old = vid, next = spare;
+          try { next.currentTime = 0; } catch (e) {}
+          next.muted = muted; next.volume = volume;
+          var pr = next.play();
+          var show = function () {
+              next.classList.remove("prlf-hidden");
+              old.classList.add("prlf-hidden");
+              old.muted = true;
+              old.pause();
+              vid = next; spare = old;
+              // on remet l'ancienne au début pour le prochain tour
+              setTimeout(function () { try { spare.currentTime = 0; } catch (e) {} swapping = false; }, 300);
+          };
+          if (pr && pr.then) pr.then(show, function () { next.muted = true; next.play(); show(); });
+          else show();
+      }
+      // vérifié à chaque image (bien plus précis que "timeupdate")
+      function watch() {
+          if (!swapping && vid.duration && vid.currentTime >= vid.duration - 0.12) swap();
+          requestAnimationFrame(watch);
+      }
+      requestAnimationFrame(watch);
+      vidA.addEventListener("ended", function () { if (vid === vidA) swap(); });
+      vidB.addEventListener("ended", function () { if (vid === vidB) swap(); });
+      // filet de securite : si la video est arretee ou bloquee, on la relance
+      var lastTime = -1, stuck = 0;
+      setInterval(function () {
+          if (swapping) return;
+          if (vid.ended) swap();
+          else if (vid.paused) vid.play();
+          else if (vid.currentTime === lastTime) { if (++stuck >= 3) { swap(); stuck = 0; } }
+          else stuck = 0;
+          lastTime = vid.currentTime;
+      }, 1000);
+
+      range.addEventListener("input", function () { setVolume(range.value / 100); if (+range.value > 0) lastVolume = range.value / 100; });
+      document.getElementById("prlf-vol-btn").addEventListener("click", toggleMute);
+
+      window.addEventListener('keyup', function (e) {
+          if (e.which == 69) setVolume((muted ? 0 : volume) + 0.1);       // E
+          else if (e.which == 65) setVolume((muted ? 0 : volume) - 0.1);  // A
+      });
+      window.addEventListener('keydown', function (e) {
+          if ((e.which || e.keyCode) === 32) { e.preventDefault(); toggleMute(); } // Espace
+      });
+    </script>
+    <script>
+      // ParislifeRP : curseur fluide. On retient juste la position de la souris et on
+      // déplace la flèche une fois par image (transform = pas de recalcul de la page).
+      (function () {
+          var cur = document.getElementById("cursor"), x = -50, y = -50, dirty = true;
+          window.addEventListener("mousemove", function (e) { x = e.clientX; y = e.clientY; dirty = true; }, { passive: true });
+          (function loop() {
+              if (dirty) { cur.style.transform = "translate3d(" + (x - 1) + "px," + (y - 1) + "px,0)"; dirty = false; }
+              requestAnimationFrame(loop);
+          })();
+      })();
+    </script>
+    <script src="https://code.jquery.com/jquery-2.1.1.min.js" type="text/javascript"></script>
+    <script src="js/plugins.js" type="text/javascript"></script>
+    <script src="js/main.js" type="text/javascript"></script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Société</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <!-- Même feuille de style que la banque : couleurs, boutons, lignes, fenêtres -->
+    <link rel="stylesheet" href="../bank/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="farm" class="screen hidden">
+    <div class="bank farm-win">
+        <!-- Croix bleue, tout en haut à droite de la fenêtre -->
+        <button class="x-close" data-close type="button" aria-label="Fermer">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <aside class="side">
+            <nav class="side-list" id="sideList">
+                <button data-page="home" class="active">
+                    <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span>
+                </button>
+                <button data-page="announce">
+                    <svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11"/></svg><span>Annonces</span><i class="badge hidden" id="bCooldown"></i>
+                </button>
+                <button data-page="points">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Points de travail</span>
+                </button>
+                <button data-page="billing">
+                    <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Facturation</span>
+                </button>
+                <button data-page="society" id="navSociety" class="hidden">
+                    <svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span>Société</span>
+                </button>
+                <button data-page="staff" id="navStaff" class="hidden">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.8 4.8 0 0121 19"/></svg><span>Employés</span>
+                </button>
+                <button data-page="mission" id="navMission" class="hidden">
+                    <svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Missions</span><i class="badge live hidden" id="bMission">En cours</i>
+                </button>
+            </nav>
+            <div class="side-bottom">
+                <button class="side-duty" id="dutyBtn" type="button">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                    <span><b id="dutyLabel">Hors service</b><small id="dutyHint">Cliquer pour prendre son service</small></span>
+                </button>
+            <button class="side-quit" data-close>
+                <svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Quitter</span>
+            </button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="main-head">
+                <h1 id="pageTitle">Accueil</h1>
+                <div class="head-job">
+                    <img id="hdLogo" class="hd-logo hidden" alt="">
+                    <div class="acc-badge"><span id="hdJob">—</span><span id="hdGrade">—</span></div>
+                </div>
+            </header>
+
+            <div class="warn duty-warn hidden" id="dutyWarn">
+                Vous n'êtes pas en service : récolte, vente, annonces, factures et missions sont bloquées.
+                <button class="ghost" id="dutyWarnBtn" type="button">Prendre mon service</button>
+            </div>
+
+            <!-- Accueil -->
+            <div class="page home" id="page-home">
+                <div class="left-side">
+                    <div class="box tx-box">
+                        <div class="box-head">
+                            <span>Points de travail</span>
+                            <button class="ghost" data-goto="points">Voir plus</button>
+                        </div>
+                        <div class="tx-list scroll" id="homePoints"></div>
+                    </div>
+                </div>
+                <div class="right-side">
+                    <div class="box actions-box">
+                        <div class="balance">Société : <b id="homeJob">—</b></div>
+                        <div class="cash hidden" id="homeBalanceLine">Solde de la société : <b id="homeBalance">—</b></div>
+                        <div class="cash" id="homeCooldown">Annonces disponibles</div>
+                        <button class="act blue" data-goto="billing">
+                            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Facturer un client
+                        </button>
+                        <button class="act green" data-announce="open">
+                            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Annonce d'ouverture
+                        </button>
+                        <button class="act red" data-announce="close">
+                            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Annonce de fermeture
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Points de travail -->
+            <div class="page hidden" id="page-points">
+                <div class="history">
+                    <div class="history-head">
+                        <div class="seg" id="ptFilter">
+                            <button data-f="all" class="active">Tous</button>
+                            <button data-f="havrest">Récolte</button>
+                            <button data-f="transform">Traitement</button>
+                            <button data-f="sell">Vente</button>
+                        </div>
+                    </div>
+                    <div class="list scroll" id="pointList"></div>
+                </div>
+            </div>
+
+            <!-- Annonces -->
+            <div class="page two-cols hidden" id="page-announce">
+                <div class="box col">
+                    <div class="box-head"><span>Prévenir la ville</span></div>
+                    <p class="hint">L'annonce est envoyée à tous les joueurs connectés. Un délai s'applique entre deux annonces.</p>
+                    <div class="list" id="annList"></div>
+                </div>
+                <div class="box col">
+                    <div class="box-head"><span>Aperçu</span></div>
+                    <div class="ann-preview">
+                        <div class="ann-top"><img id="prevLogo" src="../bank/img/logo.png" alt=""><div><b id="prevTitle">—</b><small id="prevAuthor">—</small></div></div>
+                        <div class="ann-msg" id="prevMsg">Survolez une annonce pour voir le message.</div>
+                    </div>
+                    <div class="cd-box" id="cdBox">
+                        <div class="cd-label" id="cdLabel">Annonces disponibles</div>
+                        <div class="cd-bar"><span id="cdBar"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facturation -->
+            <div class="page two-cols hidden" id="page-billing">
+                <div class="box col">
+                    <div class="box-head"><span>Joueurs à proximité</span><button class="ghost" id="nearRefresh">Actualiser</button></div>
+                    <p class="hint">Survolez un joueur pour le repérer : une flèche apparaît au-dessus de sa tête.</p>
+                    <div class="list scroll" id="nearList"></div>
+                </div>
+                <div class="box col form-col">
+                    <div class="box-head"><span>Nouvelle facture</span></div>
+                    <div class="kv"><span>Client</span><b id="billTarget">Aucun</b></div>
+                    <div class="kv"><span>Société</span><b id="billSociety">—</b></div>
+                    <div class="field"><label>Motif</label><input class="input" id="billLabel" maxlength="40" value="Service"></div>
+                    <div class="field"><label>Montant</label><input class="input" id="billAmount" inputmode="numeric" placeholder="0 €"></div>
+                    <button class="btn blue wide" id="billSend" disabled>Envoyer la facture</button>
+                </div>
+            </div>
+
+            <!-- Société (solde + graphique, comme la banque) -->
+            <div class="page home hidden" id="page-society">
+                <div class="left-side">
+                    <div class="box chart-box">
+                        <div class="chart-head">
+                            <span>Analyses</span>
+                            <div class="legend">
+                                <div class="lg in"><span></span>Revenus</div>
+                                <div class="lg out"><span></span>Dépenses</div>
+                                <div class="lg-nav">
+                                    <button class="mini" id="chPrev" title="Semaine précédente">&lsaquo;</button>
+                                    <button class="mini" id="chNext" title="Semaine suivante">&rsaquo;</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart" id="chart"></div>
+                        <div class="chart-week" id="chartWeek"></div>
+                    </div>
+                    <div class="box tx-box">
+                        <div class="box-head"><span>Mouvements par jour</span></div>
+                        <div class="tx-list scroll" id="dayList"></div>
+                    </div>
+                </div>
+                <div class="right-side">
+                    <div class="box actions-box">
+                        <div class="balance">Solde : <b id="socBalance">—</b></div>
+                        <div class="cash" id="socAccount">—</div>
+                        <div class="readonly-note">Consultation uniquement : les dépôts et retraits se font depuis le téléphone (LB Phone).</div>
+                    </div>
+                    <div class="box cards-box">
+                        <div class="box-head"><span>Semaine affichée</span></div>
+                        <div class="kv"><span>Revenus</span><b class="pos" id="wkIn">—</b></div>
+                        <div class="kv"><span>Dépenses</span><b class="neg" id="wkOut">—</b></div>
+                        <div class="kv"><span>Résultat</span><b id="wkNet">—</b></div>
+                        <p class="hint">Le graphique suit tous les mouvements du compte : factures payées, ventes, dépôts et retraits faits au téléphone.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employés : ce que chacun a rapporté -->
+            <div class="page hidden" id="page-staff">
+                <div class="history">
+                    <div class="history-head">
+                        <div class="seg" id="stPeriod">
+                            <button data-p="today">Aujourd'hui</button>
+                            <button data-p="week" class="active">7 jours</button>
+                            <button data-p="month">30 jours</button>
+                            <button data-p="all">8 semaines</button>
+                        </div>
+                        <div class="st-sum">
+                            <div><small>Ventes</small><b id="stSales">—</b></div>
+                            <div><small>Factures</small><b id="stBills">—</b></div>
+                            <div><small>Total équipe</small><b id="stTotal">—</b></div>
+                        </div>
+                    </div>
+                    <div class="st-cols"><span>Employé</span><span>Ventes</span><span>Factures</span><span>Total</span></div>
+                    <div class="list scroll" id="staffList"></div>
+                </div>
+            </div>
+
+            <!-- Missions -->
+            <div class="page two-cols hidden" id="page-mission">
+                <div class="box col">
+                    <div class="box-head"><span>Mission en cours</span></div>
+                    <div class="kv"><span>Statut</span><b id="msStatus">—</b></div>
+                    <p class="hint">Rendez-vous aux points de collecte indiqués sur votre carte pour récupérer les sacs de billets, puis revendez-les au point de vente de la société.</p>
+                    <button class="act green" id="msToggle">
+                        <svg viewBox="0 0 24 24"><path d="M7 5l11 7-11 7z"/></svg><span>Lancer la mission</span>
+                    </button>
+                </div>
+                <div class="box col">
+                    <div class="box-head"><span>Fonctionnement</span></div>
+                    <div class="kv"><span>Lancer ou arrêter</span><b id="msDelay">—</b></div>
+                    <div class="kv"><span>Points de collecte</span><b>Indiqués sur la carte</b></div>
+                    <div class="kv"><span>Revente</span><b>Point de vente de la société</b></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</section>
+
+<!-- Fenêtre de confirmation (même que la banque) -->
+<div class="prompt hidden" id="modal">
+    <div class="prompt-window">
+        <div class="prompt-header">
+            <div class="title" id="mTitle"></div>
+            <div class="description" id="mDesc"></div>
+        </div>
+        <div class="prompt-buttons">
+            <button class="prompt-button red" id="mCancel">Annuler</button>
+            <button class="prompt-button green" id="mOk">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

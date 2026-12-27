@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>
+/* PRLF_Core2 : les callbacks partent vers PRLF_Core2 avec le préfixe de l'app */
+(function () {
+  var APP = 'prlfinput', RES = 'PRLF_Core2';
+  window.post = function (name, data) {
+    return fetch('https://' + RES + '/' + APP + '__' + name, {
+      method: 'POST', headers: { 'Content-Type': 'application/json; charset=UTF-8' }, body: JSON.stringify(data || {})
+    }).catch(function () {});
+  };
+})();
+</script>
+<style>
+  /* style PMMS : verre sombre, détails avec un contour bleu foncé (pas la fenêtre) */
+  :root { --line: #1e3a8a; --line-hi: #2f5fd0; --glass: rgba(18, 20, 26, .58); --field: rgba(255, 255, 255, .06); --field-hi: rgba(255, 255, 255, .10); --text: #f2f4f8; --muted: rgba(235, 238, 245, .55); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: transparent; font-family: 'Poppins', 'Segoe UI', Arial, sans-serif; }
+  #wrap { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; }
+  #wrap.on { display: flex; }
+  .box { width: 440px; max-width: 92vw; background: var(--glass); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+         border-radius: 10px; color: var(--text); padding: 6px 0 4px; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); animation: pop .14s ease-out; }
+  @keyframes pop { from { transform: translateY(6px); opacity: 0 } to { transform: none; opacity: 1 } }
+  .head { padding: 8px 16px 6px; }
+  .head h1 { margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+  .head .bar { display: none; }
+  .body { padding: 6px 16px 2px; }
+  .row { margin-bottom: 10px; }
+  .row label { display: block; font-size: 12.5px; color: var(--text); margin-bottom: 6px; font-weight: 600; }
+  .row .desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  input[type=text], input[type=number], textarea, select {
+    width: 100%; background: var(--field); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+    padding: 11px 12px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .15s, background .15s; }
+  textarea { min-height: 80px; resize: vertical; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  select option { background: #15171d; }
+  input:focus, textarea:focus, select:focus { border-color: var(--line-hi); background: var(--field-hi); }
+  input.err, textarea.err, select.err { border-color: #b03a3a; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); }
+  .check input { width: 16px; height: 16px; accent-color: var(--line-hi); }
+  .foot { display: flex; gap: 8px; padding: 8px 16px 10px; }
+  button { font-family: inherit; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 11px 16px; cursor: pointer;
+           color: var(--text); background: var(--field); border: 1px solid var(--line); transition: background .15s, border-color .15s; }
+  button:hover { background: var(--field-hi); border-color: var(--line-hi); }
+  .ok { flex: 1; }
+  .no { width: 120px; color: var(--muted); }
+  .hint { font-size: 10px; color: var(--muted); padding: 0 16px 8px; text-align: center; }
+  /* indication « E  Prendre son service » */
+  #prompt { position: fixed; left: 50%; bottom: 13vh; transform: translateX(-50%) translateY(8px); opacity: 0; pointer-events: none;
+            display: flex; align-items: center; gap: 12px; padding: 9px 18px 9px 9px; border-radius: 10px;
+            background: var(--glass); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .35); transition: opacity .15s, transform .15s; color: var(--text); }
+  #prompt.on { opacity: 1; transform: translateX(-50%); }
+  #prompt .key { min-width: 34px; height: 34px; padding: 0 8px; display: flex; align-items: center; justify-content: center;
+                 border: 1.5px solid var(--line-hi); border-radius: 7px; background: rgba(30, 58, 138, .35);
+                 font-weight: 700; font-size: 15px; box-shadow: 0 0 10px rgba(47, 95, 208, .35); }
+  #prompt .txt { font-size: 14px; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="prompt"><div class="key" id="pkey">E</div><div class="txt" id="ptxt"></div></div>
+<div id="wrap"><div class="box">
+  <div class="head"><div class="bar"></div><h1 id="title">Saisie</h1></div>
+  <form id="form" autocomplete="off"><div class="body" id="rows"></div>
+  <div class="foot"><button type="button" class="no" id="cancel">Annuler</button><button type="submit" class="ok">Valider</button></div></form>
+  <div class="hint">Entrée pour valider · Échap pour annuler</div>
+</div></div>
+<script>
+var rows = [], open = false;
+function el(tag, attrs) { var e = document.createElement(tag); for (var k in attrs || {}) { if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]); } return e; }
+function show(d) {
+  rows = d.rows || []; open = true;
+  document.getElementById('title').textContent = d.title || 'Saisie';
+  var box = document.getElementById('rows'); box.innerHTML = '';
+  rows.forEach(function (r, i) {
+    var row = el('div', { 'class': 'row' }), input;
+    if (r.type === 'checkbox') {
+      var lab = el('label', { 'class': 'check' }); input = el('input', { type: 'checkbox' }); input.checked = !!r.default;
+      lab.appendChild(input); lab.appendChild(document.createTextNode(r.label || '')); row.appendChild(lab);
+    } else {
+      if (r.label) { var l = el('label'); l.textContent = r.label; row.appendChild(l); }
+      if (r.type === 'select') {
+        input = el('select');
+        (r.options || []).forEach(function (o) { var op = el('option', { value: o.value }); op.textContent = o.label || o.value; if (String(o.value) === String(r.default)) op.selected = true; input.appendChild(op); });
+      } else if (r.type === 'textarea') {
+        input = el('textarea', { placeholder: r.placeholder || '', maxlength: r.maxlength }); if (r.default != null) input.value = r.default;
+      } else {
+        input = el('input', { type: r.type === 'number' ? 'number' : 'text', placeholder: r.placeholder || '', maxlength: r.maxlength,
+          min: r.type === 'number' ? r.min : null, max: r.type === 'number' ? r.max : null, step: 'any' });
+        if (r.default != null) input.value = r.default;
+      }
+      row.appendChild(input);
+    }
+    if (r.description) { var dsc = el('div', { 'class': 'desc' }); dsc.textContent = r.description; row.appendChild(dsc); }
+    input.dataset.i = i; box.appendChild(row);
+  });
+  document.getElementById('wrap').classList.add('on');
+  var first = box.querySelector('input, textarea, select'); if (first) setTimeout(function () { first.focus(); if (first.select) first.select(); }, 30);
+}
+function hide() { open = false; document.getElementById('wrap').classList.remove('on'); }
+function values() {
+  var ok = true, out = [];
+  document.querySelectorAll('#rows [data-i]').forEach(function (inp) {
+    var r = rows[+inp.dataset.i], v; inp.classList.remove('err');
+    if (r.type === 'checkbox') v = inp.checked; else v = inp.value;
+    if (r.type !== 'checkbox' && r.required && (v === '' || v == null)) { ok = false; inp.classList.add('err'); }
+    if (r.type === 'number' && v !== '') {
+      var n = Number(v);
+      if (isNaN(n) || (r.min != null && n < r.min) || (r.max != null && n > r.max)) { ok = false; inp.classList.add('err'); }
+    }
+    if (r.type === 'input' && r.min != null && v.length > 0 && v.length < r.min) { ok = false; inp.classList.add('err'); }
+    out[+inp.dataset.i] = v;
+  });
+  return ok ? out : null;
+}
+document.getElementById('form').addEventListener('submit', function (e) { e.preventDefault(); if (!open) return; var v = values(); if (!v) return; hide(); post('submit', { values: v }); });
+document.getElementById('cancel').addEventListener('click', function () { if (!open) return; hide(); post('cancel'); });
+document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') { e.preventDefault(); hide(); post('cancel'); } });
+window.addEventListener('message', function (e) {
+  var d = e.data; if (!d) return;
+  if (d.action === 'open') show(d); else if (d.action === 'close') hide();
+  else if (d.action === 'prompt') { document.getElementById('pkey').textContent = d.key || 'E'; document.getElementById('ptxt').textContent = d.text || ''; document.getElementById('prompt').classList.add('on'); }
+  else if (d.action === 'prompt_hide') document.getElementById('prompt').classList.remove('on');
+});
+</script>
+</body>
+</html>
