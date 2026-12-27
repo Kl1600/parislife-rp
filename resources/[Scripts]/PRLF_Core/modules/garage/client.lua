@@ -103,7 +103,7 @@ local function SpawnVehicle(garage, vehData)
 
     RequestModel(model)
     while not HasModelLoaded(model) do
-        Citizen.Wait(10)
+        Citizen.Wait(500)
     end
 
     local s = vehData.spawn or garage.spawnPoint
