@@ -13,17 +13,32 @@ jobs:
       - name: Checkout du code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Install lftp
         run: sudo apt-get install -y lftp
 
-      - name: Deploy via SFTP (only changed files)
+      - name: Envoyer uniquement les fichiers modifies
+        env:
+          HOST: ${{ secrets.SFTP_HOST }}
+          USER: ${{ secrets.SFTP_USER }}
+          PASS: ${{ secrets.SFTP_PASSWORD }}
+          PORT: ${{ secrets.SFTP_PORT }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
-          lftp -u "${{ secrets.SFTP_USER }},${{ secrets.SFTP_PASSWORD }}" -p ${{ secrets.SFTP_PORT }} sftp://${{ secrets.SFTP_HOST }} -e "
-            set sftp:auto-confirm yes;
-            set net:max-retries 3;
-            set mirror:parallel-transfer-count 10;
-            mirror --reverse --only-newer --parallel=10 --verbose ./resources/ /resources/;
-            quit
-          "
+          if git cat-file -e "$BEFORE" 2>/dev/null; then RANGE="$BEFORE $AFTER"; else RANGE="HEAD~1 HEAD"; fi
+          git diff --name-only --diff-filter=ACMR $RANGE -- resources/ > changed.txt
+          if [ ! -s changed.txt ]; then echo "Aucun fichier a deployer"; exit 0; fi
+          echo "Fichiers envoyes :"; cat changed.txt
+          {
+            echo "set sftp:auto-confirm yes"
+            echo "set net:max-retries 3"
+            while IFS= read -r f; do
+              d=$(dirname "$f")
+              echo "mkdir -p -f \"/$d\""
+              echo "put -O \"/$d\" \"$f\""
+            done < changed.txt
+            echo "quit"
+          } > script.lftp
+          lftp -u "$USER,$PASS" -p "$PORT" "sftp://$HOST" -f script.lftp
