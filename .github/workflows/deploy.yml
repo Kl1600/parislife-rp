@@ -15,13 +15,15 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Deployer les fichiers via SFTP
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
-        with:
-          server: ${{ secrets.SFTP_HOST }}
-          username: ${{ secrets.SFTP_USER }}
-          password: ${{ secrets.SFTP_PASSWORD }}
-          port: ${{ secrets.SFTP_PORT }}
-          local_path: './resources/'
-          remote_path: '/resources/'
-          sftp_only: true
+      - name: Install lftp
+        run: sudo apt-get install -y lftp
+
+      - name: Deploy via SFTP (only changed files)
+        run: |
+          lftp -u "${{ secrets.SFTP_USER }},${{ secrets.SFTP_PASSWORD }}" -p ${{ secrets.SFTP_PORT }} sftp://${{ secrets.SFTP_HOST }} -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set mirror:parallel-transfer-count 10;
+            mirror --reverse --only-newer --parallel=10 --verbose ./resources/ /resources/;
+            quit
+          "
