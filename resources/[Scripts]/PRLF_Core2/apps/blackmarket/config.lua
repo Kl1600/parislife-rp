@@ -5,7 +5,7 @@ Ryze.Points = {
     {
         id = "bm_ped_1",
         type = "ped",
-        position = vec4(5194.831055, -5135.014160, 3.348825, 77.60079956054688),
+        position = vec4(5194.3770, -5135.4985, 3.3469, 289.7772),
         showNotification = "Appuyez sur ~INPUT_CONTEXT~ pour ouvrir ~r~le marché noir",
         ped = {
             model = "a_f_m_bodybuild_01",

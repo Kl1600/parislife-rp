@@ -135,23 +135,10 @@ RegisterNuiCallback("territories/drop", function(data, cb)
     cb(true)
 end)
 
+-- ParislifeRP : GPS retiré du menu Revendications (le bouton n'existe plus).
+-- Le callback reste déclaré pour qu'un ancien bouton éventuel ne provoque pas d'erreur,
+-- mais il ne place plus aucun point sur la carte.
 RegisterNuiCallback("territories/waypoint", function(data, cb)
-    local territoryId = data and data.territoryId
-    if not territoryId then
-        cb(false)
-        return
-    end
-
-    for _, p in ipairs(Config.Points or {}) do
-        if p.id == territoryId then
-            SetNewWaypoint(p.coords.x, p.coords.y)
-            IllegalNotify(("📍 GPS activé : ~b~%s"):format(p.name))
-            cb(true)
-            return
-        end
-    end
-
-    IllegalNotify("Erreur: point introuvable.")
     cb(false)
 end)
 

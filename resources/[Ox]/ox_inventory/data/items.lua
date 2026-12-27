@@ -7565,7 +7565,7 @@ return {
 	},
 
 	["lockpick"] = {
-		label = "Lockpick",
+		label = "Kit de crochetage",
 		weight = 100,
 		stack = true,
 	},

@@ -1,4 +1,4 @@
-var inventoryPatch = "nui://@ox_inventory/web/images";
+var inventoryPatch = "nui://ox_inventory/web/images";
 const resourceName = typeof GetParentResourceName === "function" ? GetParentResourceName() : "nv_blackmarket";
 
 window.addEventListener("message", function (data) {
