@@ -2,7 +2,7 @@
 --  PRLF_LogsSetup  (TEMPORAIRE - à supprimer une fois utilisé)
 --
 --  Crée sur le Discord de logs :
---    - la catégorie « logs » (ou utilise celle qui existe),
+--    - dans la catégorie existante « LOGS SERVEUR » (convar prlf_logs_category),
 --    - tous les salons de PRLF_Logs, synchronisés avec la catégorie,
 --    - un webhook « ParisLife Logs » dans chaque salon.
 --  Puis écrit les lignes à coller dans server.cfg dans le fichier
@@ -43,6 +43,22 @@ local function request(token, method, path, body)
     return 429, nil
 end
 
+local CATEGORY_NAME = GetConvar('prlf_logs_category', 'LOGS SERVEUR')
+
+-- compare les noms sans tenir compte des majuscules, emojis, espaces et séparateurs
+local function normalize(name)
+    return (tostring(name or ''):lower():gsub('[^%w]', ''))
+end
+
+local function hasOurWebhook(token, channelId)
+    local st, hooks = request(token, 'GET', '/channels/' .. channelId .. '/webhooks')
+    if st ~= 200 or type(hooks) ~= 'table' then return false end
+    for _, h in ipairs(hooks) do
+        if h.name == WEBHOOK_NAME then return true end
+    end
+    return false
+end
+
 local function same(a, b)
     return tostring(a or ''):lower() == tostring(b or ''):lower()
 end
@@ -80,18 +96,20 @@ RegisterCommand('creerlogs', function(source, args)
                 error('serveur ' .. guild .. ' introuvable pour ce bot (code ' .. tostring(status) .. ') : invite ce bot sur le Discord de logs ou utilise un des ID ci-dessus')
             end
 
-            -- catégorie « logs »
+            -- catégorie cible : nom exact (par défaut « LOGS SERVEUR »), jamais créée automatiquement
+            local wantedCat = normalize(CATEGORY_NAME)
             local category
             for _, c in ipairs(channels) do
-                if c.type == 4 and tostring(c.name):lower():find('logs', 1, true) then category = c break end
+                if c.type == 4 and normalize(c.name) == wantedCat then category = c break end
             end
             if not category then
-                status, category = request(token, 'POST', '/guilds/' .. guild .. '/channels', { name = '📁・logs', type = 4 })
-                if status ~= 201 and status ~= 200 then error('création de la catégorie impossible (code ' .. tostring(status) .. ')') end
-                print('[PRLF_LogsSetup] Catégorie créée : ' .. category.name)
-            else
-                print('[PRLF_LogsSetup] Catégorie trouvée : ' .. category.name)
+                print('[PRLF_LogsSetup] Catégories présentes sur ce serveur :')
+                for _, c in ipairs(channels) do
+                    if c.type == 4 then print('    - ' .. tostring(c.name)) end
+                end
+                error('catégorie « ' .. CATEGORY_NAME .. ' » introuvable')
             end
+            print('[PRLF_LogsSetup] Catégorie utilisée : ' .. category.name)
             local overwrites = category.permission_overwrites or {}
 
             local lines, wantedList = {}, exports.PRLF_Logs:GetChannels()
@@ -101,6 +119,21 @@ RegisterCommand('creerlogs', function(source, args)
                 local chan
                 for _, c in ipairs(channels) do
                     if c.type == 0 and c.parent_id == category.id and same(c.name, want.name) then chan = c break end
+                end
+                if not chan then
+                    -- salon déjà créé par ce bot dans une autre catégorie (repéré par son webhook) : on le déplace
+                    for _, c in ipairs(channels) do
+                        if c.type == 0 and c.parent_id ~= category.id and same(c.name, want.name) and hasOurWebhook(token, c.id) then
+                            local st, moved = request(token, 'PATCH', '/channels/' .. c.id, { parent_id = category.id, lock_permissions = true })
+                            if (st == 200) and moved then
+                                print(('[PRLF_LogsSetup] %s déplacé dans %s'):format(want.name, category.name))
+                                c.parent_id = category.id
+                                chan = c
+                                Wait(700)
+                            end
+                            break
+                        end
+                    end
                 end
                 if not chan then
                     status, chan = request(token, 'POST', '/guilds/' .. guild .. '/channels', {
