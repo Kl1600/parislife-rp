@@ -149,7 +149,7 @@ local menuItems = {}
 table.insert(menuItems, {id = 15, id2 = 15, type = "tshirt", color = 0})
 table.insert(menuItems, {id = 15, id2 = 15, type = "torso", color = 0})
 table.insert(menuItems, {id = 15, id2 = 15, type = "arms", color = 0})
-table.insert(menuItems, {id = 18, id2 = 14, type = "pants", color = 0})
+table.insert(menuItems, {id = 61, id2 = 15, type = "pants", color = 0}) -- ParislifeRP : caleçon (homme 61 / femme 15)
 table.insert(menuItems, {id = 34, id2 = 34, type = "shoes", color = 0})
 table.insert(menuItems, {id = 0, id2 = 0, type = "mask", color = 0})
 table.insert(menuItems, {id = 0, id2 = 0, type = "bproof", color = 0})
@@ -160,6 +160,13 @@ table.insert(menuItems, {id = -1, id2 = -1, type = "watches", color = 0})
 table.insert(menuItems, {id = -1, id2 = -1, type = "bracelets", color = 0})
 table.insert(menuItems, {id = 0, id2 = 0, type = "bags", color = 0})
 table.insert(menuItems, {id = 33, id2 = 0, type = "ears", color = 0})
+
+-- ParislifeRP : enlever le pantalon met le caleçon du bon sexe (texture 0)
+local function RemovePants(selected, dataTenu0)
+    local female = IsPedModel(PlayerPedId(), GetHashKey("mp_f_freemode_01"))
+    TriggerEvent("skinchanger:change", selected.id, tonumber(female and dataTenu0.id2 or dataTenu0.id))
+    TriggerEvent("skinchanger:change", selected.id2, 0)
+end
 
 function GetDataTenu0(type) 
     for k,v in pairs(menuItems) do
@@ -220,6 +227,8 @@ AddEventHandler("ryze_clothing:enleveClothes", function(id, item, tenuesDetected
                     TriggerEvent("skinchanger:change", selected.id, reazeazeza.texture)
                     TriggerEvent("skinchanger:change", selected.id2, reazeazeza.texture2)
                     Wait(100)
+                elseif item.metadata.type == "pants" then
+                    RemovePants(selected, dataTenu0)
                 else
                     TriggerEvent("skinchanger:change", selected.id, tonumber(dataTenu0.id))
                     TriggerEvent("skinchanger:change", selected.id, tonumber(dataTenu0.id2))
@@ -228,7 +237,11 @@ AddEventHandler("ryze_clothing:enleveClothes", function(id, item, tenuesDetected
                 if dataTenu0 then
                     TriggerEvent('skinchanger:getSkin', function(currentSkin)
                         TriggerEvent('animations:playAnimation', "clothingtie", "try_tie_positive_a", {EmoteMoving = true, EmoteDuration = 5000})
-                        TriggerEvent("skinchanger:change", selected.id, tonumber(dataTenu0.id))
+                        if item.metadata.type == "pants" then
+                            RemovePants(selected, dataTenu0)
+                        else
+                            TriggerEvent("skinchanger:change", selected.id, tonumber(dataTenu0.id))
+                        end
                         Wait(100)
                     end)
                 end
@@ -313,8 +326,12 @@ AddEventHandler("ryze_clothing:enleveClothesAll", function(except)
             local dataTenu0 = GetDataTenu0(v.type)
             if dataTenu0 then
                 TriggerEvent('animations:playAnimation', "clothingtie", "try_tie_positive_a", {EmoteMoving = true, EmoteDuration = 5000})
-                TriggerEvent("skinchanger:change", v.id, tonumber(dataTenu0.id))
-                TriggerEvent("skinchanger:change", v.id2, tonumber(dataTenu0.color))
+                if v.type == "pants" then
+                    RemovePants(v, dataTenu0)
+                else
+                    TriggerEvent("skinchanger:change", v.id, tonumber(dataTenu0.id))
+                    TriggerEvent("skinchanger:change", v.id2, tonumber(dataTenu0.color))
+                end
             end
         end
     end

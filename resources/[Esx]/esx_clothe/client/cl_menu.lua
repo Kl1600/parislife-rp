@@ -293,8 +293,18 @@ RegisterNUICallback('getItems', function(data, cb)
 
     local ped = PlayerPedId()
     local items = {}
+    -- ParislifeRP : pour les bas, le caleçon (= sans pantalon) est proposé en premier
+    local naked = nil
+    if data.category == 'pants' then
+        naked = IsPedModel(ped, GetHashKey("mp_f_freemode_01")) and 15 or 61
+        if naked < DrawableCount(cat, ped) then
+            items[1] = { drawable = naked, maxTextures = TextureCount(cat, ped, naked) }
+        else
+            naked = nil
+        end
+    end
     for i = 0, DrawableCount(cat, ped) - 1 do
-        if not IsBlacklisted(t.id, i) then
+        if i ~= naked and not IsBlacklisted(t.id, i) then
             items[#items + 1] = { drawable = i, maxTextures = TextureCount(cat, ped, i) }
         end
     end

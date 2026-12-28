@@ -83,7 +83,7 @@ local Extras = {
 	},
 	["Pants"] = {
 		Drawable = 4,
-		Table = {Standalone = true, Male = 105, Female = 145},
+		Table = {Standalone = true, Male = 61, Female = 15}, -- ParislifeRP : caleçon (avant 105 / 145)
 		Emote = {Dict = "re@construction", Anim = "out_of_breath", Move = 51, Dur = 1300}
 	},
 	["Bagoff"] = {

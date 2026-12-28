@@ -4563,7 +4563,7 @@ local function getClothingResetDefaults(ped)
 		return {
 			[1] = { drawable = 0, texture = 0 },
 			[3] = { drawable = 15, texture = 0 },
-			[4] = { drawable = 16, texture = 0 },
+			[4] = { drawable = 15, texture = 0 }, -- ParislifeRP : culotte (avant 16 = un autre bas)
 			[5] = { drawable = 0, texture = 0 },
 			[6] = { drawable = 0, texture = 0 },
 			[7] = { drawable = 0, texture = 0 },
@@ -4577,7 +4577,7 @@ local function getClothingResetDefaults(ped)
 	return {
 		[1] = { drawable = 0, texture = 0 },
 		[3] = { drawable = 15, texture = 0 },
-		[4] = { drawable = 14, texture = 0 },
+		[4] = { drawable = 61, texture = 0 }, -- ParislifeRP : caleçon (avant 14 = un autre bas)
 		[5] = { drawable = 0, texture = 0 },
 		[6] = { drawable = 34, texture = 0 },
 		[7] = { drawable = 0, texture = 0 },
