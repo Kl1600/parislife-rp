@@ -1,45 +1,55 @@
 -- =====================================================================
---  ParislifeRP : DÉTECTEUR « Favelas » (lecture seule, ne modifie RIEN)
---  Au démarrage du serveur, fouille toutes les tables de la base et
---  affiche dans la console où le mot « favela » est enregistré.
---  À supprimer une fois le résultat récupéré.
+--  ParislifeRP : renommage du gang « Favela » -> « Pantin X »
+--  Ne change QUE le nom affiché (label) du groupe dont l'identifiant
+--  interne est « favela ». L'identifiant reste « favela » : les membres,
+--  grades, coffres et territoires ne bougent pas.
+--  Rien d'autre n'est touché (messages, tenues, logs des joueurs...).
+--  Le script ne fait rien si le nom est déjà « Pantin X ».
+--  À supprimer une fois le résultat vérifié.
 -- =====================================================================
-local TAG = '^3[PRLF_RenamePantin]^0 '
+local JOB_ID    = 'favela'     -- identifiant interne (ne change pas)
+local NEW_LABEL = 'Pantin X'   -- nouveau nom affiché
+local TAG       = '^3[PRLF_RenamePantin]^0 '
+
 local function log(msg, ...) print(TAG .. msg:format(...)) end
 
-local TEXT_TYPES = "('char','varchar','tinytext','text','mediumtext','longtext','json','enum','set')"
+MySQL.ready(function()
+    local total = 0
 
-CreateThread(function()
-    Wait(30000) -- attend la fin du démarrage pour ne pas le ralentir
-    log('Recherche de « favela » dans toute la base...')
-
-    local cols = MySQL.query.await(([[
-        SELECT TABLE_NAME AS t, COLUMN_NAME AS c
-        FROM information_schema.COLUMNS
-        WHERE TABLE_SCHEMA = DATABASE() AND DATA_TYPE IN %s
-        ORDER BY TABLE_NAME, ORDINAL_POSITION
-    ]]):format(TEXT_TYPES)) or {}
-
-    local found = 0
-    for _, col in ipairs(cols) do
-        local ok, rows = pcall(MySQL.query.await, ([[
-            SELECT SUBSTRING(CAST(`%s` AS CHAR), GREATEST(LOCATE('favela', LOWER(CAST(`%s` AS CHAR))) - 60, 1), 160) AS extrait
-            FROM `%s`
-            WHERE LOWER(CAST(`%s` AS CHAR)) LIKE '%%favela%%'
-            LIMIT 5
-        ]]):format(col.c, col.c, col.t, col.c))
-        if ok and rows then
-            for _, r in ipairs(rows) do
-                found = found + 1
-                log('TROUVÉ  table: ^2%s^0  colonne: ^2%s^0  ->  %s', col.t, col.c, tostring(r.extrait):gsub('[\r\n]', ' '))
-            end
+    -- 1) Le groupe (jobs2) et le classement du menu illégal (group_stats)
+    local targets = {
+        { tbl = 'jobs2',       key = 'name'     },
+        { tbl = 'group_stats', key = 'job_name' },
+    }
+    for _, t in ipairs(targets) do
+        local old = MySQL.scalar.await(('SELECT label FROM `%s` WHERE `%s` = ?'):format(t.tbl, t.key), { JOB_ID })
+        if old and old ~= NEW_LABEL then
+            MySQL.update.await(('UPDATE `%s` SET label = ? WHERE `%s` = ?'):format(t.tbl, t.key), { NEW_LABEL, JOB_ID })
+            log('%s : "%s" -> "%s"', t.tbl, old, NEW_LABEL)
+            total = total + 1
         end
-        Wait(0)
     end
 
-    if found == 0 then
-        log('Aucune trace de « favela » dans la base de données.')
+    -- 2) Les données du gang (skGangBuilder) : uniquement le champ "label"
+    local row = MySQL.single.await('SELECT ID, data FROM skGangBuilder WHERE name = ?', { JOB_ID })
+    if row and row.data then
+        local ok, data = pcall(json.decode, row.data)
+        if ok and type(data) == 'table' then
+            if data.label ~= NEW_LABEL then
+                local old = tostring(data.label)
+                data.label = NEW_LABEL
+                MySQL.update.await('UPDATE skGangBuilder SET data = ? WHERE ID = ?', { json.encode(data), row.ID })
+                log('skGangBuilder : "%s" -> "%s"', old, NEW_LABEL)
+                total = total + 1
+            end
+        else
+            log('^1skGangBuilder : données illisibles, rien modifié^0')
+        end
+    end
+
+    if total > 0 then
+        log('^2%d changement(s) fait(s). Redémarre le serveur maintenant pour que « %s » s\'affiche partout.^0', total, NEW_LABEL)
     else
-        log('Fin de la recherche : %d résultat(s). Rien n\'a été modifié.', found)
+        log('Rien à faire : le nom est déjà « %s ». Ce script peut être supprimé.', NEW_LABEL)
     end
 end)
