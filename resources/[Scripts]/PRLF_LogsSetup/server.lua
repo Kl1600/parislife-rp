@@ -64,7 +64,20 @@ RegisterCommand('creerlogs', function(source, args)
             if status == 403 or status == 401 then
                 error("le bot n'a pas accès à ce serveur Discord (invite-le avec les permissions Gérer les salons + Gérer les webhooks)")
             elseif status ~= 200 or type(channels) ~= 'table' then
-                error('lecture des salons impossible (code ' .. tostring(status) .. ')')
+                -- diagnostic : quel bot, et sur quels serveurs il est
+                local st1, me = request(token, 'GET', '/users/@me')
+                if st1 ~= 200 or not me then
+                    error('token du bot refusé par Discord (code ' .. tostring(st1) .. ') : vérifie prlf_discord_bot_token')
+                end
+                print(('[PRLF_LogsSetup] Bot utilisé : %s (ID %s)'):format(tostring(me.username), tostring(me.id)))
+                local st2, guilds = request(token, 'GET', '/users/@me/guilds')
+                if st2 == 200 and type(guilds) == 'table' then
+                    print('[PRLF_LogsSetup] Serveurs Discord où ce bot est présent :')
+                    for _, g in ipairs(guilds) do
+                        print(('    - %s  ->  ID %s'):format(tostring(g.name), tostring(g.id)))
+                    end
+                end
+                error('serveur ' .. guild .. ' introuvable pour ce bot (code ' .. tostring(status) .. ') : invite ce bot sur le Discord de logs ou utilise un des ID ci-dessus')
             end
 
             -- catégorie « logs »
