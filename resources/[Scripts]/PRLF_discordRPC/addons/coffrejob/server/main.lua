@@ -2,6 +2,7 @@ Core.RegisterAddon("coffrejob", "server")
 local registeredStashes = {}
 local coffresById = {}
 local cachedCoffres
+local DbCoffres = {} -- ParislifeRP : coffres créés en jeu (/coffres), chargés depuis prlf_coffres
 
 local function normalizeCoords(coords)
     if type(coords) == 'vector3' then
@@ -58,6 +59,22 @@ local function buildCoffres()
                 print(('[PL-CoffreJob] Coffre "%s" has no job configured; players will not be able to access it.'):format(normalized.id))
             end
         end
+    end
+
+    -- ParislifeRP : coffres créés en jeu par le staff
+    for _, c in ipairs(DbCoffres) do
+        local minGrade = tonumber(c.min_grade) or 0
+        coffres[#coffres + 1] = {
+            id = c.id,
+            label = c.label,
+            job = c.job,
+            grades = { min = minGrade },
+            minGrade = minGrade,
+            coords = vector3(c.x + 0.0, c.y + 0.0, c.z + 0.0),
+            radius = 2.0,
+            slots = 50,
+            weight = 500000,
+        }
     end
 
     for index, coffre in ipairs(coffres) do
@@ -227,6 +244,10 @@ local function getPlayerJob(source)
 end
 
 local function isGradeAllowed(jobData, coffre)
+    -- ParislifeRP : coffres créés en jeu = grade minimum
+    if coffre.minGrade then
+        return (tonumber(jobData.grade) or 0) >= coffre.minGrade
+    end
     local lookup = coffre._gradeLookup
     if not lookup then
         return true
@@ -308,3 +329,117 @@ RegisterNetEvent('ryze_coffrejob:server:openCoffre', function(coffreId)
     end
 end)
 
+-- =====================================================================
+--  ParislifeRP : coffres d'entreprise créés en jeu par le staff (/coffres)
+--  Enregistrés dans la table SQL prlf_coffres. Les coffres de la config
+--  (CoffresJob) ne changent pas.
+-- =====================================================================
+local STAFF_GROUPS = { admin = true, superadmin = true, owner = true }
+
+local function isStaff(src)
+    local xPlayer = ESX.GetPlayerFromId(src)
+    local group = xPlayer and xPlayer.getGroup and xPlayer.getGroup()
+    return group ~= nil and STAFF_GROUPS[group] == true
+end
+
+local function reloadCoffres()
+    cachedCoffres = nil
+    buildCoffres()
+    registerCoffres()
+end
+
+local function playerCoords(src)
+    local ped = GetPlayerPed(src)
+    if not ped or ped == 0 then return nil end
+    return GetEntityCoords(ped)
+end
+
+local function findDbCoffre(id)
+    for i, c in ipairs(DbCoffres) do
+        if c.id == id then return c, i end
+    end
+end
+
+CreateThread(function()
+    MySQL.query.await([[
+        CREATE TABLE IF NOT EXISTS `prlf_coffres` (
+            `id`         VARCHAR(64) NOT NULL,
+            `label`      VARCHAR(64) NOT NULL,
+            `job`        VARCHAR(50) NOT NULL,
+            `min_grade`  INT         NOT NULL DEFAULT 0,
+            `x`          DOUBLE      NOT NULL,
+            `y`          DOUBLE      NOT NULL,
+            `z`          DOUBLE      NOT NULL,
+            `created_by` VARCHAR(80) NULL,
+            `created_at` TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (`id`)
+        )
+    ]])
+    DbCoffres = MySQL.query.await('SELECT id, label, job, min_grade, x, y, z FROM prlf_coffres') or {}
+    reloadCoffres()
+    print(('[PL-Coffres] %d coffre(s) d\'entreprise créé(s) en jeu chargé(s).'):format(#DbCoffres))
+end)
+
+-- liste des entreprises (jobs + grades) et des coffres créés en jeu
+lib.callback.register('prlf_coffres:data', function(src)
+    if not isStaff(src) then return false end
+    local jobs = MySQL.query.await('SELECT name, label FROM jobs ORDER BY label') or {}
+    local grades = MySQL.query.await('SELECT job_name, grade, label FROM job_grades ORDER BY job_name, grade') or {}
+    local byJob = {}
+    for _, j in ipairs(jobs) do
+        j.grades = {}
+        byJob[j.name] = j
+    end
+    for _, g in ipairs(grades) do
+        local j = byJob[g.job_name]
+        if j then j.grades[#j.grades + 1] = { grade = g.grade, label = g.label } end
+    end
+    return { jobs = jobs, coffres = DbCoffres }
+end)
+
+lib.callback.register('prlf_coffres:create', function(src, job, label, minGrade)
+    if not isStaff(src) then return false, "Réservé au staff." end
+    label = tostring(label or ''):gsub('^%s+', ''):gsub('%s+$', '')
+    minGrade = tonumber(minGrade) or 0
+    if #label < 2 or #label > 40 then return false, "Le nom doit faire entre 2 et 40 caractères." end
+    if type(job) ~= 'string' or not MySQL.scalar.await('SELECT 1 FROM jobs WHERE name = ?', { job }) then
+        return false, "Entreprise introuvable."
+    end
+    local coords = playerCoords(src)
+    if not coords then return false, "Position introuvable." end
+
+    local id = ('prlfcoffre_%s_%d%03d'):format(job, os.time(), math.random(0, 999))
+    local xPlayer = ESX.GetPlayerFromId(src)
+    MySQL.insert.await('INSERT INTO prlf_coffres (id, label, job, min_grade, x, y, z, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        { id, label, job, minGrade, coords.x, coords.y, coords.z, xPlayer and xPlayer.identifier or nil })
+    DbCoffres[#DbCoffres + 1] = { id = id, label = label, job = job, min_grade = minGrade, x = coords.x, y = coords.y, z = coords.z }
+    reloadCoffres()
+    print(('[PL-Coffres] %s a créé le coffre "%s" (%s, grade min %d)'):format(GetPlayerName(src), label, job, minGrade))
+    return true
+end)
+
+lib.callback.register('prlf_coffres:move', function(src, id)
+    if not isStaff(src) then return false, "Réservé au staff." end
+    local c = findDbCoffre(id)
+    if not c then return false, "Coffre introuvable." end
+    local coords = playerCoords(src)
+    if not coords then return false, "Position introuvable." end
+    MySQL.update.await('UPDATE prlf_coffres SET x = ?, y = ?, z = ? WHERE id = ?', { coords.x, coords.y, coords.z, id })
+    c.x, c.y, c.z = coords.x, coords.y, coords.z
+    registeredStashes[id] = nil -- on ré-enregistre le coffre avec sa nouvelle position
+    reloadCoffres()
+    print(('[PL-Coffres] %s a déplacé le coffre "%s" (%s)'):format(GetPlayerName(src), c.label, c.job))
+    return true
+end)
+
+lib.callback.register('prlf_coffres:delete', function(src, id)
+    if not isStaff(src) then return false, "Réservé au staff." end
+    local c, index = findDbCoffre(id)
+    if not c then return false, "Coffre introuvable." end
+    -- le contenu reste enregistré dans ox_inventory (rien n'est effacé)
+    MySQL.update.await('DELETE FROM prlf_coffres WHERE id = ?', { id })
+    table.remove(DbCoffres, index)
+    reloadCoffres()
+    print(('[PL-Coffres] %s a supprimé le coffre "%s" (%s)'):format(GetPlayerName(src), c.label, c.job))
+    return true
+end)
