@@ -23,8 +23,6 @@ local THEMES_ORDER = {
     { key = 'wype',                name = '👷・wype-detecter',            label = 'Wype',                 color = 0x9B59B6, icon = '👷' },
     { key = 'snap',                name = '❗・snap',                     label = 'Captures staff',       color = 0x9B59B6, icon = '📸' },
     { key = 'taze',                name = '🤴・taze',                     label = 'Taze',                 color = 0x9B59B6, icon = '🤴' },
-    { key = 'staffvocal',          name = '🌀・staffvocal',               label = 'Staff vocal',          color = 0x9B59B6, icon = '🌀' },
-    { key = 'ticket_log',          name = '✍️・ticket-log',               label = 'Tickets',              color = 0x9B59B6, icon = '✍️' },
     { key = 'revive_log',          name = '🔰・revive-log',               label = 'Revive',               color = 0x2ECC71, icon = '💉' },
     { key = 'mort_log',            name = '🔰・mort-log',                 label = 'Morts',                color = 0xE74C3C, icon = '💀' },
     { key = 'combat_log',          name = '🔰・combat-log',               label = 'Combats',              color = 0xE67E22, icon = '⚔️' },
