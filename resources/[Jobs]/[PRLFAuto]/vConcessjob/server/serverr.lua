@@ -97,9 +97,11 @@ AddEventHandler("ryze:askAPlayerVehicule", function(price, nom, model, playerId)
         return ConcessNotifyPlayer(_src, "Le client n'est plus en ligne.")
     end
 
-    --[[     if _src == playerId then
-        return ConcessNotifyPlayer(_src, "Vous ne pouvez pas vous vendre un véhicule à vous-même.")
-    end ]]
+    -- ParislifeRP : un employé ne peut pas se vendre un véhicule à lui-même
+    -- (la vente doit être faite par un collègue ou le patron)
+    if tonumber(_src) == tonumber(playerId) then
+        return ConcessNotifyPlayer(_src, "Vous ne pouvez pas vous vendre un véhicule à vous-même. Demandez à un collègue.")
+    end
 
     MySQL.Async.fetchAll('SELECT name, price FROM vehicles WHERE model = @model', {
         ['@model'] = model
