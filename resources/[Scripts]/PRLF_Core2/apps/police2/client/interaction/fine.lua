@@ -1,5 +1,5 @@
 local _ENV = PRLF2_Env('police2') -- PRLF_Core2 : environnement isolé (PRLF_Police2)
-if not Config.Interactions.enable or not Config.Interactions.fines then return end
+if not Config.Interactions.enable or not Config.Interactions.fines then PRLF2_Done('police2') return end
 
 local GetPlayerServerId            = GetPlayerServerId
 local NetworkGetPlayerIndexFromPed = NetworkGetPlayerIndexFromPed

@@ -142,7 +142,10 @@ Citizen.CreateThread(function()
 		Citizen.Wait(0)
 	end
 
-	for k, v in pairs(exports.ryze_chest:getChestCoord()) do
+	-- ryze_chest ne fournit plus getChestCoord : on ne plante plus si l'export est absent
+	local okChests, chests = pcall(function() return exports.ryze_chest:getChestCoord() end)
+	if not okChests or type(chests) ~= 'table' then return end
+	for k, v in pairs(chests) do
 		if v.owner then
 			if v.owner == ESX.GetPlayerData().identifier then
 				setPropsAlreadySpawner("~r~VIP 🌟", "prop_ld_int_safe_01", 1)
