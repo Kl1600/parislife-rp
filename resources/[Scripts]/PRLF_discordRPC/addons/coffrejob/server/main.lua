@@ -341,10 +341,17 @@ local function isStaff(src)
     local xPlayer = ESX.GetPlayerFromId(src)
     local group = xPlayer and xPlayer.getGroup and xPlayer.getGroup()
     if group ~= nil and STAFF_GROUPS[group] == true then return true end
+    local wolfGroup
     if GetResourceState('wolf-admin') == 'started' then
-        local ok, wolfGroup = pcall(function() return exports['wolf-admin']:GetStaffGroup(src) end)
-        if ok and wolfGroup and WOLF_GROUPS[wolfGroup] then return true end
+        local ok, g = pcall(function() return exports['wolf-admin']:GetStaffGroup(src) end)
+        wolfGroup = ok and g or nil
+        if wolfGroup and WOLF_GROUPS[wolfGroup] then return true end
+        -- tout staff qui a accès à « Gestion métier » dans le menu staff peut gérer les coffres
+        local ok2, can = pcall(function() return exports['wolf-admin']:HasStaffPermission(src, 'open.gestion.metier') end)
+        if ok2 and can then return true end
     end
+    print(('[PL-Coffres] Accès refusé à %s (groupe ESX : %s, grade staff : %s)'):format(
+        GetPlayerName(src) or src, tostring(group), tostring(wolfGroup)))
     return false
 end
 

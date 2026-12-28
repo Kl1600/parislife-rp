@@ -21,6 +21,15 @@ exports('GetStaffGroup', function(src)
     return ok and data and data.group or nil
 end)
 
+-- ParislifeRP : le joueur a-t-il cette permission du menu staff ? (ex. 'open.gestion.metier')
+exports('HasStaffPermission', function(src, permission)
+    if not Splayer or not Splayer.get or not Sperm or not Sperm.get then return false end
+    local ok, data = pcall(Splayer.get, Splayer, src)
+    if not ok or not data or not data.group then return false end
+    local rank = Sperm:get(data.group)
+    return rank ~= nil and type(rank.permission) == 'table' and rank.permission[permission] == true
+end)
+
 local function Notify(src, msg)
     TriggerClientEvent('WolfAdmin:notify', src, msg)
 end
