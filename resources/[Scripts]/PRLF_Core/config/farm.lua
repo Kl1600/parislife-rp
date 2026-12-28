@@ -214,11 +214,11 @@ Config.Jobs = {
         Blips = {
             Position   = vector3(5329.070312, -5263.334473, 32.744652),
             Sprite     = 369,
-            Scale      = 0.6,
-            Color      = 0,
+            Scale      = 0.9,   -- ParislifeRP : plus gros (avant 0.6)
+            Color      = 2,     -- ParislifeRP : vert (avant blanc)
             Name       = "Tabac",
             Display    = 4,
-            ShortRange = true
+            ShortRange = false  -- ParislifeRP : visible de partout sur la carte
         },
 
         Announce = {
