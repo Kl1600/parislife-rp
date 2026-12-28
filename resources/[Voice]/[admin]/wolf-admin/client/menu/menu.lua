@@ -1798,20 +1798,36 @@ function RunStaffMenu()
                         }, menu_gestion_veh_troll)
                     RageUI.Button(Lang['spawn_vehicle'], nil, { RightLabel = "→→" }, Cperm:can("veh.spawn"), {
                         onSelected = function()
-                            model = KeyboardInput(Lang['spawn_KeyboardInput_vehicle'], "", 100)
-                            if IsModelInCdimage(model) and IsModelAVehicle(model) then
-                                RequestModel(model)
-                                while not HasModelLoaded(model) do
-                                    Citizen.Wait(0)
-                                end
-                                local veh = CreateVehicle(model, GetEntityCoords(PlayerPedId()),
-                                    GetEntityHeading(PlayerPedId()), true, false)
-                                SetPedIntoVehicle(PlayerPedId(), veh, -1)
-                                SetEntityAsMissionEntity(veh, true, true)
-                                SetModelAsNoLongerNeeded(model)
-                            else
-                                ShowNotification(Lang['spawn_error_vehicle'])
+                            -- ParislifeRP : nom nettoyé, chargement limité à 10 s (avant : attente infinie
+                            -- qui figeait le menu) et spawn réseau via ESX comme le reste du menu
+                            local input = KeyboardInput(Lang['spawn_KeyboardInput_vehicle'], "", 100)
+                            if not input then return end
+                            input = tostring(input):gsub('^%s+', ''):gsub('%s+$', '')
+                            local hash = GetHashKey(input)
+                            if input == '' or not IsModelInCdimage(hash) or not IsModelAVehicle(hash) then
+                                ShowNotification(Lang['spawn_error_vehicle'] .. " : ~w~" .. input)
+                                return
                             end
+                            RequestModel(hash)
+                            local timeout = GetGameTimer() + 10000
+                            while not HasModelLoaded(hash) and GetGameTimer() < timeout do
+                                Citizen.Wait(10)
+                            end
+                            if not HasModelLoaded(hash) then
+                                ShowNotification("~r~Chargement du modèle trop long : ~w~" .. input)
+                                return
+                            end
+                            local ped = PlayerPedId()
+                            ESX.Game.SpawnVehicle(hash, GetEntityCoords(ped), GetEntityHeading(ped), function(veh)
+                                if veh and DoesEntityExist(veh) then
+                                    SetPedIntoVehicle(ped, veh, -1)
+                                    SetEntityAsMissionEntity(veh, true, true)
+                                    ShowNotification("~g~Véhicule spawné : ~w~" .. input)
+                                else
+                                    ShowNotification("~r~Le véhicule n'a pas pu être créé : ~w~" .. input)
+                                end
+                                SetModelAsNoLongerNeeded(hash)
+                            end)
                         end
                     })
                     RageUI.Button(Lang['vehicle_custom_menu_button'], nil, { RightLabel = "→→" }, Cperm:can("veh.custom"),
