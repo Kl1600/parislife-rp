@@ -515,6 +515,22 @@ local heritage = {
     currentOption = "faces"
 }
 
+-- ParislifeRP : dans l'interface, chaque liste (Pères / Mères) commence à 0, mais dans GTA
+-- les visages d'hommes sont les numéros 0 à 20 + 42, 43, 44 et ceux de femmes 21 à 41 + 45.
+-- Sans conversion, choisir une « mère » donnait un visage d'homme.
+local PRLF_FATHER_IDS = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 42, 43, 44 }
+local PRLF_MOTHER_IDS = { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 45 }
+function PRLF_FatherId(i) i = tonumber(i) or 0; return PRLF_FATHER_IDS[i + 1] or i end
+function PRLF_MotherId(i) i = tonumber(i) or 0; return PRLF_MOTHER_IDS[i + 1] or i end
+
+-- remet l'hérédité choisie (au lieu de « parent 0 », qui transformait le visage en visage d'homme)
+function PRLF_HeadBlend(ped)
+    SetPedHeadBlendData(ped,
+        PRLF_FatherId(heritage.faces.fatherIndex), PRLF_MotherId(heritage.faces.motherIndex), 0,
+        PRLF_FatherId(heritage.skin.fatherIndex), PRLF_MotherId(heritage.skin.motherIndex), 0,
+        heritage.faces.sliderValue / 100, heritage.skin.sliderValue / 100, 0.0, true)
+end
+
 local lastAppliedFaces = nil
 local lastAppliedSkin = nil
 local playerPed = nil
@@ -589,11 +605,11 @@ function ApplyHeritageToPed()
             if GetEntityModel(ped) == GetHashKey("mp_m_freemode_01") or GetEntityModel(ped) == GetHashKey("mp_f_freemode_01") then
                 SetPedHeadBlendData(
                     ped,
-                    heritage.faces.fatherIndex,
-                    heritage.faces.motherIndex,
+                    PRLF_FatherId(heritage.faces.fatherIndex),
+                    PRLF_MotherId(heritage.faces.motherIndex),
                     0,
-                    heritage.skin.fatherIndex,
-                    heritage.skin.motherIndex,
+                    PRLF_FatherId(heritage.skin.fatherIndex),
+                    PRLF_MotherId(heritage.skin.motherIndex),
                     0,
                     faceMixValue,
                     skinMixValue,
@@ -652,11 +668,11 @@ function ApplyEyeDataToPed()
     if DoesEntityExist(ped) then
         SetPedHeadBlendData(
             ped,
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -712,11 +728,11 @@ function ApplyNoseDataToPed()
     if DoesEntityExist(ped) then
         SetPedHeadBlendData(
             ped,
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -789,11 +805,11 @@ function ApplyCheekDataToPed()
     if DoesEntityExist(ped) then
         SetPedHeadBlendData(
             ped,
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -841,7 +857,7 @@ local mouthData = {
 function ApplyMouthDataToPed()
     local ped = PlayerPedId()
     if DoesEntityExist(ped) then
-        SetPedHeadBlendData(ped, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, true)
+        PRLF_HeadBlend(ped)
 
         Citizen.InvokeNative(0x71A5C1DBA060049E, ped, 12, mouthData.lipThickness / 100)
         Citizen.InvokeNative(0x71A5C1DBA060049E, ped, 13, mouthData.lipWidth / 100)
@@ -892,7 +908,7 @@ local chinData = {
 function ApplyChinDataToPed()
     local ped = PlayerPedId()
     if DoesEntityExist(ped) then
-        SetPedHeadBlendData(ped, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, true)
+        PRLF_HeadBlend(ped)
 
         Citizen.InvokeNative(0x71A5C1DBA060049E, ped, 15, chinData.chinLength / 100)
         Citizen.InvokeNative(0x71A5C1DBA060049E, ped, 16, chinData.chinWidth / 100)
@@ -945,7 +961,7 @@ local neckData = {
 function ApplyNeckDataToPed()
     local ped = PlayerPedId()
     if DoesEntityExist(ped) then
-        SetPedHeadBlendData(ped, 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, true)
+        PRLF_HeadBlend(ped)
         Citizen.InvokeNative(0x71A5C1DBA060049E, ped, 19, neckData.neckThickness / 100)
     end
 end
@@ -995,11 +1011,11 @@ local opacityData = {
 RegisterNUICallback("updateBeardData", function(data, cb)
     SetPedHeadBlendData(
         PlayerPedId(),
-        heritage.faces.fatherIndex,
-        heritage.faces.motherIndex,
+        PRLF_FatherId(heritage.faces.fatherIndex),
+        PRLF_MotherId(heritage.faces.motherIndex),
         0,
-        heritage.skin.fatherIndex,
-        heritage.skin.motherIndex,
+        PRLF_FatherId(heritage.skin.fatherIndex),
+        PRLF_MotherId(heritage.skin.motherIndex),
         0,
         heritage.faces.sliderValue / 100,
         heritage.skin.sliderValue / 100,
@@ -1047,11 +1063,11 @@ RegisterNUICallback("updateEyeData", function(data, cb)
     if data.eyeBrowsColor then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1080,11 +1096,11 @@ RegisterNUICallback("updatePilosite", function(data, cb)
     if data.pilosite then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1103,11 +1119,11 @@ RegisterNUICallback("updatePilosite", function(data, cb)
     if data.pilositeOpacity then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1127,11 +1143,11 @@ RegisterNUICallback("updatePilosite", function(data, cb)
     if data.pilositeColorIndex then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1150,11 +1166,11 @@ RegisterNUICallback("updatePilosite", function(data, cb)
     if data.imperfection then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1173,11 +1189,11 @@ RegisterNUICallback("updatePilosite", function(data, cb)
     if data.imperfectionOpacity then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1202,11 +1218,11 @@ RegisterNuiCallback("updateMaquillage", function(data, cb)
     if data.rougealevre then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1225,11 +1241,11 @@ RegisterNuiCallback("updateMaquillage", function(data, cb)
     if data.rougealevreOpacity then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1249,11 +1265,11 @@ RegisterNuiCallback("updateMaquillage", function(data, cb)
     if data.rougealevreColorPrimary then
         SetPedHeadBlendData(
             PlayerPedId(),
-            heritage.faces.fatherIndex,
-            heritage.faces.motherIndex,
+            PRLF_FatherId(heritage.faces.fatherIndex),
+            PRLF_MotherId(heritage.faces.motherIndex),
             0,
-            heritage.skin.fatherIndex,
-            heritage.skin.motherIndex,
+            PRLF_FatherId(heritage.skin.fatherIndex),
+            PRLF_MotherId(heritage.skin.motherIndex),
             0,
             heritage.faces.sliderValue / 100,
             heritage.skin.sliderValue / 100,
@@ -1280,10 +1296,10 @@ RegisterNuiCallback("ValidateCharacter", function(data, cb)
     local model            = GetEntityModel(playerPed)
     skin.sex               = (model == GetHashKey("mp_m_freemode_01")) and 0 or 1
 
-    skin.mom_skin          = heritage.skin.motherIndex or 0
-    skin.dad_skin          = heritage.skin.fatherIndex or 0
-    skin.mom_face          = heritage.faces.motherIndex or 0
-    skin.dad_face          = heritage.faces.fatherIndex or 0
+    skin.mom_skin          = PRLF_MotherId(heritage.skin.motherIndex)
+    skin.dad_skin          = PRLF_FatherId(heritage.skin.fatherIndex)
+    skin.mom_face          = PRLF_MotherId(heritage.faces.motherIndex)
+    skin.dad_face          = PRLF_FatherId(heritage.faces.fatherIndex)
     skin.face_md_weight    = heritage.faces.sliderValue or 0.0
     skin.skin_md_weight    = heritage.skin.sliderValue or 0.0
 

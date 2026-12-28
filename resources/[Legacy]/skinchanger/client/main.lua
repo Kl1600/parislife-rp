@@ -278,13 +278,42 @@ function ApplySkin(skin, clothes)
 		end
 	end
 
-	SetPedHeadBlendData			(playerPed, Character['mom'], Character['dad'], nil, Character['mom'], Character['dad'], nil, Character['face'], Character['skin'], nil, true)
+	-- ParislifeRP : personnages faits avec PRLF_creator (clés dad_face / mom_face, nez en -100..100).
+	-- Avant, ces valeurs étaient appliquées telles quelles : nez énorme, visage d'homme...
+	local function prlfFeat(v)
+		v = tonumber(v)
+		if not v then return nil end
+		if v > 1.0 or v < -1.0 then v = v / 100 end
+		if v > 1.0 then v = 1.0 elseif v < -1.0 then v = -1.0 end
+		return v + 0.0
+	end
+	local function prlfMix(v)
+		v = tonumber(v) or 50
+		if v > 1.0 then v = v / 100 end
+		if v < 0.0 then v = 0.0 elseif v > 1.0 then v = 1.0 end
+		return v + 0.0
+	end
+
+	if Character['dad_face'] ~= nil and Character['mom_face'] ~= nil then
+		SetPedHeadBlendData(playerPed,
+			tonumber(Character['dad_face']) or 0, tonumber(Character['mom_face']) or 0, 0,
+			tonumber(Character['dad_skin']) or 0, tonumber(Character['mom_skin']) or 0, 0,
+			prlfMix(Character['face_md_weight']), prlfMix(Character['skin_md_weight']), 0.0, true)
+	else
+		SetPedHeadBlendData			(playerPed, Character['mom'], Character['dad'], nil, Character['mom'], Character['dad'], nil, Character['face'], Character['skin'], nil, true)
+	end
 
 	local Face = {[0] = 'nose_1', [1] = 'nose_2', [2] = 'nose_3', [3] = 'nose_4', [4] = 'nose_5', [5] = 'nose_6', [6] = 'eyebrows_5', [7] = 'eyebrows_6', [8] = 'cheeks_2', [9] = 'cheeks_1', [10] = 'cheeks_3', [11] = 'eye_open', [12] = 'lips_thick', [13] = 'jaw_1', [14] = 'jaw_2', [15] = 'chin_height', [16] = 'chin_lenght', [17] = 'chin_width', [18] = 'chin_hole', [19] = 'neck_thick'}
+	-- noms enregistrés par PRLF_creator pour chaque trait du visage
+	local CreatorFace = {[0] = 'nose_1', [1] = 'nose_4', [2] = 'nose_2', [3] = 'nose_3', [4] = 'nose_5', [5] = 'nose_6', [6] = 'eyebrows_5', [7] = 'eyebrows_6', [8] = 'cheeks_1', [9] = 'cheeks_2', [10] = 'cheeks_3', [11] = 'eye_squint', [12] = 'lip_thickness', [13] = 'jaw_1', [14] = 'jaw_2', [15] = 'chin_1', [16] = 'chin_2', [17] = 'chin_3', [18] = 'chin_4', [19] = 'neck_thickness'}
+	local useCreator = Character['lip_thickness'] ~= nil or Character['chin_1'] ~= nil
 
-	for k,v in pairs(Face) do
-		if Character[v] then
-			SetPedFaceFeature(GetPlayerPed(-1), k, Character[v])
+	for k = 0, 19 do
+		local v = useCreator and Character[CreatorFace[k]] or nil
+		if v == nil then v = Character[Face[k]] end
+		v = prlfFeat(v)
+		if v then
+			SetPedFaceFeature(playerPed, k, v)
 		end
 	end
 
@@ -425,7 +454,7 @@ AddEventHandler('skinchanger:loadSkin', function(skin, cb)
 
 	LastSex = skin['sex']
 	
-  Citizen.CreateThread(function()
+  if characterModel then Citizen.CreateThread(function()
 
     while not HasModelLoaded(characterModel) do
       RequestModel(characterModel)
@@ -440,7 +469,7 @@ AddEventHandler('skinchanger:loadSkin', function(skin, cb)
     SetModelAsNoLongerNeeded(characterModel)
     TriggerEvent('skinchanger:modelLoaded')
 
-  end)
+  end) end
 end)
 
 RegisterNetEvent('skinchanger:loadClothes')
@@ -467,7 +496,7 @@ AddEventHandler('skinchanger:loadClothes', function(playerSkin, clothesSkin)
 
 	LastSex = playerSkin['sex']
 	
-  Citizen.CreateThread(function()
+  if characterModel then Citizen.CreateThread(function()
 
     while not HasModelLoaded(characterModel) do
       RequestModel(characterModel)
@@ -482,6 +511,6 @@ AddEventHandler('skinchanger:loadClothes', function(playerSkin, clothesSkin)
     SetModelAsNoLongerNeeded(characterModel)
     TriggerEvent('skinchanger:modelLoaded')
 
-  end)
+  end) end
 
 end)
