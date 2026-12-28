@@ -37,8 +37,8 @@ CreateThread(function()
 
     Discord.sendLog(
         LTD.Webhooks.registerRobbery,
-        'LTD ChargÃ©',
-        ('**LTD a Ã©tÃ© chargÃ© avec succÃ¨s** %s coordonnÃ©es de magasins chargÃ©es.'):format(#allShopCoords),
+        'LTD Chargé',
+        ('**LTD a été chargé avec succès** %s coordonnées de magasins chargées.'):format(#allShopCoords),
         15158332
     )
 end)
@@ -69,13 +69,13 @@ lib.callback.register('braquage_superette:registerSuccessful', function(src, ver
 
     local activeRobbery = activeRobberies[src]
     if not activeRobbery then
-        Debug:warn(('LTD: %s (ID: %s) a tentÃ© de rÃ©cupÃ©rer une rÃ©compense sans avoir commencÃ© le braquage.'):format(playerName, tostring(src)))
+        Debug:warn(('LTD: %s (ID: %s) a tenté de récupérer une récompense sans avoir commencé le braquage.'):format(playerName, tostring(src)))
         return false
     end
 
     local timeElapsed = os.time() - activeRobbery.startTime
     if timeElapsed < 35 then
-        Debug:error(('LTD: %s (ID: %s) a terminÃ© le braquage trop vite (%d sec).'):format(playerName, tostring(src), timeElapsed))
+        Debug:error(('LTD: %s (ID: %s) a terminé le braquage trop vite (%d sec).'):format(playerName, tostring(src), timeElapsed))
         activeRobberies[src] = nil
         return false
     end
@@ -89,17 +89,17 @@ lib.callback.register('braquage_superette:registerSuccessful', function(src, ver
     end
 
     if verifyReward ~= true then
-        Debug:warn(('LTD: %s (ID: %s) a tentÃ© de rÃ©cupÃ©rer une rÃ©compense sans vÃ©rification.'):format(playerName, tostring(src)))
+        Debug:warn(('LTD: %s (ID: %s) a tenté de récupérer une récompense sans vérification.'):format(playerName, tostring(src)))
         return false
     end
 
     if not checkPlayerDistance(src) then
-        Debug:error(('LTD: %s (ID: %s) hors portÃ©e â€” tentative de triche.'):format(playerName, tostring(src)))
+        Debug:error(('LTD: %s (ID: %s) hors portée — tentative de triche.'):format(playerName, tostring(src)))
 
         Discord.sendLog(
             LTD.Webhooks.registerRobbery,
             'TENTATIVE DE TRICHE',
-            ('**Joueur:** %s\n**ID:** %s\n**DÃ©tection:** Hors portÃ©e des superettes'):format(playerName, tostring(src)),
+            ('**Joueur:** %s\n**ID:** %s\n**Détection:** Hors portée des superettes'):format(playerName, tostring(src)),
             15158332
         )
 
@@ -151,7 +151,7 @@ AddEventHandler('braquage_superette:notifyPolice', function()
     local coords = GetEntityCoords(ped)
 
     if not checkPlayerDistance(src) then
-        Debug:error(('LTD: %s a dÃ©clenchÃ© l\'alerte hors zone.'):format(tostring(src)))
+        Debug:error(('LTD: %s a déclenché l\'alerte hors zone.'):format(tostring(src)))
         return
     end
 
@@ -190,7 +190,7 @@ ESX.RegisterServerCallback('ryze_ltd:getCooldown', function(source, cb, storeId)
     if storeId then
         for k, v in pairs(activeRobberies) do
             if v.storeId == storeId then
-                TriggerClientEvent('prlf_discordrpc:notify', player.source, "~r~Quelqu'un est dÃ©jÃ  en train de braquer cette superette.")
+                TriggerClientEvent('prlf_discordrpc:notify', player.source, "~r~Quelqu'un est déjà en train de braquer cette superette.")
                 cb(true)
                 return
             end

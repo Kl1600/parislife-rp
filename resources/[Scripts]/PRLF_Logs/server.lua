@@ -13,19 +13,27 @@
 
 -- salons du Discord de logs : nom technique = libellé + couleur par défaut
 local THEMES = {
-    connexions = { label = 'Connexions',    color = 0x3498DB },
-    staff      = { label = 'Staff',         color = 0x9B59B6 },
-    jobs       = { label = 'Entreprises',   color = 0x2ECC71 },
-    boutique   = { label = 'Boutique',      color = 0xF1C40F },
-    inventaire = { label = 'Inventaire',    color = 0x95A5A6 },
-    police     = { label = 'Police',        color = 0x2E86DE },
-    ems        = { label = 'EMS / Pompiers', color = 0xE74C3C },
-    illegal    = { label = 'Illégal',       color = 0x8E44AD },
-    braquages  = { label = 'Braquages',     color = 0xE67E22 },
-    commerces  = { label = 'Commerces',     color = 0x1ABC9C },
-    evenements = { label = 'Événements',    color = 0xFF66CC },
-    telephone  = { label = 'Téléphone',     color = 0x7F8C8D },
+    connexions = { label = 'Connexions',     color = 0x3498DB, icon = '🔌' },
+    staff      = { label = 'Staff',          color = 0x9B59B6, icon = '🛡️' },
+    jobs       = { label = 'Entreprises',    color = 0x2ECC71, icon = '💼' },
+    boutique   = { label = 'Boutique',       color = 0xF1C40F, icon = '🛒' },
+    inventaire = { label = 'Inventaire',     color = 0x95A5A6, icon = '🎒' },
+    police     = { label = 'Police',         color = 0x2E86DE, icon = '🚓' },
+    ems        = { label = 'EMS / Pompiers', color = 0xE74C3C, icon = '🚑' },
+    illegal    = { label = 'Illégal',        color = 0x8E44AD, icon = '💊' },
+    braquages  = { label = 'Braquages',      color = 0xE67E22, icon = '💰' },
+    commerces  = { label = 'Commerces',      color = 0x1ABC9C, icon = '🏪' },
+    evenements = { label = 'Événements',     color = 0xFF66CC, icon = '🎉' },
+    telephone  = { label = 'Téléphone',      color = 0x7F8C8D, icon = '📱' },
 }
+
+-- messages sans intérêt pour le staff (démarrage des scripts) : jamais envoyés
+local SKIP_PATTERNS = {
+    'charg[ée]+ avec succ', 'script loaded', 'a été chargé', '^%s*.- charg[ée]+%s*$',
+}
+
+-- même message envoyé deux fois dans ce délai = un seul envoi
+local DEDUP_SECONDS = 10
 
 local FOOTER = 'ParisLife RP'
 local SEND_INTERVAL = 1200 -- ms entre deux messages sur le même salon (limite Discord)
@@ -35,6 +43,18 @@ local function urlFor(theme)
 end
 
 local missingWarned = {}
+local lastSent = {}
+
+-- nettoyage de la mémoire anti-doublon
+CreateThread(function()
+    while true do
+        Wait(60000)
+        local now = os.time()
+        for k, ts in pairs(lastSent) do
+            if now - ts > DEDUP_SECONDS then lastSent[k] = nil end
+        end
+    end
+end)
 
 -- ----------------------------------------------------------------- mise en forme
 local function clip(s, max)
@@ -43,16 +63,81 @@ local function clip(s, max)
     return s
 end
 
+-- répare les accents cassés (« Ã© » au lieu de « é ») des scripts mal encodés
+local CP1252 = { [0x20AC]=0x80,[0x201A]=0x82,[0x0192]=0x83,[0x201E]=0x84,[0x2026]=0x85,[0x2020]=0x86,[0x2021]=0x87,
+    [0x02C6]=0x88,[0x2030]=0x89,[0x0160]=0x8A,[0x2039]=0x8B,[0x0152]=0x8C,[0x017D]=0x8E,[0x2018]=0x91,[0x2019]=0x92,
+    [0x201C]=0x93,[0x201D]=0x94,[0x2022]=0x95,[0x2013]=0x96,[0x2014]=0x97,[0x02DC]=0x98,[0x2122]=0x99,[0x0161]=0x9A,
+    [0x203A]=0x9B,[0x0153]=0x9C,[0x017E]=0x9E,[0x0178]=0x9F }
+
+local function fixAccents(s)
+    if type(s) ~= 'string' or not (s:find('Ã', 1, true) or s:find('Â', 1, true) or s:find('â€', 1, true)) then
+        return s
+    end
+    if not utf8.len(s) then return s end
+    local out = {}
+    for _, cp in utf8.codes(s) do
+        local b = cp < 0x80 and cp or (cp >= 0xA0 and cp <= 0xFF and cp) or CP1252[cp]
+        if not b then return s end -- vrai caractère spécial : on ne touche à rien
+        out[#out + 1] = string.char(b)
+    end
+    local fixed = table.concat(out)
+    if utf8.len(fixed) then return fixed end
+    return s
+end
+
 local function noPings(s)
     if type(s) ~= 'string' then return s end
+    s = fixAccents(s)
     return (s:gsub('@everyone', 'everyone'):gsub('@here', 'here'))
+end
+
+-- rend une valeur facile à lire / à copier
+local function prettyValue(label, value)
+    value = tostring(value or ''):gsub('^%s+', ''):gsub('%s+$', '')
+    -- coordonnées : vector3(123.456789, ...) -> 123.5, -456.8, 30.1
+    value = value:gsub('vector[34]%(([^%)]+)%)', function(inner)
+        local parts = {}
+        for n in inner:gmatch('[-%d%.]+') do parts[#parts + 1] = ('%.1f'):format(tonumber(n) or 0) end
+        return table.concat(parts, ', ')
+    end)
+    local l = (label or ''):lower()
+    -- identifiants : en `code` pour les copier / les chercher dans Discord en un clic
+    if value ~= '' and not value:find('`', 1, true) and (l:find('identifi') or l:find('license') or l:find('licence')
+        or l:find('steam') or l:find('discord') or l == 'id' or l:find('^id ') or l:find('plaque')) then
+        value = '`' .. value .. '`'
+    end
+    return value
+end
+
+-- « **Joueur :** Jean » / « Joueur : Jean » -> champs Discord (une info par case)
+local function descriptionToFields(desc, fields)
+    local keep = {}
+    for line in (desc .. '\n'):gmatch('(.-)\r?\n') do
+        local label, value = line:match('^%s*%*%*(.-)%s*:?%s*%*%*%s*:?%s*(.+)$')
+        if not label then label, value = line:match('^%s*([%wÀ-ÿ%s\'%-]-)%s*:%s+(.+)$') end
+        if label and value and #label > 0 and #label <= 40 and #fields < 25 then
+            label = label:gsub('%*', ''):gsub(':%s*$', '')
+            fields[#fields + 1] = { name = label, value = prettyValue(label, value), inline = #value <= 40 }
+        elseif line:match('%S') then
+            keep[#keep + 1] = line
+        end
+    end
+    return table.concat(keep, '\n')
 end
 
 local function cleanEmbed(e, theme)
     if type(e) ~= 'table' then return nil end
+    local fields = {}
+    local description = e.description and noPings(tostring(e.description)) or nil
+    if description then
+        description = descriptionToFields(description, fields)
+        if description == '' then description = nil end
+    end
+    local title = e.title and noPings(tostring(e.title)):gsub('%*%*', '') or nil
+    if title and title:byte(1) and title:byte(1) < 0xF0 then title = THEMES[theme].icon .. '  ' .. title end
     local out = {
-        title = e.title and clip(noPings(e.title):gsub('%*%*', ''), 256) or nil,
-        description = e.description and clip(noPings(e.description), 4000) or nil,
+        title = title and clip(title, 256) or nil,
+        description = description and clip(description, 4000) or nil,
         color = tonumber(e.color) or THEMES[theme].color,
         footer = { text = FOOTER .. ' • ' .. THEMES[theme].label },
         timestamp = os.date('!%Y-%m-%dT%H:%M:%SZ'),
@@ -61,17 +146,20 @@ local function cleanEmbed(e, theme)
         url = e.url,
     }
     if type(e.fields) == 'table' then
-        out.fields = {}
         for _, f in ipairs(e.fields) do
-            if type(f) == 'table' and f.value ~= nil and tostring(f.value) ~= '' and #out.fields < 25 then
-                out.fields[#out.fields + 1] = {
-                    name = clip(noPings(f.name or '-'), 256),
-                    value = clip(noPings(f.value), 1024),
-                    inline = f.inline and true or false,
-                }
+            if type(f) == 'table' and f.value ~= nil and tostring(f.value) ~= '' and #fields < 25 then
+                local name = noPings(tostring(f.name or '-')):gsub('%*', '')
+                local value = prettyValue(name, noPings(tostring(f.value)))
+                fields[#fields + 1] = { name = name, value = value, inline = #value <= 40 }
             end
         end
-        if #out.fields == 0 then out.fields = nil end
+    end
+    if #fields > 0 then
+        for _, f in ipairs(fields) do
+            f.name = clip(f.name, 256)
+            f.value = clip(f.value, 1024)
+        end
+        out.fields = fields
     end
     if not out.title and not out.description and not out.fields then return nil end
     return out
@@ -98,6 +186,13 @@ local function normalize(theme, body)
     end
     if #embeds == 0 then return nil end
     while #embeds > 10 do table.remove(embeds) end
+
+    -- messages de démarrage de scripts : inutiles pour le staff
+    local first = embeds[1]
+    local probe = ((first.title or '') .. ' ' .. (first.description or '')):lower()
+    for _, pat in ipairs(SKIP_PATTERNS) do
+        if probe:find(pat) then return nil end
+    end
 
     return {
         username = 'ParisLife • ' .. THEMES[theme].label,
@@ -170,7 +265,15 @@ local function Post(theme, cb, method, body, headers)
     end
 
     local payload = normalize(theme, body)
-    if payload then enqueue(url, payload) end
+    if payload then
+        -- anti-doublon : même contenu sur le même salon il y a moins de DEDUP_SECONDS
+        local e = payload.embeds[1]
+        local key = theme .. '|' .. (e.title or '') .. '|' .. (e.description or '') .. '|' .. json.encode(e.fields or {})
+        local now = os.time()
+        if lastSent[key] and now - lastSent[key] < DEDUP_SECONDS then return end
+        lastSent[key] = now
+        enqueue(url, payload)
+    end
     if cb then cb(204, '', {}) end
 end
 

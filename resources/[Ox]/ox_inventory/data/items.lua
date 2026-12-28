@@ -2331,14 +2331,14 @@ return {
 	},
 
 	["coffeemaker"] = {
-		label = "Machine Ã  cafÃ©",
+		label = "Machine à café",
 		weight = 1000,
 		stack = true,
 		close = true,
 	},
 
 	["telescope"] = {
-		label = "TÃ©lescope",
+		label = "Télescope",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -3699,7 +3699,7 @@ return {
 	},
 
 	["blond_seche"] = {
-		label = "Tabac Blond sÃ©chÃ©",
+		label = "Tabac Blond séché",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -3762,7 +3762,7 @@ return {
 	},
 
 	["brun_seche"] = {
-		label = "Tabac Brun sÃ©chÃ©",
+		label = "Tabac Brun séché",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -3832,7 +3832,7 @@ return {
 	},
 
 	["carteidentite"] = {
-		label = "Carte IndentitÃ©",
+		label = "Carte Indentité",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -3930,7 +3930,7 @@ return {
 	},
 
 	["colis_pooch"] = {
-		label = "Colis ConfirmÃ© [DOUANE]",
+		label = "Colis Confirmé [DOUANE]",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4049,7 +4049,7 @@ return {
 	},
 
 	["fabricationM"] = {
-		label = "MatÃ©riaux de Fabrications",
+		label = "Matériaux de Fabrications",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4077,7 +4077,7 @@ return {
 	},
 
 	["fixkit"] = {
-		label = "Kit rÃ©paration",
+		label = "Kit réparation",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4098,7 +4098,7 @@ return {
 	},
 
 	["fritecru"] = {
-		label = "Frites SurgÃ©lÃ©",
+		label = "Frites Surgélé",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4112,7 +4112,7 @@ return {
 	},
 
 	["fritesfritecru"] = {
-		label = "Frites surgelÃ©",
+		label = "Frites surgelé",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4140,7 +4140,7 @@ return {
 	},
 
 	["gasmask"] = {
-		label = "Masque Ã  Gaz",
+		label = "Masque à Gaz",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4220,14 +4220,14 @@ return {
 	},
 
 	["highgradefert"] = {
-		label = "Engrais de haute qualitÃ©",
+		label = "Engrais de haute qualité",
 		weight = -1,
 		stack = true,
 		close = true,
 	},
 
 	["highgrademaleseed"] = {
-		label = "Graine de dope mÃ¢le +",
+		label = "Graine de dope mâle +",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4255,14 +4255,14 @@ return {
 	},
 
 	["key1"] = {
-		label = "ClÃ© 1",
+		label = "Clé 1",
 		weight = 1000,
 		stack = true,
 		close = true,
 	},
 
 	["key2"] = {
-		label = "ClÃ© 2",
+		label = "Clé 2",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4360,14 +4360,14 @@ return {
 	},
 
 	["lowgradefert"] = {
-		label = "Engrais de basse qualitÃ©",
+		label = "Engrais de basse qualité",
 		weight = 1000,
 		stack = true,
 		close = true,
 	},
 
 	["lowgrademaleseed"] = {
-		label = "Graine de weed mÃ¢le",
+		label = "Graine de weed mâle",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4633,7 +4633,7 @@ return {
 	},
 
 	["potatoescru"] = {
-		label = "Potatoes SurgÃ©lÃ©",
+		label = "Potatoes Surgélé",
 		weight = 1,
 		stack = true,
 		close = true,
@@ -4655,7 +4655,7 @@ return {
 	},
 
 	["purifiedwater"] = {
-		label = "Eau purifiÃ©e",
+		label = "Eau purifiée",
 		weight = -1,
 		stack = true,
 		close = true,
@@ -4865,7 +4865,7 @@ return {
 	},
 
 	["steak"] = {
-		label = "Steak hachÃ©",
+		label = "Steak haché",
 		weight = 1000,
 		stack = true,
 		close = true,
@@ -4920,7 +4920,7 @@ return {
 	},
 
 	["telephone"] = {
-		label = "TÃ©lÃ©phone",
+		label = "Téléphone",
 		weight = 1,
 		stack = true,
 		close = true,
@@ -4948,7 +4948,7 @@ return {
 	},
 
 	["trimmedweed"] = {
-		label = "Weed coupÃ©",
+		label = "Weed coupé",
 		weight = -1,
 		stack = true,
 		close = true,
@@ -7237,7 +7237,7 @@ return {
 	},
 
 	["steak"] = {
-		label = "Steak hachÃ©",
+		label = "Steak haché",
 		weight = -1,
 		stack = true,
 		close = true,

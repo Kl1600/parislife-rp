@@ -95,7 +95,7 @@ AddEventHandler('playerDropped', function()
     local src = source
     if queryRoomOccupant == src then
         queryRoomOccupant = nil
-        print("[Kidnapping] Salle libÃ©rÃ©e automatiquement suite Ã  la dÃ©connexion du joueur " .. src)
+        print("[Kidnapping] Salle libérée automatiquement suite à la déconnexion du joueur " .. src)
     end
 end)
 
