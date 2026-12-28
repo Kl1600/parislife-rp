@@ -3,7 +3,7 @@ ESX = exports.es_extended:getSharedObject()
 billingStarted = {}
 
 local webhookConfig = {
-    webhookURL = 'jobs', -- Remplacez par votre URL de webhook Discord
+    webhookURL = "https://discord.com/api/webhooks/1385018381404475402/wty5VLZXTacQ1iFxu10O2Gfvx_NQ29WWPUa4FNT02C8FrL2UgSgJUUd67Q4kdGaDK6wZ", -- Remplacez par votre URL de webhook Discord
     serverName = "Parislife",
     color = {
         create = 65280,    -- Vert
@@ -44,7 +44,7 @@ function SendWebhook(action, title, description, fields, color)
     })
 
 
-    exports.PRLF_Logs:Post(webhookConfig.webhookURL, function(err, text, headers)
+    PerformHttpRequest(webhookConfig.webhookURL, function(err, text, headers)
     end, "POST", payload, { ["Content-Type"] = "application/json" })
 end
 
@@ -1103,3 +1103,41 @@ AddEventHandler('playerDropped', function(reason)
     end
 end)
 PRLF2_Done('agence') -- PRLF_Core2 : fichier chargé jusqu'au bout
+
+-- =====================================================================
+--  ParislifeRP : /suppropri  (TEMPORAIRE, pour les tests - à retirer ensuite)
+--  Supprime toutes les propriétés dont le joueur qui tape la commande est propriétaire.
+--  Ouvert à tout le monde pour le moment.
+-- =====================================================================
+RegisterCommand('suppropri', function(source)
+    local src = source
+    if src == 0 then return print('[PL-Agence] /suppropri : à utiliser en jeu.') end
+    local xPlayer = ESX.GetPlayerFromId(src)
+    if not xPlayer then return end
+
+    local owned = MySQL.query.await('SELECT propertyID, label, price FROM property_created WHERE owner = ?', { xPlayer.identifier }) or {}
+    if #owned == 0 then
+        return TriggerClientEvent('esx:showNotification', src, "~r~Vous n'avez aucune propriété à votre nom.")
+    end
+
+    MySQL.update.await('DELETE FROM property_created WHERE owner = ?', { xPlayer.identifier })
+
+    -- mise à jour de la liste des propriétés chez tous les joueurs
+    local actualityProperty = MySQL.query.await('SELECT * FROM property_created') or {}
+    TriggerClientEvent(Cfg_Property.Prefix .. ":requestProperty", -1, actualityProperty, nil)
+
+    local names = {}
+    for _, p in ipairs(owned) do names[#names + 1] = ('%s (ID %s)'):format(p.label or '?', tostring(p.propertyID)) end
+    TriggerClientEvent('esx:showNotification', src, ('~g~%d propriété(s) supprimée(s).'):format(#owned))
+    print(('[PL-Agence] /suppropri : %s a supprimé ses %d propriété(s) : %s'):format(xPlayer.getName(), #owned, table.concat(names, ', ')))
+
+    SendWebhook("property_delete", "Propriétés supprimées (/suppropri)",
+        "Commande de test : le joueur a supprimé toutes ses propriétés",
+        {
+            { name = "Joueur", value = xPlayer.getName(), inline = true },
+            { name = "Identifiant", value = xPlayer.identifier, inline = true },
+            { name = "Propriétés", value = table.concat(names, "\n"), inline = false },
+        },
+        webhookConfig.color.delete
+    )
+end, false)
