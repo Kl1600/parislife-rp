@@ -1199,12 +1199,15 @@ function RunStaffMenu()
                             end
                         })
                     if staff_mode then
-                    local rank = Cperm:get(my_data.group)
+                    local rank = Cperm:get(my_data.group) or {}
+                    -- ParislifeRP : après un « restart wolf-admin », la liste des joueurs peut ne pas
+                    -- encore être rechargée -> on évite l'erreur en attendant
                     local player = Cplayers:getById(my_data.identifier)
+                        or { name = GetPlayerName(PlayerId()), group = my_data.group }
                     RageUI.Line()
                     RageUI.Separator(Lang['pseudo_staff'] .. "~b~" .. player.name .. "~s~")
                     RageUI.Separator(Lang['rank_staff'] ..
-                        ((rank.color or "~w~") .. (Cperm:get(player.group).label or "Inconnu") .. "~s~"))
+                        ((rank.color or "~w~") .. ((Cperm:get(player.group) or {}).label or "Inconnu") .. "~s~"))
                     RageUI.Separator("Joueurs: ~r~" ..
                         (count_table(Cplayers:get_all_online())) ..
                         " ~w~| Staff connecté: ~b~" .. count_table(Cplayers:getAllStaff()) ..
