@@ -247,10 +247,10 @@ function Creator_Open()
     SendNUIMessage({
         type = 'showMenu',
         visible = visible,
-        parents = {
-            fathers = Config.UI.Fathers,
-            mothers = Config.UI.Mothers,
-        },
+        parents = (function()
+            local f, m = PRLF_ParentLists()
+            return { fathers = f, mothers = m }
+        end)(),
         apparence = {
             hairs = hairNumber,
             beards = beardNumber,
@@ -518,8 +518,25 @@ local heritage = {
 -- ParislifeRP : dans l'interface, chaque liste (Pères / Mères) commence à 0, mais dans GTA
 -- les visages d'hommes sont les numéros 0 à 20 + 42, 43, 44 et ceux de femmes 21 à 41 + 45.
 -- Sans conversion, choisir une « mère » donnait un visage d'homme.
-local PRLF_FATHER_IDS = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 42, 43, 44 }
-local PRLF_MOTHER_IDS = { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 45 }
+-- Les deux listes proposent les 46 visages : « Père » = hommes puis femmes, « Mère » = femmes puis hommes
+-- (on peut donc choisir deux mères, deux pères ou un mélange).
+local PRLF_MALE_IDS   = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 42, 43, 44 }
+local PRLF_FEMALE_IDS = { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 45 }
+local PRLF_FATHER_IDS, PRLF_MOTHER_IDS = {}, {}
+for _, id in ipairs(PRLF_MALE_IDS) do PRLF_FATHER_IDS[#PRLF_FATHER_IDS + 1] = id end
+for _, id in ipairs(PRLF_FEMALE_IDS) do PRLF_FATHER_IDS[#PRLF_FATHER_IDS + 1] = id end
+for _, id in ipairs(PRLF_FEMALE_IDS) do PRLF_MOTHER_IDS[#PRLF_MOTHER_IDS + 1] = id end
+for _, id in ipairs(PRLF_MALE_IDS) do PRLF_MOTHER_IDS[#PRLF_MOTHER_IDS + 1] = id end
+
+-- listes envoyées à l'interface, dans le même ordre que ci-dessus
+function PRLF_ParentLists()
+    local fathers, mothers = {}, {}
+    for _, p in ipairs(Config.UI.Fathers) do fathers[#fathers + 1] = { name = p.name, value = p.value } end
+    for _, p in ipairs(Config.UI.Mothers) do fathers[#fathers + 1] = { name = '♀ ' .. p.name, value = p.value } end
+    for _, p in ipairs(Config.UI.Mothers) do mothers[#mothers + 1] = { name = p.name, value = p.value } end
+    for _, p in ipairs(Config.UI.Fathers) do mothers[#mothers + 1] = { name = '♂ ' .. p.name, value = p.value } end
+    return fathers, mothers
+end
 function PRLF_FatherId(i) i = tonumber(i) or 0; return PRLF_FATHER_IDS[i + 1] or i end
 function PRLF_MotherId(i) i = tonumber(i) or 0; return PRLF_MOTHER_IDS[i + 1] or i end
 
