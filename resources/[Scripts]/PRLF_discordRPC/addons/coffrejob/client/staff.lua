@@ -100,9 +100,10 @@ local function manageCoffre(coffre, job)
     lib.showContext('prlf_coffres_one')
 end
 
-local function openList(data, jobsByName)
+local function openList(data, jobsByName, onlyJob)
     local options = {}
     for _, coffre in ipairs(data.coffres) do
+        if onlyJob and coffre.job ~= onlyJob then goto continue end
         local job = jobsByName[coffre.job]
         options[#options + 1] = {
             title = coffre.label,
@@ -110,11 +111,14 @@ local function openList(data, jobsByName)
             icon = 'box-archive',
             onSelect = function() manageCoffre(coffre, job) end,
         }
+        ::continue::
     end
     if #options == 0 then
         options[1] = { title = 'Aucun coffre créé pour le moment', disabled = true }
     end
-    lib.registerContext({ id = 'prlf_coffres_list', title = 'Liste des coffres', menu = 'prlf_coffres_main', options = options })
+    local title = 'Liste des coffres'
+    if onlyJob then title = title .. ' - ' .. (jobsByName[onlyJob] and jobsByName[onlyJob].label or onlyJob) end
+    lib.registerContext({ id = 'prlf_coffres_list', title = title, menu = not onlyJob and 'prlf_coffres_main' or nil, options = options })
     lib.showContext('prlf_coffres_list')
 end
 
@@ -147,3 +151,27 @@ openMain = function()
 end
 
 RegisterCommand('coffres', function() openMain() end, false)
+
+-- ---------------------------------------------------------------------
+-- Ouverture depuis le menu staff wolf-admin (Gestion métier > Liste des métiers)
+-- ---------------------------------------------------------------------
+local function loadFor(jobName)
+    local data = lib.callback.await('prlf_coffres:data', false)
+    if not data then notify('~r~Réservé au staff (groupe admin).') return end
+    local jobsByName = {}
+    for _, job in ipairs(data.jobs) do jobsByName[job.name] = job end
+    return data, jobsByName, jobsByName[jobName]
+end
+
+AddEventHandler('prlf_coffres:openCreate', function(jobName)
+    local data, _, job = loadFor(jobName)
+    if not data then return end
+    if not job then return notify('~r~Entreprise introuvable : ' .. tostring(jobName)) end
+    createFor(job)
+end)
+
+AddEventHandler('prlf_coffres:openList', function(jobName)
+    local data, jobsByName = loadFor(jobName)
+    if not data then return end
+    openList(data, jobsByName, jobName)
+end)

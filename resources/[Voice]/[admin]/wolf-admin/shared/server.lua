@@ -247,45 +247,45 @@ end
 
 WolfAdmin.Webhook = {
     ["deleteVeh"]          =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["ban"]                =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["kick"]               =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["warn"]               =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["create_rank"]        =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["remove_rank"]        =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["update_rank"]        =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["setnewcoords"]       =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["wipe"]               =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["screen"]             =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["goto"]               =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["freeze"]             =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["unfreeze"]           =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["give_weapon"]        =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["give_account_moeny"] =
-    "https://discord.com/api/webhooks/1551443468566532146/tLG_HPbgfk6xjaOnZcuW_1veVeYxDjQQL56cZgr1uby8rPLEkKnevLhpBZ1q3MI8PLrw",
+    GetConvar('prlf_logs_staff', ''),
     ["giveitem"]           =
-    "https://discord.com/api/webhooks/1551443468566532146/tLG_HPbgfk6xjaOnZcuW_1veVeYxDjQQL56cZgr1uby8rPLEkKnevLhpBZ1q3MI8PLrw",
+    GetConvar('prlf_logs_staff', ''),
     ["player_dropped"]     =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["bring-back"]         =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["jail"]               =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
     ["revive"]             =
-    "https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx",
+    GetConvar('prlf_logs_staff', ''),
 }
 
 -- ============================================================
@@ -302,7 +302,7 @@ WolfAdmin.ReportRating = {
     allowSelfRating  = true,  -- true = un staff peut noter son propre report s'il le traite lui-même
 
     -- Webhook du salon #avis-staff (Discord > Paramètres du salon > Intégrations > Webhooks > Copier l'URL)
-    webhook          = "https://discord.com/api/webhooks/1552593712410918942/FhgoIljXV8FexEnJvq8WGK47SUBsnPJCbuz4_HzaxfvoTfWg5j2uMammz2IJYYjwaqNj",
+    webhook          = GetConvar('prlf_logs_staff', ''),
     webhookName      = "Parislife RP - Avis Staff",         -- nom affiché par le webhook
     webhookAvatar    = "",                   -- URL d'une image pour l'avatar du webhook (facultatif)
     -- Grades masqués : grade affiché « Inconnu » dans la fenêtre et dans le message Discord
@@ -319,7 +319,7 @@ WolfAdmin.ReportRating = {
 }
 
 WolfAdmin.screenshot =
-"https://discord.com/api/webhooks/1353459405210910780/tcjaiJ7nc_TSrTT1spttQQ8ahSeLb3J_QjoyEvknScjKZKy5-_M5h7FNqDhYqaPfqSKx" -- Screenshot / video Storage
+GetConvar('prlf_logs_staff', '') -- Screenshot / video Storage
 
 WolfAdmin.JailCoords = {
     enter = { x = 1651.0923, y = 2568.4417, z = 45.5649 },

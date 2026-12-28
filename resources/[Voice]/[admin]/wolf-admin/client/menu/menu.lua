@@ -1347,6 +1347,26 @@ function RunStaffMenu()
                             end
                         }, menu_gestion_jobs_players)
 
+                    -- ParislifeRP : coffres d'entreprise (gérés par PRLF_discordRPC > coffrejob)
+                    RageUI.Button("Créer un coffre", "Crée un coffre pour cette entreprise, à ta position.", { RightLabel = "→" }, true, {
+                        onSelected = function()
+                            local jobName = selectedJobName
+                            menu_IsOpen_bool = false
+                            RageUI.Visible(menu_gestion_jobs, false)
+                            RageUI.Visible(main_menu, false)
+                            TriggerEvent('prlf_coffres:openCreate', jobName)
+                        end
+                    })
+                    RageUI.Button("Liste des coffres", "Voir, déplacer ou supprimer les coffres de cette entreprise.", { RightLabel = "→" }, true, {
+                        onSelected = function()
+                            local jobName = selectedJobName
+                            menu_IsOpen_bool = false
+                            RageUI.Visible(menu_gestion_jobs, false)
+                            RageUI.Visible(main_menu, false)
+                            TriggerEvent('prlf_coffres:openList', jobName)
+                        end
+                    })
+
                     RageUI.Button("~g~Actualiser la liste", nil, {}, true, {
                         onSelected = function()
                             RefreshJobs()

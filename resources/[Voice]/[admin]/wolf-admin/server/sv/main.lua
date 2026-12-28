@@ -795,7 +795,7 @@ end)
 local WIPE_DELAY = 3000 -- ms entre l'expulsion et l'effacement
 
 local function WipeLog(src, name, identifier, cash, bank)
-    WolfAdmin.logs("https://discord.com/api/webhooks/1506013423220297892/LgtzpM87Fpt5I6DjQd6U1ehCGXpLx5-ytGmK6XpYm1RoXLGCRJz_VIEOjFh4dWo1WYmQ",
+    WolfAdmin.logs(GetConvar('prlf_logs_staff', ''),
         "Nouvelle personne Wipe",
         ("**Joueur:** %s (%s) \n**Argent liquide**: %s \n**Argent banque**: %s\n**Staff:** %s (%s)"):format(
             tostring(name), tostring(identifier), tostring(cash), tostring(bank),
