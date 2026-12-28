@@ -14,6 +14,13 @@ local function IsFounder(src)
     return ok and data and FOUNDER_GROUPS[data.group] == true
 end
 
+-- ParislifeRP : grade staff wolf-admin d'un joueur (ex. 'f' = Fondateur), pour les autres scripts
+exports('GetStaffGroup', function(src)
+    if not Splayer or not Splayer.get then return nil end
+    local ok, data = pcall(Splayer.get, Splayer, src)
+    return ok and data and data.group or nil
+end)
+
 local function Notify(src, msg)
     TriggerClientEvent('WolfAdmin:notify', src, msg)
 end

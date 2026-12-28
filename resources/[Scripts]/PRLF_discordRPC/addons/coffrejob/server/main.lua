@@ -334,12 +334,18 @@ end)
 --  Enregistrés dans la table SQL prlf_coffres. Les coffres de la config
 --  (CoffresJob) ne changent pas.
 -- =====================================================================
-local STAFF_GROUPS = { admin = true, superadmin = true, owner = true }
+local STAFF_GROUPS = { admin = true, superadmin = true, owner = true } -- groupes ESX
+local WOLF_GROUPS = { f = true, gs = true }                            -- grades wolf-admin (f = Fondateur, gs = G.S)
 
 local function isStaff(src)
     local xPlayer = ESX.GetPlayerFromId(src)
     local group = xPlayer and xPlayer.getGroup and xPlayer.getGroup()
-    return group ~= nil and STAFF_GROUPS[group] == true
+    if group ~= nil and STAFF_GROUPS[group] == true then return true end
+    if GetResourceState('wolf-admin') == 'started' then
+        local ok, wolfGroup = pcall(function() return exports['wolf-admin']:GetStaffGroup(src) end)
+        if ok and wolfGroup and WOLF_GROUPS[wolfGroup] then return true end
+    end
+    return false
 end
 
 local function reloadCoffres()
