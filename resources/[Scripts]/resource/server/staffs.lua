@@ -211,7 +211,7 @@ function ResetAllGroupPoints()
             munitions_points = 0,
             armes_points = 0
     ]], {})
-  print("[Ryze Groups] Points de tous les groupes réinitialisés")
+  print("[PL-Groupes] Points de tous les groupes réinitialisés")
 end
 
 local function ClearAllClaimsInTerritories()
@@ -225,7 +225,7 @@ local function ClearAllClaimsInTerritories()
   end
 
   if #ids == 0 then
-    print("[Ryze Groups] ClearAllClaimsInTerritories: aucun id à libérer (META vide ?)")
+    print("[PL-Groupes] ClearAllClaimsInTerritories: aucun id à libérer (META vide ?)")
     return 0
   end
 
@@ -242,7 +242,7 @@ local function ClearAllClaimsInTerritories()
     end
   end
 
-  print(("[Ryze Groups] %d revendication(s) libérée(s) dans territories."):format(#ids))
+  print(("[PL-Groupes] %d revendication(s) libérée(s) dans territories."):format(#ids))
   return #ids
 end
 

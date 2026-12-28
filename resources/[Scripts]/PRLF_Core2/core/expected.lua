@@ -15,8 +15,8 @@ PRLF2_Expected = {
     { key = 'chh', name = 'chh', label = 'CHH', client = 0, server = 1 },
     { key = 'mortier', name = 'mortier', label = 'Mortier', client = 2, server = 2 },
     { key = 'population', name = 'prlf_population', label = 'Circulation PNJ', client = 1, server = 0 },
-    { key = 'blackmarket', name = 'ryze_blackmarket', label = 'Marché noir', client = 3, server = 3 },
-    { key = 'ryzedrugs', name = 'ryze_drugs', label = 'Drogues Ryze', client = 40, server = 2 },
-    { key = 'police', name = 'ryze_police', label = 'Police', client = 49, server = 3 },
+    { key = 'blackmarket', name = 'PRLF_MarcheNoir', label = 'Marché noir', client = 3, server = 3 },
+    { key = 'ryzedrugs', name = 'PRLF_DroguesRue', label = 'Drogues (rue)', client = 40, server = 2 },
+    { key = 'police', name = 'PRLF_Police', label = 'Police', client = 49, server = 3 },
     { key = 'ratelimit', name = 'weapon_event_ratelimit', label = 'Anti-spam weaponDamageEvent', client = 0, server = 1 },
 }

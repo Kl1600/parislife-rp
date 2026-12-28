@@ -304,10 +304,10 @@ AddEventHandler('ryze_chest:dev', function(chestList)
                             8.0, 255, 0, 0, 50, false, false, 2, true, nil, nil, false)
 
                         DrawText3D(v.Coords.x, v.Coords.y, v.Coords.z + 1.5,
-                            "[~y~Mode DEBUG - Ryzeee !~s~]\n[G] - Supprimer le coffre\n[H] - Modifier le code")
+                            "[~y~Mode DEBUG~s~]\n[G] - Supprimer le coffre\n[H] - Modifier le code")
 
                         DrawText3D(v.Coords.x, v.Coords.y, v.Coords.z + 0.98,
-                            ("[~y~Mode DEBUG - Ryzeee !~s~]\nID: %s\nVIP: %s\nCode: %s\nDistance: %.2fm\nPersonne connectée: %s")
+                            ("[~y~Mode DEBUG~s~]\nID: %s\nVIP: %s\nCode: %s\nDistance: %.2fm\nPersonne connectée: %s")
                             :format(v.id, v.vip, v.code, distance, v.connected and "Oui" or "Non"))
 
                         if IsControlJustPressed(0, 47) then -- G

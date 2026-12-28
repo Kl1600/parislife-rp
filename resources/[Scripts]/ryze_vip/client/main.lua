@@ -7,12 +7,12 @@ AddEventHandler('ryze:refreshDataVIP',function(rVip)
             Vip = rVip.type
         else
             Vip = false
-            print("[Ryze] - No VIP type provided")
+            print("[PL-VIP] - No VIP type provided")
         end
     end
 end)
 
-print("[Ryze] - Script loaded, registering GetVip export")
+print("[PL-VIP] - Script loaded, registering GetVip export")
 exports("GetVIP", function()
     return Vip or false
 end)
@@ -24,7 +24,7 @@ RegisterNetEvent("ryze:setVIP", function(data)
             Vip = data.type
         else
             Vip = false
-            print("[Ryze] - No VIP type provided")
+            print("[PL-VIP] - No VIP type provided")
         end
     end
 end)

@@ -4,7 +4,7 @@ MoneyRecompense = {
 	["secrett"] = 2000000,
 }
 
-RegisterCommand('RyzeVIP', function(source, args, RawCommand)
+local function VipCommand(source, args, RawCommand)
 	-- ParislifeRP : commande réservée à la console (Tebex / txAdmin).
 	-- Avant, n'importe quel joueur pouvait se donner un VIP en la tapant !
 	if source ~= 0 then return end
@@ -97,7 +97,9 @@ RegisterCommand('RyzeVIP', function(source, args, RawCommand)
 		SaveSQL(fivemID, expiration, type, VIP[fivemID].haveRecompense)
 		if SyncVipDiscord then SyncVipDiscord(fivemID, type) end -- ParislifeRP : rôle Discord
 	end
-end, true)
+end
+RegisterCommand('RyzeVIP', VipCommand, true) -- ancien nom, utilise par Tebex : ne pas retirer
+RegisterCommand('plvip', VipCommand, true)
 
 
 
@@ -125,4 +127,4 @@ Citizen.CreateThread(function()
 end)
 
 
-print("[Ryze VIP] - Load General File")
+print("[PL-VIP] - Load General File")

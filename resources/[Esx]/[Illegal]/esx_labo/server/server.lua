@@ -14,7 +14,7 @@ AddEventHandler("ryze_drugs:treatment", function(type)
     if not p_coords then return end
 
     if not DrugsHandler.traitement[type] then
-        print("[RyzeDrogue] Invalid drug type detected from player: " .. source)
+        print("[PL-Labo] Invalid drug type detected from player: " .. source)
         DropPlayer(source, "Detection de triche")
         return
     end
@@ -203,7 +203,7 @@ AddEventHandler("ryze:blanchissementAction", function(type, requestedAmount)
     end
 
     if not DrugsHandler.Blanchissement[type] then
-        print("[RyzeDrogue] Invalid blanchissement type from player: " .. source)
+        print("[PL-Labo] Invalid blanchissement type from player: " .. source)
         DropPlayer(source, "Detection de triche")
         return
     end
@@ -325,7 +325,7 @@ AddEventHandler("ryze:blanchiment:requestDismantle", function(type)
     end
 
     if not DrugsHandler.Blanchissement[type] then
-        print("[RyzeDrogue] Invalid blanchissement type from player: " .. source)
+        print("[PL-Labo] Invalid blanchissement type from player: " .. source)
         DropPlayer(source, "Detection de triche")
         return
     end

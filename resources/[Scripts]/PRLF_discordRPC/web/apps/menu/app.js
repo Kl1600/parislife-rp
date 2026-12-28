@@ -1,6 +1,6 @@
 let MENUS = {
   main: {
-    title: "Ryze LIB",
+    title: "ParisLife RP",
     subtitle: "MENU PRINCIPAL",
     banner: null,
     items: [],

@@ -1,14 +1,11 @@
 Groups = {}
 
 local function PrintLogo()
-    print([[
-^1 ____                   ____  _
-|  _ \ _   _ _______ ___/ ___|| |_ ___  _ __ ___
-| |_) | | | |_  / _ \_  \___ \| __/ _ \| '__/ _ \
-|  _ <| |_| |/ /  __// / ___) | || (_) | | |  __/
-|_| \_\\__, /___\___/___|____/ \__\___/|_|  \___|
-       |___/
-^0]])
+    print("^1"..[[
+  ==================================================
+             P A R I S L I F E    R P
+  ==================================================
+]].."^0")
 end
 
 local function CheckTables()
@@ -43,7 +40,7 @@ local function InitCooldownTable()
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         )
     ]])
-    print("^2[RyzeStore] Table territory_cooldowns initialisée^0")
+    print("^2[ParisLife] Table territory_cooldowns initialisée^0")
 end
 
 local function LoadCooldownsFromDB()
@@ -52,7 +49,7 @@ local function LoadCooldownsFromDB()
     for _, row in ipairs(rows) do
         count = count + 1
     end
-    print(("^2[RyzeStore] %d cooldowns chargés depuis la BDD^0"):format(count))
+    print(("^2[ParisLife] %d cooldowns chargés depuis la BDD^0"):format(count))
 end
 
 local function ValidateBlanchimentPoint()
@@ -107,12 +104,12 @@ end
 
 local function InitializeSystem()
     PrintLogo()
-    print("^2[RyzeStore] Démarrage de l'initialisation...^0")
+    print("^2[ParisLife] Démarrage de l'initialisation...^0")
 
     -- Vérification des tables SQL
     local missingTables = CheckTables()
     if #missingTables > 0 then
-        print("^1[RyzeStore] ERREUR: Tables manquantes:^0")
+        print("^1[ParisLife] ERREUR: Tables manquantes:^0")
         for _, table in ipairs(missingTables) do
             print("^1- " .. table .. "^0")
         end
@@ -122,13 +119,13 @@ local function InitializeSystem()
     -- Vérification du point de blanchiment
     local blanchimentOk, blanchimentError = ValidateBlanchimentPoint()
     if not blanchimentOk then
-        print(("^1[RyzeStore] ERREUR: %s^0"):format(blanchimentError))
+        print(("^1[ParisLife] ERREUR: %s^0"):format(blanchimentError))
         return false
     end
 
     local configErrors = ValidateConfig()
     if #configErrors > 0 then
-        print("^1[RyzeStore] ERREUR: Configuration invalide:^0")
+        print("^1[ParisLife] ERREUR: Configuration invalide:^0")
         for _, err in ipairs(configErrors) do
             print("^1- " .. err .. "^0")
         end
@@ -145,19 +142,13 @@ local function InitializeSystem()
     InitCooldownTable()
     LoadCooldownsFromDB()
 
-    print([[^2
-        [RyzeStore] Initialisation terminée avec succès:
-        - Tables SQL: OK
-        - Point de blanchiment: OK (%.2f, %.2f, %.2f | Radius: %.1f)
-        - Configuration: OK
-        - Territoires chargés: %d
-        ^0]],
+    print(("^2[ParisLife] Initialisation terminee : tables SQL OK, blanchiment OK (%.2f, %.2f, %.2f | rayon %.1f), %d territoires^0"):format(
         Config.BlanchimentPoint.x,
         Config.BlanchimentPoint.y,
         Config.BlanchimentPoint.z,
         Config.BlanchimentRadius,
         territoryCount
-    )
+    ))
 
     return true
 end
@@ -165,7 +156,7 @@ end
 AddEventHandler('onResourceStart', function(resourceName)
     if resourceName == GetCurrentResourceName() then
         if not InitializeSystem() then
-            print("^1[RyzeStore] ERREUR CRITIQUE: Le système n'a pas pu être initialisé correctement^0")
+            print("^1[ParisLife] ERREUR CRITIQUE: Le système n'a pas pu être initialisé correctement^0")
         end
     end
 end)

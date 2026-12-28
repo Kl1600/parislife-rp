@@ -12,7 +12,7 @@ local function sendToDiscord(webhookUrl, title, description, color)
             ["description"] = description,
             ["color"] = color,
             ["footer"] = {
-                ["text"] = os.date("%d/%m/%Y - %H:%M:%S") .. " • Ryze :) (Pas de SKPolice)"
+                ["text"] = os.date("%d/%m/%Y - %H:%M:%S") .. " • ParisLife RP"
             }
         }
     }

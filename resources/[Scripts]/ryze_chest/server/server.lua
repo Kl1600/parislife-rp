@@ -120,7 +120,7 @@ local function LoadChestsFromDisk()
     local ok, decoded = pcall(json.decode, raw or "[]")
 
     if not ok or type(decoded) ~= "table" then
-        print("^1[Ryze-Chest] save.json illisible ou corrompu, démarrage avec 0 coffre.^0")
+        print("^1[PL-Coffre] save.json illisible ou corrompu, démarrage avec 0 coffre.^0")
         return {}
     end
 
@@ -198,7 +198,7 @@ AddEventHandler('onResourceStart', function(resourceName)
         count = count + 1
     end
 
-    print(("[Ryze-Chest] %d coffre(s) chargé(s) depuis save.json."):format(count))
+    print(("[PL-Coffre] %d coffre(s) chargé(s) depuis save.json."):format(count))
 end)
 
 AddEventHandler('onResourceStop', function(resourceName)
@@ -223,7 +223,7 @@ Citizen.CreateThread(function()
         end
 
         if recreated > 0 then
-            print(("[Ryze-Chest] %d coffre(s) recréé(s) après disparition."):format(recreated))
+            print(("[PL-Coffre] %d coffre(s) recréé(s) après disparition."):format(recreated))
         end
     end
 end)
@@ -283,7 +283,7 @@ lib.callback.register('ryze_chest:addChest', function(source, heading, code)
         { name = "Position", value = json.encode(chest.Coords),                                 inline = false },
         { name = "Code",     value = chest.code,                                                inline = false }
     })
-    print(("[Ryze-Chest] Le joueur %s (%s) a créé le coffre %s en %s"):format(xPlayer.getName(), xPlayer.identifier,
+    print(("[PL-Coffre] Le joueur %s (%s) a créé le coffre %s en %s"):format(xPlayer.getName(), xPlayer.identifier,
         chest.id, json.encode(chest.Coords)))
 
     return true, "Coffre ajouté avec succès à votre position !\nSi accès impossible : Déco/Reco."
@@ -313,7 +313,7 @@ lib.callback.register('ryze_chest:checkCode', function(source, id, code)
 
     if not IsValidCode(code) or code ~= chest.code then
         RegisterCodeAttempt(src, false)
-        print(("[Ryze-Chest] Le joueur %s (%s) a échoué à ouvrir le coffre %s (Code incorrect: %s)"):format(
+        print(("[PL-Coffre] Le joueur %s (%s) a échoué à ouvrir le coffre %s (Code incorrect: %s)"):format(
         xPlayer.getName(), xPlayer.identifier, chest.id, code))
         return false, "Code incorrect."
     end
@@ -357,7 +357,7 @@ lib.callback.register('ryze_chest:checkCode', function(source, id, code)
         { name = "ID Coffre", value = chest.id,                                                  inline = true },
         { name = "Position",  value = json.encode(chest.Coords),                                 inline = false },
     })
-    print(("[Ryze-Chest] Le joueur %s (%s) a ouvert le coffre %s"):format(xPlayer.getName(), xPlayer.identifier, chest
+    print(("[PL-Coffre] Le joueur %s (%s) a ouvert le coffre %s"):format(xPlayer.getName(), xPlayer.identifier, chest
     .id))
 
     return true
@@ -402,7 +402,7 @@ lib.callback.register('ryze_chest:pickupChest', function(source, id)
         { name = "ID Coffre", value = chest.id,                                                  inline = true },
         { name = "Position",  value = json.encode(chest.Coords),                                 inline = false },
     })
-    print(("[Ryze-Chest] Le joueur %s (%s) a ramassé le coffre %s"):format(xPlayer.getName(), xPlayer.identifier,
+    print(("[PL-Coffre] Le joueur %s (%s) a ramassé le coffre %s"):format(xPlayer.getName(), xPlayer.identifier,
         chest.id))
 
     return true
@@ -444,7 +444,7 @@ RegisterCommand("ryzeChest", function(source, args, rawCommand)
 
         local xTarget = ESX.GetPlayerFromIdentifier(chest.owner)
 
-        print("[Ryze-Chest] Coffre: ")
+        print("[PL-Coffre] Coffre: ")
         print("\tID: " .. chest.id)
         print("\tOwner: " .. chest.owner)
         print("\tOwner Online: " .. (xTarget and "Yes" or "No"))
@@ -466,7 +466,7 @@ RegisterCommand("ryzeChest", function(source, args, rawCommand)
         for id, chest in pairs(Chests) do
             if chest.owner == owner then
                 local xTarget = ESX.GetPlayerFromIdentifier(chest.owner)
-                print("[Ryze-Chest] Coffre: ")
+                print("[PL-Coffre] Coffre: ")
                 print("\tID: " .. chest.id)
                 print("\tOwner: " .. chest.owner)
                 print("\tOwner Online: " .. (xTarget and "Yes" or "No"))
@@ -504,7 +504,7 @@ lib.callback.register('ryze_chest:adminDeleteChest', function(source, id)
 
     SendWebhook("chest_admin", "Suppression manuelle", ("Coffre %s supprimé par %s"):format(id, GetPlayerName(src)),
         16711680)
-    print(("[Ryze-Chest] Le coffre %s a été supprimé par %s"):format(id, GetPlayerName(src)))
+    print(("[PL-Coffre] Le coffre %s a été supprimé par %s"):format(id, GetPlayerName(src)))
 
     return true, "Le coffre a été supprimé !"
 end)
@@ -529,7 +529,7 @@ lib.callback.register('ryze_chest:adminChangeCode', function(source, chestId, ne
 
     SendWebhook("chest_admin", "Changement de code",
         ("Code du coffre %s modifié par %s"):format(chestId, GetPlayerName(src)), 65280)
-    print(("[Ryze-Chest] Le code du coffre %s a été modifié par %s"):format(chestId, GetPlayerName(src)))
+    print(("[PL-Coffre] Le code du coffre %s a été modifié par %s"):format(chestId, GetPlayerName(src)))
 
     return true, "Code mis à jour."
 end)
@@ -551,7 +551,7 @@ local function OwnerHasVip(chest)
     if VIP_SQL_ACTIVE and MySQL and chest.ownerFivem then
         local ok, row = pcall(MySQL.scalar.await, VIP_SQL_ACTIVE, { chest.ownerFivem, os.time() })
         if not ok then
-            print(("^1[Ryze-Chest] Erreur SQL VIP : %s^0"):format(tostring(row)))
+            print(("^1[PL-Coffre] Erreur SQL VIP : %s^0"):format(tostring(row)))
             return nil
         end
         return row ~= nil
@@ -576,7 +576,7 @@ local function DeleteChestNoVip(id, chest)
         { name = "ID Coffre",    value = tostring(chest.id),           inline = true },
         { name = "Position",     value = json.encode(chest.Coords),    inline = false },
     })
-    print(("[Ryze-Chest] Coffre %s de %s supprimé (plus de VIP depuis 30 min)."):format(chest.id, chest.owner))
+    print(("[PL-Coffre] Coffre %s de %s supprimé (plus de VIP depuis 30 min)."):format(chest.id, chest.owner))
 end
 
 local function CheckChestsVip()

@@ -395,7 +395,7 @@ RF5 = {
         {limit = 2, spawned = 0, prop = 'apa_mp_h_bed_double_08',     nom = 'Lit carré' },
         {limit = 2, spawned = 0, prop = 'apa_mp_h_bed_double_09',     nom = 'Lit moderne' },
         {limit = 2, spawned = 0, prop = 'apa_mp_h_yacht_bed_01',      nom = 'Lit california king' },
-        {limit = 2, spawned = 0, prop = 'apa_mp_h_yacht_bed_02',      nom = 'Lit de Ryze' },
+        {limit = 2, spawned = 0, prop = 'apa_mp_h_yacht_bed_02',      nom = 'Lit de yacht' },
         {limit = 2, spawned = 0, prop = 'bkr_prop_biker_campbed_01',  nom = 'Lit de camp' },
         {limit = 2, spawned = 0, prop = 'ex_prop_exec_bed_01',        nom = 'Petit lit' },
         {limit = 2, spawned = 0, prop = 'gr_prop_bunker_bed_01',      nom = 'Klein lit 2' },

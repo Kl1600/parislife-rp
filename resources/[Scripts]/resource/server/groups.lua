@@ -11,7 +11,7 @@ function InitGroups()
     end
   end
 
-  print("[Ryze Groups] Stats initialisées pour " .. tostring(#jobs) .. " ".. Config.TableJobs .. "s.")
+  print("[PL-Groupes] Stats initialisées pour " .. tostring(#jobs) .. " ".. Config.TableJobs .. "s.")
 end
 
 function RefreshLeader(jobName)
@@ -44,7 +44,7 @@ function RefreshLeader(jobName)
   end
 
   MySQL.update.await("UPDATE group_stats SET leader_name = ? WHERE job_name = ?", { newLeader, jobName })
-  print(("[Ryze Groups] Leader du job %s mis à jour → %s (ancien: %s)"):format(jobName, newLeader, oldLeader))
+  print(("[PL-Groupes] Leader du job %s mis à jour → %s (ancien: %s)"):format(jobName, newLeader, oldLeader))
 end
 
 -- ========= BUILD GROUPS (pour UI/NUI) =========

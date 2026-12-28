@@ -101,7 +101,7 @@ AddEventHandler("ryze:requestProperty",function()
                     TriggerClientEvent("ryze:reconnectProperty", source, property)
 
                 else
-                    print("[Ryze] - Player " .. xPlayer.getName() .. " last property (" .. lastPID .. ") no longer exists. Resetting.")
+                    print("[PL-Agence] - Player " .. xPlayer.getName() .. " last property (" .. lastPID .. ") no longer exists. Resetting.")
                     SetPlayerRoutingBucket(source, 0)
                     MySQL.Async.execute("UPDATE users SET last_property = NULL WHERE identifier = @identifier", {
                         ["@identifier"] = xPlayer.identifier
@@ -599,12 +599,12 @@ AddEventHandler("ryze:openInventory", function(dataId)
 
     local pID = tonumber(dataId)
     if not pID then 
-        print("[Ryze Security] Invalid property ID from " .. xPlayer.getName())
+        print("[PL-Agence] Securite : Invalid property ID from " .. xPlayer.getName())
         return 
     end
 
     if GetPlayerRoutingBucket(source) ~= (100 + pID) then
-        print("[Ryze Security] Player " .. xPlayer.getName() .. " tried to open stash " .. pID .. " from wrong bucket!")
+        print("[PL-Agence] Securite : Player " .. xPlayer.getName() .. " tried to open stash " .. pID .. " from wrong bucket!")
         TriggerClientEvent("esx:showNotification", source, "~r~Action impossible : Vous n'êtes pas dans la propriété.")
         return
     end
@@ -921,7 +921,7 @@ local function handlePropertyExpiration()
                         MySQL.Async.execute("DELETE FROM property_created WHERE propertyID = @pNumber", {
                             ["@pNumber"] = v.propertyID,
                         }, function()
-                            print("[Ryze] - Propriété ID: "..v.propertyID.." supprimée (temps écoulé, non prolongée) !")
+                            print("[PL-Agence] - Propriété ID: "..v.propertyID.." supprimée (temps écoulé, non prolongée) !")
                             
                             SendWebhook("property_expired", "Propriété Expirée", 
                                 "Une propriété a expiré et a été supprimée",
@@ -941,7 +941,7 @@ local function handlePropertyExpiration()
                             ["@payed"] = newTime,
                             ["@timeProlonged"] = nil
                         }, function()
-                            print("[Ryze] - Propriété ID: "..v.propertyID.." prolongée de "..v.timeProlonged.." secondes.")
+                            print("[PL-Agence] - Propriété ID: "..v.propertyID.." prolongée de "..v.timeProlonged.." secondes.")
 
                             SendWebhook("property_auto_renew", "Propriété Renouvelée (Auto)", 
                                 "Une propriété a été prolongée automatiquement",
@@ -959,7 +959,7 @@ local function handlePropertyExpiration()
                         MySQL.Async.execute("DELETE FROM property_created WHERE propertyID = @pNumber", {
                             ["@pNumber"] = v.propertyID,
                         }, function()
-                            print("[Ryze] - Propriété ID: "..v.propertyID.." supprimée (prolongation invalide) !")
+                            print("[PL-Agence] - Propriété ID: "..v.propertyID.." supprimée (prolongation invalide) !")
 
                              SendWebhook("property_expired_error", "Propriété Expirée (Erreur)", 
                                 "Une propriété a été supprimée suite à une erreur de prolongation",
@@ -991,7 +991,7 @@ ESX.RegisterServerCallback("ryze:buy", function(source, cb, pNum, target, number
     if not xPlayer then return cb(false) end
 
     if xPlayer.getJob().name ~= "realestateagent" then
-        print("[Ryze Security] Unauthorized ryze:buy attempt from " .. xPlayer.identifier)
+        print("[PL-Agence] Securite : Unauthorized ryze:buy attempt from " .. xPlayer.identifier)
         return cb(false)
     end
 
@@ -1052,7 +1052,7 @@ AddEventHandler("ryze:sendBilling", function(player, propertyNumber, propertyId)
     if xTarget then
         if xPlayer then
             if xPlayer.getJob().name ~= "realestateagent" then
-                print("[Ryze Security] Unauthorized billing attempt from " .. xPlayer.identifier)
+                print("[PL-Agence] Securite : Unauthorized billing attempt from " .. xPlayer.identifier)
                 return 
             end
             billingStarted[xTarget.source] = {}

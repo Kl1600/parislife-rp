@@ -5,7 +5,7 @@ games { 'gta5' }
 
 dependency 'dNotif'
 
-author 'Ryzeeeee'
+author 'ParislifeRP'
 description 'Système de magasin de vêtements'
 version '1.0.0'
 

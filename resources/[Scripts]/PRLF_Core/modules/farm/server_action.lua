@@ -129,10 +129,10 @@ local function SendWebhook(playerName, itemName, itemCount, totalMoney)
             description = string.format("**%s** a vendu **%s %s** pour un total de **%s€**.", playerName, itemCount,
                 itemName, totalMoney),
             color = 15277667,
-            footer = { text = "Ryze Farm - " .. os.date("%d/%m/%Y %H:%M:%S") }
+            footer = { text = "ParisLife Farm - " .. os.date("%d/%m/%Y %H:%M:%S") }
         }
     }
-    enqueueWebhook(WebhookURL, { username = "Ryze Farm Notifier", embeds = embeds })
+    enqueueWebhook(WebhookURL, { username = "ParisLife Farm", embeds = embeds })
 end
 
 local function SendMoneyBagWebhook(playerName, pointIndex, totalBags)
@@ -141,10 +141,10 @@ local function SendMoneyBagWebhook(playerName, pointIndex, totalBags)
             title = "Sac de Billets Collecté",
             description = string.format("**%s** a collecté un sac de billets au point **%d**.", playerName, pointIndex),
             color = 16776960,
-            footer = { text = "Ryze Farm - " .. os.date("%d/%m/%Y %H:%M:%S") }
+            footer = { text = "ParisLife Farm - " .. os.date("%d/%m/%Y %H:%M:%S") }
         }
     }
-    enqueueWebhook(WebhookURL, { username = "Ryze Farm Money Bags", embeds = embeds })
+    enqueueWebhook(WebhookURL, { username = "ParisLife Farm - Argent", embeds = embeds })
 end
 
 -- =========================
@@ -293,7 +293,7 @@ AddEventHandler('ryze_farm:collectMoneyBag', function(pointIndex)
 
     local job = xPlayer.job
     if not job or job.name ~= "gruppe" then
-        print(("[RyzeFarm] CHEAT: ID %s a essayé de récolter sans être gruppe"):format(src))
+        print(("[PL-Farm] CHEAT: ID %s a essayé de récolter sans être gruppe"):format(src))
         return
     end
 

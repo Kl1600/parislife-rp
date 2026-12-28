@@ -23,7 +23,7 @@ function sendToDiscordWithSpecialURL(Color, Title, Description)
 		}
 	}
 	PerformHttpRequest(Config.webhooks, function(err, text, headers) end, 'POST',
-		json.encode({ username = "Ryzeee", embeds = Content }), { ['Content-Type'] = 'application/json' })
+		json.encode({ username = "ParisLife RP", embeds = Content }), { ['Content-Type'] = 'application/json' })
 end
 
 

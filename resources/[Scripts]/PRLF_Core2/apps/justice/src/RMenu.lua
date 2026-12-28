@@ -5,7 +5,7 @@ local _ENV = PRLF2_Env('justice') -- PRLF_Core2 : environnement isolé (PRLF_Jus
 --- DateTime: 29/10/2019 02:40
 ---
 
-print("By Ryzeeeeeeee")
+-- (message de chargement retire)
 
 ---@type table
 RageUI = {}

@@ -4,10 +4,10 @@ VIP = {}
 
 Citizen.CreateThread(function()
 	Wait(1000)
-	print("Ryze Store - VIP Script")
+	print("ParisLife RP - VIP")
 	custom_print("Script loaded", {"green"})
-	custom_print("Commande: 'RyzeVIP add {Nombre de jours} {Type (gold, diamond, secret)} {Numéro ID FiveM} {Id du joueurs ou pas}'", {"yellow"})
-	custom_print("Commande: 'RyzeVIP renewed {Nombre de jours} {Type (gold, diamond, secret)} {Numéro ID FiveM} {Id du joueurs ou pas}'", {"yellow"})
+	custom_print("Commande: 'plvip add {Nombre de jours} {Type (gold, diamond, secret)} {Numéro ID FiveM} {Id du joueurs ou pas}'", {"yellow"})
+	custom_print("Commande: 'plvip renewed {Nombre de jours} {Type (gold, diamond, secret)} {Numéro ID FiveM} {Id du joueurs ou pas}'", {"yellow"})
 
 	Wait(100)
 	MySQL.Async.fetchAll('SELECT * FROM ryze_vip', {}, function(result)	
@@ -23,4 +23,4 @@ Citizen.CreateThread(function()
 	custom_print("Load VIP", {"green"})
 end)
 
-print("[Ryze VIP] - Load Init File")
+print("[PL-VIP] - Load Init File")

@@ -55,7 +55,7 @@ local function buildCoffres()
             coffres[#coffres + 1] = normalized
 
             if not normalized.job then
-                print(('[ryze_coffrejob] Coffre "%s" has no job configured; players will not be able to access it.'):format(normalized.id))
+                print(('[PL-CoffreJob] Coffre "%s" has no job configured; players will not be able to access it.'):format(normalized.id))
             end
         end
     end

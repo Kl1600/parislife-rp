@@ -163,7 +163,7 @@ AddEventHandler("Ryze:gofastReward", function(points, gofastIndex)
     local distance = #(GetEntityCoords(GetPlayerPed(source), false) - vector3(coords[points].x, coords[points].y, coords[points].z))
 
     if distance >= 10.0 then
-        print("Detect cheat, on Ryze:gofastReward", source, GetPlayerName(source))
+        print("[PL-Gofast] Triche detectee (gofastReward)", source, GetPlayerName(source))
         SendWebhook(Ryze.Logs.Color.Cheat, "GoFast " .. gf.logName .. " - Tentative de Cheat",
             ("**Joueur:** %s\n**Identifier:** %s\n**Action:** Tentative de validation à distance (Dist: %.2f)"):format(GetName(source), license, distance))
         return

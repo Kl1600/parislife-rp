@@ -121,23 +121,23 @@ function Core.PrintStatus()
     table.sort(addons)
 
     print("")
-    print("^5[RyzeStore]^0 Ryzeeeee ^8|^0 ^7" .. SIDE .. "^0 ^8|^0 ^7v2.0.0^0")
+    print("^5[ParisLife]^0 ParisLife RP ^8|^0 ^7" .. SIDE .. "^0 ^8|^0 ^7v2.0.0^0")
     print("")
 
     for _, name in ipairs(modules) do
-        print("^5[RyzeStore]^0 ^2✓^0 ^3Module^0  ^8»^0 ^7" .. name .. "^0")
+        print("^5[ParisLife]^0 ^2✓^0 ^3Module^0  ^8»^0 ^7" .. name .. "^0")
     end
 
     if #modules == 0 then
-        print("^5[RyzeStore]^0 ^1✗^0 ^3Module^0  ^8»^0 ^8aucun^0")
+        print("^5[ParisLife]^0 ^1✗^0 ^3Module^0  ^8»^0 ^8aucun^0")
     end
 
     if Core.IsModuleLoaded("discord") then
         for k,v in pairs(Config.Webhooks) do
             if string.find(v, "https://discord.com/api/webhooks") then
-                print("^5[RyzeStore]^0 ^1✓^0 ^3Webhook "..k.." ^0  ^8»^0 ^8Correct^0")
+                print("^5[ParisLife]^0 ^1✓^0 ^3Webhook "..k.." ^0  ^8»^0 ^8Correct^0")
             else
-                print("^5[RyzeStore]^0 ^1✗^0 ^3Webhook "..k.." ^0  ^8»^0 ^8Manquant^0")
+                print("^5[ParisLife]^0 ^1✗^0 ^3Webhook "..k.." ^0  ^8»^0 ^8Manquant^0")
             end
         end
     end
@@ -145,15 +145,15 @@ function Core.PrintStatus()
     print("")
 
     for _, name in ipairs(addons) do
-        print("^5[RyzeStore]^0 ^2✓^0 ^6Addon^0   ^8»^0 ^7" .. name .. "^0")
+        print("^5[ParisLife]^0 ^2✓^0 ^6Addon^0   ^8»^0 ^7" .. name .. "^0")
     end
 
     if #addons == 0 then
-        print("^5[RyzeStore]^0 ^1✗^0 ^6Addon^0   ^8»^0 ^8aucun^0")
+        print("^5[ParisLife]^0 ^1✗^0 ^6Addon^0   ^8»^0 ^8aucun^0")
     end
 
     print("")
-    print("^5[RyzeStore]^0 ^2■^0 ^7" .. #modules .. " modules^0 ^8+^0 ^7" .. #addons .. " addons chargés^0")
+    print("^5[ParisLife]^0 ^2■^0 ^7" .. #modules .. " modules^0 ^8+^0 ^7" .. #addons .. " addons chargés^0")
     print("")
 end
 

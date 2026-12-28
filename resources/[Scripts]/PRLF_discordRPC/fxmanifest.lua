@@ -4,8 +4,8 @@ fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
 
-author 'Ryzee'
-description 'Ryze Core ON TOP BEZOULE'
+author 'ParislifeRP'
+description 'ParisLife RP - Core'
 version '2.1.0'
 
 ui_page 'web/index.html'

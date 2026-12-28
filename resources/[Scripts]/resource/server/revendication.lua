@@ -85,7 +85,7 @@ AddEventHandler("revendication:requestOpportunity", function(target, item)
 
     if playerRev[src] then
         TriggerClientEvent('revendication:notify', src, Lang("already_pending"))
-        print(("[Ryzeee] - Player %s tried to request a new revendication while already having one."):format(src))
+        print(("[PL-Revendication] - Player %s tried to request a new revendication while already having one."):format(src))
         return
     end
 
@@ -105,7 +105,7 @@ AddEventHandler("revendication:requestOpportunity", function(target, item)
     playerRev[target] = revId
 
     TriggerClientEvent('revendication:notify', src, Lang("request_sent"))
-    print(("[Ryzeee] - Received revendication request (revId=%s) for item: %s"):format(revId, item))
+    print(("[PL-Revendication] - Received revendication request (revId=%s) for item: %s"):format(revId, item))
 
     TriggerClientEvent("revendication:requestOpportunity", target, revId, src, item)
 end)

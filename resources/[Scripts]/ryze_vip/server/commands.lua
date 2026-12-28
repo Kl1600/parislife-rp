@@ -24,7 +24,7 @@ RegisterCommand("vip", function(source, args, raw)
 	end
 end)
 
-print("[Ryze VIP] - Load Commands File")
+print("[PL-VIP] - Load Commands File")
 
 -- =====================================================================
 --  ParislifeRP : /givevip <type> <id> — donne un VIP de 30 jours

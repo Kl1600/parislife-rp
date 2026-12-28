@@ -30,4 +30,4 @@ AddEventHandler("esx:playerLoaded", function(source)
     end)
 end)
 
-print("[Ryze VIP] - Load Events File")
+print("[PL-VIP] - Load Events File")

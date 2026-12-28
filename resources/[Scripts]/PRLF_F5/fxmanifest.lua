@@ -2,7 +2,7 @@ shared_script '@WaveShield/resource/include.lua'
 
 fx_version 'cerulean'
 games { 'gta5' }
-author 'Ryzeee'
+author 'ParislifeRP'
 
 lua54 'yes'
 

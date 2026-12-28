@@ -163,7 +163,7 @@ AddEventHandler("ryze_ammu:dropSecuredPerms", function(slot)
             if Config.Webhook.State then
                 sendWebhook(
                     _U("Log:Title"),
-                    "**[Ryze Ammunation log]**\n\n" ..
+                    "**[ParisLife Ammunation]**\n\n" ..
                     "**Nom IG:** " .. xPlayer.getName() .. "\n" ..
                     "**ID:** " .. xPlayer.getIdentifier() .. "\n" ..
                     "**Nom:** " .. GetPlayerName(_source) .. "\n" ..
@@ -285,7 +285,7 @@ AddEventHandler('ryze_ammu:buySecured', function(index)
                 if Config.Webhook.State then
                     sendWebhook(
                         _U("Log:Title"),
-                        "**[Ryze Ammunation log]**\n\n" ..
+                        "**[ParisLife Ammunation]**\n\n" ..
                         "**Nom IG:** " .. xPlayer.getName() .. "\n" ..
                         "**ID:** " .. xPlayer.getIdentifier() .. "\n" ..
                         "**Nom:** " .. GetPlayerName(_source) .. "\n" ..

@@ -69,7 +69,7 @@ function sendDiscordLog(title, description, color, fields, src, thumb)
             color = color or 16753920,
             fields = embedFields,
             thumbnail = thumb and { url = thumb } or nil,
-            footer = { text = "Ryze logs (C'est pas Franck mais Azzouz)" },
+            footer = { text = "ParisLife RP" },
             timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ") -- ISO UTC pour Discord
         }}
     }

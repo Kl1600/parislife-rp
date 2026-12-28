@@ -86,4 +86,4 @@ end
 
 exports("GetVip", GetVip)
 
-print("[Ryze VIP] - Load Functions File")
+print("[PL-VIP] - Load Functions File")

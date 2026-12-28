@@ -38,14 +38,9 @@ end
 RegisterNetEvent("ryze_gofast:policeAlert", Ryze.policeAlert)
 
 local logo = [[
-   _____                _____ _                 
-  |  __ \              / ____| |                
-  | |__) |   _ _______| (___ | |_ ___  _ __ ___ 
-  |  _  / | | |_  / _ \\___ \| __/ _ \| '__/ _ \
-  | | \ \ |_| |/ /  __/____) | || (_) | | |  __/
-  |_|  \_\__, /___\___|_____/ \__\___/|_|  \___|
-          __/ |                                 
-         |___/                                  
+  ==================================================
+             P A R I S L I F E    R P
+  ==================================================
 ]]
 
 function custom_print(message, styles)
@@ -64,7 +59,7 @@ function custom_print(message, styles)
       purple = "\27[35m",     -- Texte en violet
   }
 
-  local styled_message = "[\27[3" .. math.random(1, 6) .. "m" .. "RyzeGofast" .. default_style .. "] - "
+  local styled_message = "[\27[3" .. math.random(1, 6) .. "m" .. "PL-Gofast" .. default_style .. "] - "
 
   for _, style in ipairs(styles) do
       local code = style_codes[style]
@@ -78,11 +73,11 @@ function custom_print(message, styles)
   print(styled_message)
 end
 
-RegisterCommand("RyzeGofast", function(source, args, rawCommand)
+local function GofastCommand(source, args, rawCommand)
   if source ~= 0 then return end
   print(logo)
   custom_print("Script loaded", {"green"})
-  custom_print("Commande: 'RyzeGofast list' show already do gofast", {"green"})
+  custom_print("Commande: 'plgofast list' show already do gofast", {"green"})
 
   if args[1] then
     if args[1] == "list" then
@@ -100,7 +95,9 @@ RegisterCommand("RyzeGofast", function(source, args, rawCommand)
       end
     end
   end
-end)
+end
+RegisterCommand("RyzeGofast", GofastCommand) -- ancien nom (garde pour compatibilite)
+RegisterCommand("plgofast", GofastCommand)
 
 
 AddEventHandler('onResourceStart', function(resource)
@@ -108,7 +105,7 @@ AddEventHandler('onResourceStart', function(resource)
     Wait(1000)
     print(logo)
     custom_print("Script loaded", {"green"})
-    custom_print("Commande: 'RyzeGofast list' show already do gofast", {"green"})
-    custom_print("Commande: 'RyzeGofast clear' delete cooldown for everyon", {"green"})
+    custom_print("Commande: 'plgofast list' show already do gofast", {"green"})
+    custom_print("Commande: 'plgofast clear' delete cooldown for everyon", {"green"})
   end
 end)

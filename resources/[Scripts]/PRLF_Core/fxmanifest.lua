@@ -5,7 +5,7 @@ fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
 
-author 'Ryze / ParislifeRP'
+author 'ParislifeRP'
 description 'PRLF_Core : garage, location, evenements, peage, LTD, ammunation, farm, boutique, pole emploi, coiffeur, tatouage, banque, lits, accidents'
 version '1.5.0'
 

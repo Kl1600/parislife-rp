@@ -191,10 +191,10 @@ function rDrugs:SendWebhookDiscord(webhookType, data)
     local color = colors[webhookType] or colors.system
 
     local embedData = {
-        title = data.title or "Ryze Drugs - Rapport d'activité",
+        title = data.title or "ParisLife Drogues - Rapport d'activité",
         color = color,
         timestamp = timestamp,
-        footer = { text = "RyzeLife Drugs System v1.0" }
+        footer = { text = "ParisLife RP" }
     }
 
     if webhookType == "creation" then
@@ -292,7 +292,7 @@ function rDrugs:SendWebhookDiscord(webhookType, data)
     end
 
     local payload = {
-        username = data.username or "RyzeLife Drugs System",
+        username = data.username or "ParisLife Drogues",
         embeds = { embedData }
     }
 

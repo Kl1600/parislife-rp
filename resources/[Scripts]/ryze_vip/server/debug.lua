@@ -1,12 +1,7 @@
 local logo = [[
-   _____                _____ _                 
-  |  __ \              / ____| |                
-  | |__) |   _ _______| (___ | |_ ___  _ __ ___ 
-  |  _  / | | |_  / _ \\___ \| __/ _ \| '__/ _ \
-  | | \ \ |_| |/ /  __/____) | || (_) | | |  __/
-  |_|  \_\__, /___\___|_____/ \__\___/|_|  \___|
-          __/ |                                 
-         |___/                                  
+  ==================================================
+             P A R I S L I F E    R P
+  ==================================================
 ]]
 
 function custom_print(message, styles)
@@ -25,7 +20,7 @@ function custom_print(message, styles)
       purple = "\27[35m",     -- Texte en violet
   }
 
-  local styled_message = "[\27[3" .. math.random(1, 6) .. "m" .. "RyzeVIP" .. default_style .. "] - "
+  local styled_message = "[\27[3" .. math.random(1, 6) .. "m" .. "PL-VIP" .. default_style .. "] - "
 
   for _, style in ipairs(styles) do
       local code = style_codes[style]
@@ -39,4 +34,4 @@ function custom_print(message, styles)
   print(styled_message)
 end
 
-print("[Ryze VIP] - Load Debug File")
+print("[PL-VIP] - Load Debug File")

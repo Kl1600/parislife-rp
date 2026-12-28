@@ -4,7 +4,7 @@
 --- DateTime: 29/10/2019 02:40
 ---
 
-print("By Ryzeeeeeeee")
+-- (message de chargement retire)
 
 ---@type table
 RageUI = {}

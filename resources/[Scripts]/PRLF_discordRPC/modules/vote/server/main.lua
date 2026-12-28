@@ -46,7 +46,7 @@ local vote = {
 AddEventHandler("onResourceStart", function(resourceName)
     if (resourceName == GetCurrentResourceName()) then
         math.randomseed(GetGameTimer() + os.time())
-        print("^5[RyzeStore]^0 Ryzeeeee Vote ^8|^0 ^7 Load   ^0")
+        print("^5[ParisLife]^0 Vote ^8|^0 ^7 Load   ^0")
     end
 end)
 
@@ -167,5 +167,5 @@ end, false)
 
 RegisterCommand("gtrheihuth", function()
     local wonReward = GetRandomReward(vote.rewards)
-    Discord.sendLog(vote.webhook, 'content', string.format("Merci %s pour ton vote, tu viens de gagner en récompense %s, tu pourras re-voter dans 3h", "Ryzeee Ryzeee", wonReward.label))
+    Discord.sendLog(vote.webhook, 'content', string.format("Merci %s pour ton vote, tu viens de gagner en récompense %s, tu pourras re-voter dans 3h", "(test)", wonReward.label))
 end)

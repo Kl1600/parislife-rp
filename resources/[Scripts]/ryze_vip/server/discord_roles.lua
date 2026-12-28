@@ -42,13 +42,13 @@ local function Process()
                         table.insert(queue, 1, job)
                         Wait(2000)
                     elseif code ~= 204 and code ~= 404 then
-                        print(("^3[Ryze VIP] Discord %s rôle %s pour %s : erreur %s^0"):format(job.method, job.role, job.discord, tostring(code)))
+                        print(("^3[PL-VIP] Discord %s rôle %s pour %s : erreur %s^0"):format(job.method, job.role, job.discord, tostring(code)))
                     end
                     done = true
                 end, job.method, "", {
                     ["Authorization"] = "Bot " .. token,
                     ["Content-Type"] = "application/json",
-                    ["X-Audit-Log-Reason"] = "Ryze VIP",
+                    ["X-Audit-Log-Reason"] = "ParisLife VIP",
                 })
                 local t = GetGameTimer()
                 while not done and GetGameTimer() - t < 10000 do Wait(50) end
@@ -147,7 +147,7 @@ end)
 CreateThread(function()
     Wait(15000)
     if not Token() then
-        print("^3[Ryze VIP] Rôles Discord désactivés : ajoute « set ryze_vip_discord_token \"...\" » dans le server.cfg^0")
+        print("^3[PL-VIP] Rôles Discord désactivés : ajoute « set ryze_vip_discord_token \"...\" » dans le server.cfg^0")
         return
     end
     for fivemID in pairs(VIP or {}) do
@@ -156,4 +156,4 @@ CreateThread(function()
     end
 end)
 
-print("[Ryze VIP] - Load Discord Roles File")
+print("[PL-VIP] - Load Discord Roles File")
