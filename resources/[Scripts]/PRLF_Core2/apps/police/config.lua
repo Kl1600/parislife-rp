@@ -1049,7 +1049,7 @@ Config.Jobs    = {
 					label = "> Brigadier | ~h~Pistolet",
 					grade = { "boss", "brigadier", "brigadierchef", "marechal", "gendarmecontrat", "gendarmecarriere", "marechallogis", "adjudant", "adjudantchef", "major", "aspirant", "eleveoffi", "souslieut", "lieutenant", "capitaine", "commandant", "lieutco", "genbri", "gendivi", "gencorp" },
 					items = {
-						{ Items = "WEAPON_PISTOL", Count = 1 }
+						{ Items = "WEAPON_COMBATPISTOL", Count = 1 }
 					}
 				},
 				{
