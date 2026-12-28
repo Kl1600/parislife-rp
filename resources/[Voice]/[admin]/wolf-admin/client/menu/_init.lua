@@ -47,6 +47,9 @@ menu_gestion_player_veh = createSubMenu(menu_gestion_player_advenced, Lang['main
 
 menu_gestion_jobs = createSubMenu(main_menu, "Gestion métier", "Liste des métiers")
 menu_gestion_jobs_players = createSubMenu(menu_gestion_jobs, "Employés", "Gestion des employés")
+-- ParislifeRP : coffres d'entreprise
+menu_gestion_jobs_coffres = createSubMenu(menu_gestion_jobs, "Coffres", "Coffres de l'entreprise")
+menu_gestion_jobs_coffre = createSubMenu(menu_gestion_jobs_coffres, "Coffre", "Actions sur le coffre")
 menu_gestion_groups = createSubMenu(main_menu, "Gestion Groupe/Cité", "Liste des groupes")
 menu_gestion_groups_players = createSubMenu(menu_gestion_groups, "Membres", "Gestion des membres")
 menu_staff_leaderboard = createSubMenu(main_menu, "Classement Staff", "Performance du staff")
@@ -104,7 +107,8 @@ RegisterCommand("adminmenu_pos", function(source, args)
             menu_player_identity, menu_gestion_player_screenshot, menu_gestion_player_note,
             menu_gestion_player_jail, menu_gestion_player_kick, menu_gestion_player_warn,
             menu_gestion_player_ban, menu_my_option, menu_gestion_player_veh, menu_gestion_jobs,
-            menu_gestion_jobs_players, menu_gestion_groups, menu_gestion_groups_players,
+            menu_gestion_jobs_players, menu_gestion_jobs_coffres, menu_gestion_jobs_coffre,
+            menu_gestion_groups, menu_gestion_groups_players,
             menu_staff_leaderboard, menu_gestion_veh, menu_gestion_veh_custom, menu_gestion_veh_troll,
             menu_gestion_grade, Menu_report, Menu_report2, menu_staff_objects, menu_give_items, menu_gestion_player_sort,
             menu_vehicle_catalogue, menu_vehicle_catalogue_list

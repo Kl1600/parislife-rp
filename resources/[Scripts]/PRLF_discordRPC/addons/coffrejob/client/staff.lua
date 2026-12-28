@@ -107,7 +107,7 @@ local function openList(data, jobsByName, onlyJob)
         local job = jobsByName[coffre.job]
         options[#options + 1] = {
             title = coffre.label,
-            description = ('%s - accès dès : %s'):format(job and job.label or coffre.job, gradeLabel(job, coffre.min_grade)),
+            description = ('%s - accès : %s'):format(job and job.label or coffre.job, coffre.access or '-'),
             icon = 'box-archive',
             onSelect = function() manageCoffre(coffre, job) end,
         }
@@ -174,4 +174,29 @@ AddEventHandler('prlf_coffres:openList', function(jobName)
     local data, jobsByName = loadFor(jobName)
     if not data then return end
     openList(data, jobsByName, jobName)
+end)
+
+-- ---------------------------------------------------------------------
+-- Exports pour le menu staff wolf-admin (liste affichée directement dans le menu)
+-- ---------------------------------------------------------------------
+exports('CoffresList', function(jobName)
+    local data = lib.callback.await('prlf_coffres:data', false)
+    if not data then return nil end
+    local list = {}
+    for _, c in ipairs(data.coffres) do
+        if not jobName or c.job == jobName then list[#list + 1] = c end
+    end
+    return list
+end)
+
+exports('CoffreMove', function(id)
+    local ok, err = lib.callback.await('prlf_coffres:move', false, id)
+    result(ok, err, 'Coffre ~b~déplacé~s~ à ta position.')
+    return ok
+end)
+
+exports('CoffreDelete', function(id)
+    local ok, err = lib.callback.await('prlf_coffres:delete', false, id)
+    result(ok, err, 'Coffre ~r~supprimé~s~ (son contenu est conservé).')
+    return ok
 end)

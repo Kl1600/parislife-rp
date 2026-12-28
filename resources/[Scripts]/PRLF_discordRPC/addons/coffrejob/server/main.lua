@@ -3,6 +3,7 @@ local registeredStashes = {}
 local coffresById = {}
 local cachedCoffres
 local DbCoffres = {} -- ParislifeRP : coffres créés en jeu (/coffres), chargés depuis prlf_coffres
+local ConfigOverrides = {} -- ParislifeRP : coffres de la config déplacés / supprimés depuis le menu staff
 
 local function normalizeCoords(coords)
     if type(coords) == 'vector3' then
@@ -47,6 +48,17 @@ local function buildCoffres()
             slots = coffre.slots,
             weight = coffre.weight,
         }
+        normalized.origin = 'config'
+
+        -- ParislifeRP : coffre de la config déplacé ou supprimé depuis le menu staff
+        local ov = ConfigOverrides[normalized.id]
+        if ov then
+            if ov.deleted then
+                normalized.coords = nil
+            elseif ov.x then
+                normalized.coords = vector3(ov.x + 0.0, ov.y + 0.0, ov.z + 0.0)
+            end
+        end
 
         if normalized.coords then
             normalized.radius = normalized.radius or 2.0
@@ -74,6 +86,7 @@ local function buildCoffres()
             radius = 2.0,
             slots = 50,
             weight = 500000,
+            origin = 'created',
         }
     end
 
@@ -373,6 +386,22 @@ local function findDbCoffre(id)
     end
 end
 
+local function findConfigCoffre(id)
+    for _, c in ipairs(CoffresJob or {}) do
+        if c.id == id then return c end
+    end
+end
+
+local function accessText(c)
+    if c.minGrade then return ('grade %d et +'):format(c.minGrade) end
+    if type(c.grades) == 'table' and #c.grades > 0 then
+        local list = {}
+        for _, g in ipairs(c.grades) do list[#list + 1] = tostring(g) end
+        return 'grades ' .. table.concat(list, ', ')
+    end
+    return 'tous les grades'
+end
+
 CreateThread(function()
     MySQL.query.await([[
         CREATE TABLE IF NOT EXISTS `prlf_coffres` (
@@ -388,12 +417,25 @@ CreateThread(function()
             PRIMARY KEY (`id`)
         )
     ]])
-    DbCoffres = MySQL.query.await('SELECT id, label, job, min_grade, x, y, z FROM prlf_coffres') or {}
+    -- origin = 'created' (créé en jeu) ou 'config' (coffre de la config déplacé / supprimé)
+    MySQL.query.await("ALTER TABLE `prlf_coffres` ADD COLUMN IF NOT EXISTS `origin` VARCHAR(10) NOT NULL DEFAULT 'created'")
+    MySQL.query.await("ALTER TABLE `prlf_coffres` ADD COLUMN IF NOT EXISTS `deleted` TINYINT NOT NULL DEFAULT 0")
+
+    local rows = MySQL.query.await('SELECT id, label, job, min_grade, x, y, z, origin, deleted FROM prlf_coffres') or {}
+    DbCoffres, ConfigOverrides = {}, {}
+    for _, r in ipairs(rows) do
+        if r.origin == 'config' then
+            ConfigOverrides[r.id] = { x = r.x, y = r.y, z = r.z, deleted = tonumber(r.deleted) == 1 }
+        else
+            DbCoffres[#DbCoffres + 1] = r
+        end
+    end
     reloadCoffres()
-    print(('[PL-Coffres] %d coffre(s) d\'entreprise créé(s) en jeu chargé(s).'):format(#DbCoffres))
+    print(('[PL-Coffres] %d coffre(s) créé(s) en jeu, %d coffre(s) de la config modifié(s).'):format(#DbCoffres, (function()
+        local n = 0 for _ in pairs(ConfigOverrides) do n = n + 1 end return n end)()))
 end)
 
--- liste des entreprises (jobs + grades) et des coffres créés en jeu
+-- liste des entreprises (jobs + grades) et de TOUS les coffres (config + créés en jeu)
 lib.callback.register('prlf_coffres:data', function(src)
     if not isStaff(src) then return false end
     local jobs = MySQL.query.await('SELECT name, label FROM jobs ORDER BY label') or {}
@@ -407,7 +449,19 @@ lib.callback.register('prlf_coffres:data', function(src)
         local j = byJob[g.job_name]
         if j then j.grades[#j.grades + 1] = { grade = g.grade, label = g.label } end
     end
-    return { jobs = jobs, coffres = DbCoffres }
+
+    local list = {}
+    for _, c in ipairs(getCoffres()) do
+        local job = type(c.job) == 'string' and c.job or (type(c.job) == 'table' and c.job[1]) or ''
+        list[#list + 1] = {
+            id = c.id, label = c.label, job = job,
+            x = c.coords.x, y = c.coords.y, z = c.coords.z,
+            origin = c.origin or 'config',
+            access = accessText(c),
+        }
+    end
+    table.sort(list, function(a, b) return (a.job .. a.label) < (b.job .. b.label) end)
+    return { jobs = jobs, coffres = list }
 end)
 
 lib.callback.register('prlf_coffres:create', function(src, job, label, minGrade)
@@ -423,8 +477,8 @@ lib.callback.register('prlf_coffres:create', function(src, job, label, minGrade)
 
     local id = ('prlfcoffre_%s_%d%03d'):format(job, os.time(), math.random(0, 999))
     local xPlayer = ESX.GetPlayerFromId(src)
-    MySQL.insert.await('INSERT INTO prlf_coffres (id, label, job, min_grade, x, y, z, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        { id, label, job, minGrade, coords.x, coords.y, coords.z, xPlayer and xPlayer.identifier or nil })
+    MySQL.insert.await('INSERT INTO prlf_coffres (id, label, job, min_grade, x, y, z, created_by, origin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        { id, label, job, minGrade, coords.x, coords.y, coords.z, xPlayer and xPlayer.identifier or nil, 'created' })
     DbCoffres[#DbCoffres + 1] = { id = id, label = label, job = job, min_grade = minGrade, x = coords.x, y = coords.y, z = coords.z }
     reloadCoffres()
     print(('[PL-Coffres] %s a créé le coffre "%s" (%s, grade min %d)'):format(GetPlayerName(src), label, job, minGrade))
@@ -433,26 +487,51 @@ end)
 
 lib.callback.register('prlf_coffres:move', function(src, id)
     if not isStaff(src) then return false, "Réservé au staff." end
-    local c = findDbCoffre(id)
-    if not c then return false, "Coffre introuvable." end
     local coords = playerCoords(src)
     if not coords then return false, "Position introuvable." end
-    MySQL.update.await('UPDATE prlf_coffres SET x = ?, y = ?, z = ? WHERE id = ?', { coords.x, coords.y, coords.z, id })
-    c.x, c.y, c.z = coords.x, coords.y, coords.z
+
+    local c = findDbCoffre(id)
+    local label
+    if c then
+        MySQL.update.await('UPDATE prlf_coffres SET x = ?, y = ?, z = ? WHERE id = ?', { coords.x, coords.y, coords.z, id })
+        c.x, c.y, c.z = coords.x, coords.y, coords.z
+        label = c.label
+    else
+        local cfg = findConfigCoffre(id)
+        if not cfg then return false, "Coffre introuvable." end
+        MySQL.insert.await([[INSERT INTO prlf_coffres (id, label, job, min_grade, x, y, z, origin, deleted)
+            VALUES (?, ?, ?, 0, ?, ?, ?, 'config', 0)
+            ON DUPLICATE KEY UPDATE x = VALUES(x), y = VALUES(y), z = VALUES(z), deleted = 0]],
+            { id, cfg.label or id, type(cfg.job) == 'string' and cfg.job or '', coords.x, coords.y, coords.z })
+        ConfigOverrides[id] = { x = coords.x, y = coords.y, z = coords.z, deleted = false }
+        label = cfg.label or id
+    end
     registeredStashes[id] = nil -- on ré-enregistre le coffre avec sa nouvelle position
     reloadCoffres()
-    print(('[PL-Coffres] %s a déplacé le coffre "%s" (%s)'):format(GetPlayerName(src), c.label, c.job))
+    print(('[PL-Coffres] %s a déplacé le coffre "%s"'):format(GetPlayerName(src), label))
     return true
 end)
 
 lib.callback.register('prlf_coffres:delete', function(src, id)
     if not isStaff(src) then return false, "Réservé au staff." end
-    local c, index = findDbCoffre(id)
-    if not c then return false, "Coffre introuvable." end
     -- le contenu reste enregistré dans ox_inventory (rien n'est effacé)
-    MySQL.update.await('DELETE FROM prlf_coffres WHERE id = ?', { id })
-    table.remove(DbCoffres, index)
+    local c, index = findDbCoffre(id)
+    local label
+    if c then
+        MySQL.update.await('DELETE FROM prlf_coffres WHERE id = ?', { id })
+        table.remove(DbCoffres, index)
+        label = c.label
+    else
+        local cfg = findConfigCoffre(id)
+        if not cfg then return false, "Coffre introuvable." end
+        MySQL.insert.await([[INSERT INTO prlf_coffres (id, label, job, min_grade, x, y, z, origin, deleted)
+            VALUES (?, ?, ?, 0, 0, 0, 0, 'config', 1)
+            ON DUPLICATE KEY UPDATE deleted = 1]],
+            { id, cfg.label or id, type(cfg.job) == 'string' and cfg.job or '' })
+        ConfigOverrides[id] = { deleted = true }
+        label = cfg.label or id
+    end
     reloadCoffres()
-    print(('[PL-Coffres] %s a supprimé le coffre "%s" (%s)'):format(GetPlayerName(src), c.label, c.job))
+    print(('[PL-Coffres] %s a supprimé le coffre "%s"'):format(GetPlayerName(src), label))
     return true
 end)

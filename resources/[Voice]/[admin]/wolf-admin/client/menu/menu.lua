@@ -1360,21 +1360,93 @@ function RunStaffMenu()
                             TriggerEvent('prlf_coffres:openCreate', jobName)
                         end
                     })
-                    RageUI.Button("Liste des coffres", "Voir, déplacer ou supprimer les coffres de cette entreprise.", { RightLabel = "→" }, true, {
+                    RageUI.Button("Liste des coffres", "Tous les coffres de cette entreprise (config + créés en jeu).", { RightLabel = "→→" }, true, {
                         onSelected = function()
-                            local jobName = selectedJobName
-                            menu_IsOpen_bool = false
-                            RageUI.Visible(menu_gestion_jobs, false)
-                            RageUI.Visible(main_menu, false)
-                            TriggerEvent('prlf_coffres:openList', jobName)
+                            PRLF_CoffresJob = selectedJobName
+                            PRLF_CoffresList = nil -- chargement en cours
+                            PRLF_CoffreDeleteConfirm = false
+                            CreateThread(function()
+                                local ok, list = pcall(function() return exports['PRLF_discordRPC']:CoffresList(PRLF_CoffresJob) end)
+                                PRLF_CoffresList = (ok and list) or {}
+                            end)
                         end
-                    })
+                    }, menu_gestion_jobs_coffres)
 
                     RageUI.Button("~g~Actualiser la liste", nil, {}, true, {
                         onSelected = function()
                             RefreshJobs()
                         end
                     })
+                end)
+
+                -- ParislifeRP : liste des coffres de l'entreprise (PRLF_discordRPC > coffrejob)
+                RageUI.IsVisible(menu_gestion_jobs_coffres, function()
+                    if PRLF_CoffresList == nil then
+                        RageUI.Separator("~c~Chargement des coffres...")
+                        return
+                    end
+                    if #PRLF_CoffresList == 0 then
+                        RageUI.Separator("~r~Aucun coffre pour cette entreprise")
+                        return
+                    end
+                    RageUI.Separator(("~b~%d~s~ coffre(s)"):format(#PRLF_CoffresList))
+                    for i, c in ipairs(PRLF_CoffresList) do
+                        local tag = c.origin == 'created' and "~g~créé en jeu" or "~b~config"
+                        RageUI.Button(c.label, ("Accès : %s\nOrigine : %s"):format(c.access or "-", tag), { RightLabel = "→" }, true, {
+                            onSelected = function()
+                                PRLF_CoffreSelected = c
+                                PRLF_CoffreDeleteConfirm = false
+                            end
+                        }, menu_gestion_jobs_coffre)
+                    end
+                end)
+
+                RageUI.IsVisible(menu_gestion_jobs_coffre, function()
+                    local c = PRLF_CoffreSelected
+                    if not c then
+                        RageUI.Separator("~r~Aucun coffre sélectionné")
+                        return
+                    end
+                    RageUI.Separator(("~b~%s"):format(c.label))
+                    RageUI.Separator(("Accès : ~b~%s"):format(c.access or "-"))
+                    RageUI.Button("Me téléporter au coffre", nil, {}, true, {
+                        onSelected = function()
+                            SetEntityCoords(PlayerPedId(), c.x + 0.0, c.y + 0.0, c.z + 0.0, false, false, false, false)
+                        end
+                    })
+                    RageUI.Button("Déplacer le coffre ici", "Le coffre est remis à ta position actuelle.", {}, true, {
+                        onSelected = function()
+                            CreateThread(function()
+                                local ok = exports['PRLF_discordRPC']:CoffreMove(c.id)
+                                if ok then
+                                    local p = GetEntityCoords(PlayerPedId())
+                                    c.x, c.y, c.z = p.x, p.y, p.z
+                                end
+                            end)
+                        end
+                    })
+                    if not PRLF_CoffreDeleteConfirm then
+                        RageUI.Button("~r~Supprimer le coffre", "Le point disparaît. Le contenu n'est pas effacé.", {}, true, {
+                            onSelected = function()
+                                PRLF_CoffreDeleteConfirm = true
+                            end
+                        })
+                    else
+                        RageUI.Button("~r~Confirmer la suppression", "Appuie encore pour supprimer définitivement ce coffre.", {}, true, {
+                            onSelected = function()
+                                PRLF_CoffreDeleteConfirm = false
+                                CreateThread(function()
+                                    local ok = exports['PRLF_discordRPC']:CoffreDelete(c.id)
+                                    if ok and PRLF_CoffresList then
+                                        for i, v in ipairs(PRLF_CoffresList) do
+                                            if v.id == c.id then table.remove(PRLF_CoffresList, i) break end
+                                        end
+                                        PRLF_CoffreSelected = nil -- « Aucun coffre sélectionné » : retour avec Échap
+                                    end
+                                end)
+                            end
+                        })
+                    end
                 end)
 
                 RageUI.IsVisible(menu_gestion_jobs_players, function()
