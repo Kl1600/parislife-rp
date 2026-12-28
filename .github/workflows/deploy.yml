@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - main
+  # Relance manuelle (onglet Actions > Run workflow) : renvoie tout ce qui a change depuis un commit donne
+  workflow_dispatch:
+    inputs:
+      depuis:
+        description: "Renvoyer les fichiers modifies depuis ce commit (laisser vide = dernier commit seulement)"
+        required: false
+        default: ""
 
 jobs:
   deploy:
@@ -24,10 +31,10 @@ jobs:
           USER: ${{ secrets.SFTP_USER }}
           PASS: ${{ secrets.SFTP_PASSWORD }}
           PORT: ${{ secrets.SFTP_PORT }}
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.inputs.depuis || github.event.before }}
           AFTER: ${{ github.sha }}
         run: |
-          if git cat-file -e "$BEFORE" 2>/dev/null; then RANGE="$BEFORE $AFTER"; else RANGE="HEAD~1 HEAD"; fi
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then RANGE="$BEFORE $AFTER"; else RANGE="HEAD~1 HEAD"; fi
           git diff --name-only --diff-filter=ACMR $RANGE -- resources/ > changed.txt
           if [ ! -s changed.txt ]; then echo "Aucun fichier a deployer"; exit 0; fi
           echo "Fichiers envoyes :"; cat changed.txt
@@ -36,9 +43,12 @@ jobs:
             echo "set net:max-retries 3"
             while IFS= read -r f; do
               d=$(dirname "$f")
+              echo "set cmd:fail-exit no"
               echo "mkdir -p -f \"/$d\""
+              echo "set cmd:fail-exit yes"
               echo "put -O \"/$d\" \"$f\""
             done < changed.txt
             echo "quit"
           } > script.lftp
-          lftp -u "$USER,$PASS" -p "$PORT" "sftp://$HOST" -f script.lftp
+          lftp -u "$USER,$PASS" -p "$PORT" -e "source script.lftp" "sftp://$HOST"
+          echo "Deploiement termine : $(wc -l < changed.txt) fichier(s) envoye(s)."
