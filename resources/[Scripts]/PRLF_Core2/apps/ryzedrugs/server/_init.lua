@@ -1,7 +1,7 @@
 local _ENV = PRLF2_Env('ryzedrugs') -- PRLF_Core2 : environnement isolé (ryze_drugs)
 ESX = exports.es_extended:getSharedObject()
 
-Webhook = "https://discord.com/api/webhooks/1229293877874262036/Qp-EJ2L-FLgUuuPeWCwgR7i4fahr76JaOSA9V5VQAhcHVgzxKVahS4qEDAVAv9-ce6St"
+Webhook = 'illegal'
 
 rDrugs = {
     selling = false,

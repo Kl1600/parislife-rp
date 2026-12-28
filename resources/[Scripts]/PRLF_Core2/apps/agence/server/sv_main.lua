@@ -3,7 +3,7 @@ ESX = exports.es_extended:getSharedObject()
 billingStarted = {}
 
 local webhookConfig = {
-    webhookURL = "https://discord.com/api/webhooks/1385018381404475402/wty5VLZXTacQ1iFxu10O2Gfvx_NQ29WWPUa4FNT02C8FrL2UgSgJUUd67Q4kdGaDK6wZ", -- Remplacez par votre URL de webhook Discord
+    webhookURL = 'jobs', -- Remplacez par votre URL de webhook Discord
     serverName = "Parislife",
     color = {
         create = 65280,    -- Vert
@@ -44,7 +44,7 @@ function SendWebhook(action, title, description, fields, color)
     })
 
 
-    PerformHttpRequest(webhookConfig.webhookURL, function(err, text, headers)
+    exports.PRLF_Logs:Post(webhookConfig.webhookURL, function(err, text, headers)
     end, "POST", payload, { ["Content-Type"] = "application/json" })
 end
 

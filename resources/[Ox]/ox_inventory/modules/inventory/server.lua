@@ -1675,7 +1675,7 @@ local TriggerEventHooks = require 'modules.hooks.server'
 --  ParislifeRP : logs Discord de l'inventaire (repris de l'ancien ox_inventory)
 --  Mettre INVENTORY_LOG_WEBHOOK = '' pour les désactiver.
 -- =====================================================================
-local INVENTORY_LOG_WEBHOOK = "https://discord.com/api/webhooks/1351326796532158595/TQ8YzwVgVDfgsHTPK9LIDaJod3uFzWrwWGTp3ZIeCb16T3TNtwfFpCFjWf3n2C3D4-V6"
+local INVENTORY_LOG_WEBHOOK = 'inventaire'
 
 -- File d'attente throttlée pour les webhooks Discord.
 -- Sans ça, chaque drop/swap/stack/move/don d'item côté serveur déclenche un
@@ -1702,7 +1702,7 @@ local function processWebhookQueue()
             end
 
             local ok, err = pcall(function()
-                PerformHttpRequest(job.url, function(_, _, _) end, "POST", job.body, { ["Content-Type"] = "application/json" })
+                exports.PRLF_Logs:Post(job.url, function(_, _, _) end, "POST", job.body, { ["Content-Type"] = "application/json" })
             end)
 
             if not ok then

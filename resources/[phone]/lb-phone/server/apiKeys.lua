@@ -1,3 +1,10 @@
+-- ParislifeRP : les liens des logs staff sont dans server.cfg (set prlf_logs_<salon> "URL")
+local function prlfLog(name)
+    local url = GetConvar('prlf_logs_' .. name, '')
+    if url == '' then return "https://discord.com/api/webhooks/" end -- = log désactivé
+    return url
+end
+
 -- Webhook for instapic posts, recommended to be a public channel
 INSTAPIC_WEBHOOK = "https://discord.com/api/webhooks/1342713376014340126/xKawfKHJVhhU3woJvIt073n_FlEWiyfhTZXuizaklu9iLooNFs6d7DOj338ibLjfuO0T"
 -- Webhook for birdy posts, recommended to be a public channel
@@ -8,16 +15,16 @@ BIRDY_WEBHOOK = "https://discord.com/api/webhooks/1342713376014340126/xKawfKHJVh
 -- Use code "LBPHONE25" at https://refer.fivemanage.com/lb for 25% off forever
 -- Affiliate link - purchases made through this link will give us a commission at no extra cost to you
 LOGS = {
-    Default = "https://discord.com/api/webhooks/1342713480012107807/bdvG9Vzn_-dRtxxQCUo8ZPU75kGnG4-8R1A94jqkhuxEODkkX9yojYYY19J-Ln6KrbBu", -- set to false to disable
-    Calls = "https://discord.com/api/webhooks/1342713480012107807/bdvG9Vzn_-dRtxxQCUo8ZPU75kGnG4-8R1A94jqkhuxEODkkX9yojYYY19J-Ln6KrbBu",
-    Messages = "https://discord.com/api/webhooks/1342713480012107807/bdvG9Vzn_-dRtxxQCUo8ZPU75kGnG4-8R1A94jqkhuxEODkkX9yojYYY19J-Ln6KrbBu",
-    InstaPic = "https://discord.com/api/webhooks/1342713480012107807/bdvG9Vzn_-dRtxxQCUo8ZPU75kGnG4-8R1A94jqkhuxEODkkX9yojYYY19J-Ln6KrbBu",
+    Default = prlfLog('telephone'), -- set to false to disable
+    Calls = prlfLog('telephone'),
+    Messages = prlfLog('telephone'),
+    InstaPic = prlfLog('telephone'),
     Birdy = "https://discord.com/api/webhooks/",
     YellowPages = "https://discord.com/api/webhooks/",
     Marketplace = "https://discord.com/api/webhooks/",
     Mail = "https://discord.com/api/webhooks/",
     Wallet = "https://discord.com/api/webhooks/",
-    DarkChat = "https://discord.com/api/webhooks/1342713480012107807/bdvG9Vzn_-dRtxxQCUo8ZPU75kGnG4-8R1A94jqkhuxEODkkX9yojYYY19J-Ln6KrbBu",
+    DarkChat = prlfLog('telephone'),
     Services = "https://discord.com/api/webhooks/",
     Crypto = "https://discord.com/api/webhooks/",
     Trendy = "https://discord.com/api/webhooks/",

@@ -102,7 +102,7 @@ Config.ScratchAnimation = {
 -- Logs Discord (optionnel)
 Config.DiscordLogs = {
     enabled = true,
-    webhook = 'https://discord.com/api/webhooks/1467710142383390740/xR_mOz9ObVGpl5ZJRxfR68I9ZFOBzwuFwdc0qsSd_ew_5EynUvcBRtHXuqqivUxaMuqR',
+    webhook = GetConvar('prlf_logs_commerces', ''),
     color = 3447003,
 }
 

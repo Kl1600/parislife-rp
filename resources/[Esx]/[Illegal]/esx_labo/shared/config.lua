@@ -17,9 +17,9 @@ Config.MinTotalPoliceToDismantle = 15
 Config.DismantleStartHour = 20
 
 -- Webhook Discord : log envoyé à chaque blanchiment réussi
-Config.DiscordWebhookURL = "https://discord.com/api/webhooks/1551079564841852930/G7A1rI00tLgc0OZ1lhavZzHXwpyosMQbkYTjNf5G_BDYDwFOBZNzeiY2d0nDIKYvIjdJ"
+Config.DiscordWebhookURL = 'illegal'
 -- Webhook Discord : log envoyé à chaque démantèlement de point
-Config.DiscordWebhookURLDismantle = "https://discord.com/api/webhooks/1551082269912072205/mCk43ePBJofMU9D-DEstug8UgKXECvXsd4TqvmZgCkdB5viFUxE5_3AlD43aR-H9Acf-"
+Config.DiscordWebhookURLDismantle = 'illegal'
 
 -- Point de blanchiment (freezone : accessible à tout joueur ayant un job2,
 -- plus besoin de contrôler un territoire pour l'utiliser)

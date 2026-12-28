@@ -5,7 +5,7 @@ ESX = exports.es_extended:getSharedObject()
 
 Config = Config or {}
 Config.WebhookURL =
-"https://discord.com/api/webhooks/1318387268024668263/YM-B_VrhaTz-xAgnty7zzIDx7R0wCdEllAXcYEya5ym3d-adecNc567eIZD9MIuHS6qj" -- Ici Anzor met le webhook c tout
+'commerces' -- Ici Anzor met le webhook c tout
 
 -- Fonction d'envoi au webhook
 local function SendWebhookMessage(title, description, color)
@@ -22,7 +22,7 @@ local function SendWebhookMessage(title, description, color)
         }
     }
 
-    PerformHttpRequest(Config.WebhookURL, function(err, text, headers) end, 'POST', json.encode({ embeds = embed }),
+    exports.PRLF_Logs:Post(Config.WebhookURL, function(err, text, headers) end, 'POST', json.encode({ embeds = embed }),
         { ['Content-Type'] = 'application/json' })
 end
 

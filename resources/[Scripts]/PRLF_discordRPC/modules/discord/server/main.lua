@@ -52,7 +52,8 @@ function Discord.sendLog(webhook, data, message, color, footer, icon)
         return
     end
 
-    PerformHttpRequest(webhook, function(err, text, headers) end, 'POST',
+    -- ParislifeRP : nom de salon (ex. 'police') -> PRLF_Logs ; vraie URL -> envoi direct (messages joueurs)
+    exports.PRLF_Logs:Post(webhook, function(err, text, headers) end, 'POST',
         json.encode(payload), 
         { ['Content-Type'] = 'application/json' }
     )

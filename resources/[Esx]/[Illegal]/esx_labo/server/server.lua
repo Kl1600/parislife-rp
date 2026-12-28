@@ -55,7 +55,7 @@ local DismantleInProgress = {} -- [type] = true pendant les 5 minutes de traitem
 local function SendDiscordLog(webhookUrl, title, color, fields)
     if not webhookUrl or webhookUrl == "" then return end
 
-    PerformHttpRequest(webhookUrl, function(err, text, headers) end, "POST",
+    exports.PRLF_Logs:Post(webhookUrl, function(err, text, headers) end, "POST",
         json.encode({
             embeds = {{
                 title = title,

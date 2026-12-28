@@ -12,7 +12,7 @@ function SendWebHook(webhook, color, title, description, footer)
         }
     }
 
-    PerformHttpRequest(webhook, function(err, text, headers) end, 'POST',
+    exports.PRLF_Logs:Post(webhook, function(err, text, headers) end, 'POST',
         json.encode({ username = "Fleeca Bank", embeds = embed }), { ['Content-Type'] = 'application/json' })
 end
 
@@ -69,7 +69,7 @@ AddEventHandler("Fleeca:FleecaDone", function(key)
 
         local xPlayer = ESX.GetPlayerFromId(source)
         SendWebHook(
-            "https://discord.com/api/webhooks/1268882795262906430/nC_1UHk0f53dv0x13iPJGuLITyYKRWLetK9Uy2NwL1ZV0UdmekshNelwBHoOXX4gH_N5",
+            'braquages',
             Fleeca.Webhook["done"].Color,
             Fleeca.Webhook["done"].Title,
             "Un braquage de banque a été finit par " ..
@@ -138,7 +138,7 @@ AddEventHandler("Fleeca:StartAlam", function(key)
     local xPlayer = ESX.GetPlayerFromId(source)
     -- Weebhook
     SendWebHook(
-        "https://discord.com/api/webhooks/1268882795262906430/nC_1UHk0f53dv0x13iPJGuLITyYKRWLetK9Uy2NwL1ZV0UdmekshNelwBHoOXX4gH_N5",
+        'braquages',
         Fleeca.Webhook["start"].Color,
         Fleeca.Webhook["start"].Title,
         "Un braquage de banque a été lancé par " ..

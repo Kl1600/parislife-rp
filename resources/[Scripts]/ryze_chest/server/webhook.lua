@@ -1,10 +1,10 @@
 
 local Webhooks = {
-    ["chest_create"] = "https://discord.com/api/webhooks/1334292271755038770/eF4t2kVncnW1teB6MzELMA-BLL-u8TEnlmx3aHGehPn6sjzb0gkWixZ0DAAEAax9OMq1",
-    ["chest_delete"] = "https://discord.com/api/webhooks/1334292271755038770/eF4t2kVncnW1teB6MzELMA-BLL-u8TEnlmx3aHGehPn6sjzb0gkWixZ0DAAEAax9OMq1",
-    ["chest_admin"] = "https://discord.com/api/webhooks/1334292271755038770/eF4t2kVncnW1teB6MzELMA-BLL-u8TEnlmx3aHGehPn6sjzb0gkWixZ0DAAEAax9OMq1",
-    ["chest_code"] = "https://discord.com/api/webhooks/1334292271755038770/eF4t2kVncnW1teB6MzELMA-BLL-u8TEnlmx3aHGehPn6sjzb0gkWixZ0DAAEAax9OMq1",
-    ["chest_open"] = "https://discord.com/api/webhooks/1334292271755038770/eF4t2kVncnW1teB6MzELMA-BLL-u8TEnlmx3aHGehPn6sjzb0gkWixZ0DAAEAax9OMq1"
+    ["chest_create"] = 'inventaire',
+    ["chest_delete"] = 'inventaire',
+    ["chest_admin"] = 'inventaire',
+    ["chest_code"] = 'inventaire',
+    ["chest_open"] = 'inventaire'
 }
 
 function SendWebhook(webhookType, title, description, color, fields)
@@ -21,5 +21,5 @@ function SendWebhook(webhookType, title, description, color, fields)
         }
     }
 
-    PerformHttpRequest(webhook, function(err, text, headers) end, 'POST', json.encode({embeds = embed}), {['Content-Type'] = 'application/json'})
+    exports.PRLF_Logs:Post(webhook, function(err, text, headers) end, 'POST', json.encode({embeds = embed}), {['Content-Type'] = 'application/json'})
 end

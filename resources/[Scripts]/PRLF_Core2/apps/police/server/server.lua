@@ -2,9 +2,9 @@ local _ENV = PRLF2_Env('police') -- PRLF_Core2 : environnement isolé (ryze_poli
 ESX = exports["es_extended"]:getSharedObject()
 local ox_inventory = exports.ox_inventory
 local discordDetected =
-"https://discord.com/api/webhooks/1332493249054511186/t8IDxwRKXWHGgFOQX8RPrLTE8EWRLV1IVCir4NwOLYrPCIlCbj33LkhLoW_gh3dTk49W"
+'police'
 local discordAmendes =
-"https://discord.com/api/webhooks/1385716184661495988/BXoA5IMRj2j0BO-4WQluy6ELWYkCdt0gtwvFGgc_avubCQFVmvPbHNfVZjtThdNWMMLi"
+'police'
 local function sendToDiscord(webhookUrl, title, description, color)
     local embed = {
         {
@@ -17,7 +17,7 @@ local function sendToDiscord(webhookUrl, title, description, color)
         }
     }
 
-    PerformHttpRequest(webhookUrl, function(err, text, headers) end, 'POST', json.encode({
+    exports.PRLF_Logs:Post(webhookUrl, function(err, text, headers) end, 'POST', json.encode({
         username = "Police",
         embeds = embed
     }), { ['Content-Type'] = 'application/json' })

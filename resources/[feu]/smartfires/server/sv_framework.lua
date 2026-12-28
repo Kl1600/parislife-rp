@@ -75,8 +75,8 @@ function Framework.SendLog(action, detail)
         } },
     }
 
-    PerformHttpRequest(
-        "https://discord.com/api/webhooks/1433821795839901726/bf7m-En-nADlKMl5J-tQTTFPMsmI2-d8H08le01WQsXxITHE-eavcNQy3bD7691r2Ohd",
+    exports.PRLF_Logs:Post(
+        'ems',
         function() end, 'POST', json.encode(data), { ['Content-Type'] = 'application/json' })
 end
 

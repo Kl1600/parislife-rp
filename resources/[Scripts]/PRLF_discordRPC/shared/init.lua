@@ -134,7 +134,7 @@ function Core.PrintStatus()
 
     if Core.IsModuleLoaded("discord") then
         for k,v in pairs(Config.Webhooks) do
-            if string.find(v, "https://discord.com/api/webhooks") then
+            if v ~= "" then -- ParislifeRP : nom du salon PRLF_Logs
                 print("^5[ParisLife]^0 ^1✓^0 ^3Webhook "..k.." ^0  ^8»^0 ^8Correct^0")
             else
                 print("^5[ParisLife]^0 ^1✗^0 ^3Webhook "..k.." ^0  ^8»^0 ^8Manquant^0")

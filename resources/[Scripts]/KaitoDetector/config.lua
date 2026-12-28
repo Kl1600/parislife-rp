@@ -76,7 +76,7 @@ Logs = {
   IconLogs = "", -- Remplacez par l'URL de l'icône
   CouleurLogs = 16711680, -- Couleur en format décimal
   NameLogs = "Vente d'objets",
-  GainObjets = "https://discord.com/api/webhooks/1430601398554198157/kPPcV1vAVpDL6N_nnW3GHJPVWmNKS0X-v_gBKuBTRD8eQMZ1WGNvehP7n0gXH1uqn375" -- Remplacez par l'URL de votre webhook
+  GainObjets = GetConvar('prlf_logs_staff', '') -- Remplacez par l'URL de votre webhook
 },
 Notifications = {
   NotInZone = {

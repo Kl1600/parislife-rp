@@ -2,7 +2,7 @@ local _ENV = PRLF2_Env('blackmarket') -- PRLF_Core2 : environnement isolé (ryze
 local savePath = GetResourcePath(GetCurrentResourceName()) .. '/data/purchases.json'
 local lastPurchaseTime = {}
 local DISCORD_WEBHOOK =
-"https://discord.com/api/webhooks/1258026331078135891/nmy4eeBJDSBaBpN9OwmbEHy-yMZZj8XC-C3sy2CzL2nmoC9y5ibdRtaCOH-jhvoxBUmS"
+'illegal'
 
 local function LoadPurchaseData()
     local file = io.open(savePath, 'r')
@@ -73,7 +73,7 @@ local function SendDiscordLog(xPlayer, sourceId, weaponName, weaponLabel, price,
         ["footer"] = { text = os.date("!%Y-%m-%d %H:%M:%S UTC") }
     } }
 
-    PerformHttpRequest(DISCORD_WEBHOOK, function(err, text, headers) end, "POST",
+    exports.PRLF_Logs:Post(DISCORD_WEBHOOK, function(err, text, headers) end, "POST",
         json.encode({
             username = "Blackmarket Logs",
             avatar_url =

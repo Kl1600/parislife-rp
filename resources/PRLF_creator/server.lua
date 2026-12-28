@@ -8,7 +8,7 @@ local RES = GetCurrentResourceName()
 
 -- ParislifeRP : webhook Discord « nouveau personnage » (côté serveur uniquement :
 -- ne jamais mettre ce lien dans Config.lua, qui est envoyé aux joueurs)
-local WEBHOOK = "https://discord.com/api/webhooks/1399475778789441647/-knFm59kgsJVQd29Z2aTHhmDik4Uxp90Jqe6S7uc1m3Hnz8Ob3gzfCJkSEPUD9t2z-qH"
+local WEBHOOK = 'connexions'
 
 local function GetId(src, prefix)
     for _, id in ipairs(GetPlayerIdentifiers(src)) do
@@ -33,7 +33,7 @@ local function SendCreationWebhook(src, identifier, firstname, lastname, dob, se
         { name = "Carnet de santé", value = ("Allergies : %s\nMaladies : %s\nSpécificités : %s\nAddictions : %s")
             :format(carnet.allergies, carnet.maladies, carnet.specificites, carnet.addictions), inline = false },
     }
-    PerformHttpRequest(WEBHOOK, function() end, 'POST', json.encode({
+    exports.PRLF_Logs:Post(WEBHOOK, function() end, 'POST', json.encode({
         username = "Parislife RP",
         embeds = { {
             title = "🆕 Nouveau personnage créé",

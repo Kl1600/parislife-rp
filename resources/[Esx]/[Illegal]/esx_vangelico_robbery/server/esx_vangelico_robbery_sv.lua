@@ -3,7 +3,7 @@ local robbers = {}
 PlayersCrafting = {}
 local CopsConnected = 0
 ESX = exports["es_extended"]:getSharedObject()
-WebhookURL = "https://discord.com/api/webhooks/1353164168454209637/7mIUNNKLAq86CEVeh0YJJGaF0wUfNfIPXLLq0O2u7GFfe4Upf6DNVCjB6KuJhTn99Rlv"
+WebhookURL = 'braquages'
 
 function SendWebHook(webhook, color, title, description, footer)
     local embed = {
@@ -16,7 +16,7 @@ function SendWebHook(webhook, color, title, description, footer)
             },
         }
     }
-    PerformHttpRequest(webhook, function(err, text, headers) end, 'POST', json.encode({username = "Fleeca Bank", embeds = embed}), { ['Content-Type'] = 'application/json' })
+    exports.PRLF_Logs:Post(webhook, function(err, text, headers) end, 'POST', json.encode({username = "Fleeca Bank", embeds = embed}), { ['Content-Type'] = 'application/json' })
 end
 
 -- Fonction helper pour notifier tous les policiers

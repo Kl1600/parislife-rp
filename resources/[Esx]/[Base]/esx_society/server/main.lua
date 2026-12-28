@@ -1,5 +1,5 @@
 
-local webhook = "https://discord.com/api/webhooks/1504242856217284789/40O1m6loAGGukp-bzdpDSbZk4lcz3kvvjoKPLVNrrgNTfs9nA_yau9sMeS9FLzG8u_bd"
+local webhook = 'jobs'
 local Jobs = setmetatable({}, {__index = function(_, key)
 	return ESX.GetJobs()[key]
 end

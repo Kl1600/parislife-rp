@@ -15,7 +15,7 @@ local EventTimers  = {}
 -- ===================== Webhook Discord (serveur uniquement) =====================
 -- ⚠️ Remets ici ta vraie URL de webhook (elle ne doit JAMAIS être dans
 -- shared/config.lua, qui est aussi envoyé aux clients).
-local DISCORD_WEBHOOK_URL   = "https://discord.com/api/webhooks/1551845574838587412/FA62aHVMNQKS-ZCV-tn03mB7Vo8rOqouu4B0_Bh4kO5cQt0mUOiLas00mL0kaBLH-5o9"
+local DISCORD_WEBHOOK_URL   = 'evenements'
 -- ID à ping à la fin du message. Par défaut un rôle (<@&ID>) ; si c'est en
 -- fait un utilisateur, passe DISCORD_PING_IS_ROLE à false.
 local DISCORD_PING_ID       = "1185678498552107121"
@@ -219,7 +219,7 @@ local function SendEventStartWebhook(eventType)
     -- envoi par modules/event/webhook.js : l'image de data/event_images/<type>.png part en pièce jointe
     local ok = pcall(function() exports[GetCurrentResourceName()]:SendEventWebhook(url, payload, eventType, imageUrl) end)
     if not ok then
-        PerformHttpRequest(url, function() end, "POST", payload, { ["Content-Type"] = "application/json" })
+        exports.PRLF_Logs:Post(url, function() end, "POST", payload, { ["Content-Type"] = "application/json" })
     end
 end
 

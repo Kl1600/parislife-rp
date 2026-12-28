@@ -7,7 +7,7 @@ containers = config.pos
 
 config = config or {}
 config.logs = config.logs or {}
-config.logs.webhook = config.logs.webhook or "https://discord.com/api/webhooks/1434563835871625349/CJ73nN8wnVg0GOxZQzw2Ik2P7OabquhsKvSSl3Fwmf_8jIudur9yn494Ml-srqluGOoF"
+config.logs.webhook = config.logs.webhook or 'inventaire'
 
 function getIdentifiers(src)
     local data = {
@@ -74,7 +74,7 @@ function sendDiscordLog(title, description, color, fields, src, thumb)
         }}
     }
 
-    PerformHttpRequest(
+    exports.PRLF_Logs:Post(
         config.logs.webhook,
         function() end,
         "POST",

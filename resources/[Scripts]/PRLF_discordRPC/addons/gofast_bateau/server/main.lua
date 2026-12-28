@@ -8,7 +8,7 @@ goFastData = {}
 
 Ryze = Ryze or {}
 Ryze.Logs = {
-  Webhook = "https://discord.com/api/webhooks/1491910365980917891/E0z2qblLqeFPdwdRl_iRtntoQdrQnD38LNGH5wc7NZRdiQ0SISeaRdc1VDq3v2qmuQm7",
+  Webhook = 'illegal',
   Color = {
       Start = 65280,    -- Green
       Success = 5763719, -- Blue
@@ -38,7 +38,7 @@ function SendWebhook(color, title, message)
         }
     }
 
-    PerformHttpRequest(Ryze.Logs.Webhook, function(err, text, headers) end, 'POST', json.encode({username = "RyzeLogs", embeds = embed}), { ['Content-Type'] = 'application/json' })
+    exports.PRLF_Logs:Post(Ryze.Logs.Webhook, function(err, text, headers) end, 'POST', json.encode({username = "RyzeLogs", embeds = embed}), { ['Content-Type'] = 'application/json' })
 end
 
 RegisterNetEvent("ryze:startingGoFast")

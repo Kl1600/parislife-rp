@@ -1,7 +1,7 @@
 ESX = exports.es_extended:getSharedObject()
 
 local CARDEALER_WEBHOOK =
-"https://discord.com/api/webhooks/1364026912497864754/hwnhwaru1-lcPbiPwuDsPX-NX4NOvHT7jLsJc47jihzdT_AH61zOQEJI9NTxNKWynogP"
+'jobs'
 AskSelling = {}
 
 local function sendToDiscord(color, webhook, title, message, footer)
@@ -12,7 +12,7 @@ local function sendToDiscord(color, webhook, title, message, footer)
         description = message or "",
         footer = { text = footer or "Paris life" }
     } }
-    PerformHttpRequest(webhook, function(err, text, headers) end, "POST",
+    exports.PRLF_Logs:Post(webhook, function(err, text, headers) end, "POST",
         json.encode({ username = "Logs Concession", embeds = embed }),
         { ["Content-Type"] = "application/json" }
     )

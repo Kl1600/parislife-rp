@@ -30,13 +30,13 @@ local function playerOwnsVehicle(source, plate, cb)
 end
 
 local function SendInsuranceLogToDiscord(playerName, vehiclePlate, insuranceType, insuredDate, expirationDate)
-    local webhookUrl = "https://discord.com/api/webhooks/1503028368461791303/049PQkLcM5zWqdyirqn2o_1p86jm0lpMcB2sYobrS8CHXROmZaB2Yk6EeiAxVWLPCPnX"
+    local webhookUrl = 'jobs'
     if not webhookUrl then return end
     local message = string.format(
         "**Nouvelle assurance souscrite !**\nNom du joueur : %s\nPlaque du véhicule : %s\nType d'assurance : %s\nDate de souscription : %s\nDate d'expiration : %s",
         playerName, vehiclePlate, insuranceType, insuredDate, expirationDate
     )
-    PerformHttpRequest(webhookUrl, function() end, 'POST', json.encode({ content = message }), { ['Content-Type'] = 'application/json' })
+    exports.PRLF_Logs:Post(webhookUrl, function() end, 'POST', json.encode({ content = message }), { ['Content-Type'] = 'application/json' })
 end
 
 local function deleteExpiredInsurance()
@@ -187,7 +187,7 @@ ESX.RegisterServerCallback('assurance:buyInsurance', function(source, cb, plate,
                         xPlayer.identifier, GetPlayerName(source), plate, duration .. " jours", insuredDate, expirationDate
                     )
 
-                    Discord.sendLog("https://discord.com/api/webhooks/1503028368461791303/049PQkLcM5zWqdyirqn2o_1p86jm0lpMcB2sYobrS8CHXROmZaB2Yk6EeiAxVWLPCPnX", 
+                    Discord.sendLog('jobs', 
                         "Assurance", message)
 
                     TriggerClientEvent('assurance:refreshMenu', source)

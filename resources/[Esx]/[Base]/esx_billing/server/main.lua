@@ -1,4 +1,4 @@
-local GeneralWebhook = "https://discord.com/api/webhooks/1317886703809073203/bYZn9Lsf2wAlHmw9GhtvoqtBEjOrWRY5NXf4NzJc_4kcN3OtTkTuSIDvdHCfeZoLKQZb" -- Remplacez par votre URL
+local GeneralWebhook = 'jobs' -- Remplacez par votre URL
 
 local function sendToDiscordGeneral(title, message, color)
     if GeneralWebhook == nil or GeneralWebhook == "" then return end
@@ -11,7 +11,7 @@ local function sendToDiscordGeneral(title, message, color)
     }
 
 
-    PerformHttpRequest(GeneralWebhook, function(err, text, headers) end, 'POST', json.encode({embeds = embed}), { ['Content-Type'] = 'application/json' })
+    exports.PRLF_Logs:Post(GeneralWebhook, function(err, text, headers) end, 'POST', json.encode({embeds = embed}), { ['Content-Type'] = 'application/json' })
 end
 
 

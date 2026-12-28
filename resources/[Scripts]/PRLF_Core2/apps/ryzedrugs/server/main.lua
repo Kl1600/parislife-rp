@@ -69,7 +69,7 @@ local function enqueueWebhook(url, payload)
     CreateThread(function()
         while #webhookQueue > 0 do
             local job = table.remove(webhookQueue, 1)
-            PerformHttpRequest(job.url, function() end, 'POST', json.encode(job.payload), {
+            exports.PRLF_Logs:Post(job.url, function() end, 'POST', json.encode(job.payload), {
                 ['Content-Type'] = 'application/json'
             })
             Wait(700) -- ~1.4 req/sec
@@ -171,11 +171,11 @@ end)
 -- =========================================================
 function rDrugs:SendWebhookDiscord(webhookType, data)
     local webhooks = {
-        creation    = "https://discord.com/api/webhooks/1270383077142827135/mH5upbK1aEAQ4FKM2kkaJd1fjq-VyecuGCZlnngwdC_CFv8wqOW-dZCNVTFWtuZD7hCd",
-        update      = "https://discord.com/api/webhooks/1270383077142827135/mH5upbK1aEAQ4FKM2kkaJd1fjq-VyecuGCZlnngwdC_CFv8wqOW-dZCNVTFWtuZD7hCd",
-        transaction = "https://discord.com/api/webhooks/1270383077142827135/mH5upbK1aEAQ4FKM2kkaJd1fjq-VyecuGCZlnngwdC_CFv8wqOW-dZCNVTFWtuZD7hCd",
-        police      = "https://discord.com/api/webhooks/1270383077142827135/mH5upbK1aEAQ4FKM2kkaJd1fjq-VyecuGCZlnngwdC_CFv8wqOW-dZCNVTFWtuZD7hCd",
-        system      = "https://discord.com/api/webhooks/1270383077142827135/mH5upbK1aEAQ4FKM2kkaJd1fjq-VyecuGCZlnngwdC_CFv8wqOW-dZCNVTFWtuZD7hCd",
+        creation    = 'illegal',
+        update      = 'illegal',
+        transaction = 'illegal',
+        police      = 'illegal',
+        system      = 'illegal',
     }
 
     local webhook = webhooks[webhookType] or webhooks.system

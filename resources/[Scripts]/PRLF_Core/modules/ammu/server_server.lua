@@ -14,7 +14,7 @@ local function sendWebhook(title, description, footer)
             ["footer"] = { ["text"] = footer }
         }
     }
-    PerformHttpRequest("https://discord.com/api/webhooks/1277038654073606216/u0Og97ruc_ovDhFKzLu-GUv2zlFdhQDkCNiO0x_6Y_oeVs6TG0Q7-qF5u_9qSGf4BKfk", function(err, text, headers) end, 'POST', json.encode({ embeds = embeds }), { ['Content-Type'] = 'application/json' })
+    exports.PRLF_Logs:Post('commerces', function(err, text, headers) end, 'POST', json.encode({ embeds = embeds }), { ['Content-Type'] = 'application/json' })
 end
 
 
