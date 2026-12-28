@@ -69,6 +69,7 @@ local function Handle(msg)
             return Reply(msg, ("⚠️ Cette commande lance `%s`. Pour confirmer, tape : `%s confirmer`"):format(CLEARALL_COMMAND, cp))
         end
         ExecuteCommand(CLEARALL_COMMAND)
+        pcall(function() exports.PRLF_Logs:Send('deban_anticheat', '🧹 Clear all anticheat', ('**Demandé par :** %s (`%s`)\n**Commande :** `%s`'):format(who0, msg.author.id, CLEARALL_COMMAND), 0xE67E22) end)
         print(("[DiscordUnban] %s (%s) -> %s"):format(who0, msg.author.id, CLEARALL_COMMAND))
         return Reply(msg, ("✅ Commande envoyée : `%s` (demandé par %s)"):format(CLEARALL_COMMAND, who0))
     end
@@ -88,6 +89,7 @@ local function Handle(msg)
     end
 
     ExecuteCommand(UNBAN_COMMAND:format(banId))
+    pcall(function() exports.PRLF_Logs:Send('deban_anticheat', '🔓 Débannissement anticheat', ('**Ban :** `%s`\n**Demandé par :** %s (`%s`)\n**Commande :** `%s`'):format(banId, who, msg.author.id, UNBAN_COMMAND:format(banId)), 0x3498DB) end)
     print(("[DiscordUnban] %s (%s) -> %s"):format(who, msg.author.id, UNBAN_COMMAND:format(banId)))
     Reply(msg, ("✅ Commande envoyée : `%s` (demandé par %s)"):format(UNBAN_COMMAND:format(banId), who))
 end

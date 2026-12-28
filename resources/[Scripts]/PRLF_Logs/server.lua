@@ -55,6 +55,10 @@ local THEMES_ORDER = {
     { key = 'braquage_banque',     name = '💸・braquage-banque-pop',      label = 'Braquage banque',      color = 0xE67E22, icon = '🏦' },
     { key = 'braquage_bijouterie', name = '💸・braquage-bijouterie',      label = 'Braquage bijouterie',  color = 0xE67E22, icon = '💎' },
     { key = 'cambriolage',         name = '🏠・cambriolage',              label = 'Cambriolages',         color = 0xE67E22, icon = '🏠' },
+    -- catégorie parislife-protect
+    { key = 'taze_anticheat',      name = '🔰・taze-anticheat',           label = 'Taze',                 color = 0xF1C40F, icon = '⚡' },
+    { key = 'bannissements',       name = '🔰・bannissements',            label = 'Bannissements',        color = 0xC0392B, icon = '🔨' },
+    { key = 'deban_anticheat',     name = '🔵・deban-anticheat',          label = 'Débannissements',      color = 0x3498DB, icon = '🔓' },
 }
 
 local THEMES = {}
@@ -242,6 +246,112 @@ local function normalize(theme, body)
     }
 end
 
+-- ----------------------------------------------------------------- ID Discord des joueurs
+-- Ajoute à chaque log un champ « 🆔 Discord » pour chaque joueur cité :
+--   repéré par sa licence / son identifiant, son nom RP, son nom FiveM ou « ID 12 ».
+--   Joueur déconnecté : ID Discord retrouvé dans la table prlf_player_activity.
+local MAX_TAGGED = 5
+local ESX_
+local function esx()
+    if not ESX_ then
+        local ok, obj = pcall(function() return exports.es_extended:getSharedObject() end)
+        if ok then ESX_ = obj end
+    end
+    return ESX_
+end
+
+local function plainFind(hay, needle)
+    return needle and #needle > 0 and hay:find(needle, 1, true) ~= nil
+end
+
+local function onlinePlayers()
+    local list = {}
+    local E = esx()
+    for _, sid in ipairs(GetPlayers()) do
+        local src = tonumber(sid)
+        local p = { src = src, name = GetPlayerName(src) }
+        for _, id in ipairs(GetPlayerIdentifiers(src) or {}) do
+            local kind, val = id:match('^(%w+):(.+)$')
+            if kind == 'license' then p.license = val:lower()
+            elseif kind == 'discord' then p.discord = val end
+        end
+        if E then
+            local ok, xp = pcall(E.GetPlayerFromId, src)
+            if ok and xp then
+                p.identifier = xp.identifier and tostring(xp.identifier):lower() or nil
+                local ok2, rp = pcall(function() return xp.getName() end)
+                if ok2 and type(rp) == 'string' then p.rp = rp end
+            end
+        end
+        list[#list + 1] = p
+    end
+    return list
+end
+
+local function embedText(e)
+    local parts = { e.title or '', e.description or '' }
+    for _, f in ipairs(e.fields or {}) do parts[#parts + 1] = (f.name or '') .. ' : ' .. (f.value or '') end
+    return table.concat(parts, '\n')
+end
+
+local function discordFromDb(identifier)
+    local ok, res = pcall(function()
+        return MySQL.scalar.await('SELECT `discord_id` FROM `prlf_player_activity` WHERE `identifier` = ? LIMIT 1', { identifier })
+    end)
+    if ok and res and tostring(res) ~= '' then return tostring(res):gsub('^discord:', '') end
+    return nil
+end
+
+local function addDiscord(payload)
+    local e = payload.embeds and payload.embeds[1]
+    if not e then return end
+    local text = embedText(e)
+    local low = text:lower()
+    local found, seen = {}, {}
+    local function add(discord, label)
+        if not discord or seen[discord] or #found >= MAX_TAGGED then return end
+        if plainFind(text, '<@' .. discord .. '>') then seen[discord] = true return end -- déjà présent
+        seen[discord] = true
+        found[#found + 1] = ('<@%s> `%s`%s'):format(discord, discord, label and (' • ' .. label) or '')
+    end
+
+    -- numéros « ID 12 » / « (ID: 12) » / « Source : 12 » (pas « ID du ban »)
+    local ids = {}
+    for n in text:gmatch('%f[%w][Ii][Dd]%s*:?%s*`?(%d+)') do ids[tonumber(n)] = true end
+    for n in text:gmatch('[Ss]ource%s*:?%s*`?(%d+)') do ids[tonumber(n)] = true end
+
+    local matchedIdents = {}
+    for _, p in ipairs(onlinePlayers()) do
+        local hit = (p.license and plainFind(low, p.license))
+            or (p.identifier and #p.identifier >= 16 and plainFind(low, p.identifier))
+            or (p.rp and #p.rp >= 5 and plainFind(low, p.rp:lower()))
+            or (p.name and #p.name >= 4 and plainFind(low, p.name:lower()))
+            or ids[p.src]
+        if hit then
+            if p.license then matchedIdents[p.license] = true end
+            if p.identifier then matchedIdents[p.identifier] = true end
+            if p.discord then add(p.discord, (p.rp or p.name or '?') .. ' (ID ' .. p.src .. ')')
+            else found[#found + 1] = ('Pas de Discord lié • %s (ID %s)'):format(p.rp or p.name or '?', p.src) end
+        end
+    end
+
+    -- joueurs déconnectés : identifiants de 40 caractères cités dans le log
+    local lookups = 0
+    for hex in low:gmatch('%x+') do
+        if #hex == 40 and not matchedIdents[hex] and lookups < 3 and #found < MAX_TAGGED then
+            matchedIdents[hex] = true
+            lookups = lookups + 1
+            local d = discordFromDb(hex)
+            if d then add(d, 'hors ligne') end
+        end
+    end
+
+    if #found == 0 then return end
+    e.fields = e.fields or {}
+    if #e.fields >= 25 then return end
+    e.fields[#e.fields + 1] = { name = '🆔 Discord', value = table.concat(found, '\n'):sub(1, 1024), inline = false }
+end
+
 -- ----------------------------------------------------------------- file d'envoi
 local queues = {}
 local function pump(url)
@@ -251,6 +361,8 @@ local function pump(url)
     CreateThread(function()
         while #q.items > 0 do
             local payload = table.remove(q.items, 1)
+            if not payload.__d then pcall(addDiscord, payload) payload.__d = true end
+            local sendPayload = { username = payload.username, embeds = payload.embeds, allowed_mentions = payload.allowed_mentions }
             local waitMs = SEND_INTERVAL
             local p = promise.new()
             PerformHttpRequest(url, function(status, _, headers)
@@ -263,7 +375,7 @@ local function pump(url)
                     print(('^3[PRLF_Logs] Discord a refusé un log (code %s).^0'):format(status))
                 end
                 p:resolve()
-            end, 'POST', json.encode(payload), { ['Content-Type'] = 'application/json' })
+            end, 'POST', json.encode(sendPayload), { ['Content-Type'] = 'application/json' })
             Citizen.Await(p)
             Wait(waitMs)
         end

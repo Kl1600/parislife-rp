@@ -315,7 +315,7 @@ WolfAdmin.Webhook = {
     ["deleteVeh"]          =
     GetConvar('prlf_logs_admin', ''),
     ["ban"]                =
-    GetConvar('prlf_logs_admin', ''),
+    GetConvar('prlf_logs_bannissements', GetConvar('prlf_logs_admin', '')),
     ["kick"]               =
     GetConvar('prlf_logs_admin', ''),
     ["warn"]               =
