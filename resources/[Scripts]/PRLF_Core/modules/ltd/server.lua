@@ -5,7 +5,7 @@ ESX = exports.es_extended:getSharedObject()
 
 Config = Config or {}
 Config.WebhookURL =
-'commerces' -- Ici Anzor met le webhook c tout
+'ltd' -- Ici Anzor met le webhook c tout
 
 -- Fonction d'envoi au webhook
 local function SendWebhookMessage(title, description, color)

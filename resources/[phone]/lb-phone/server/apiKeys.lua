@@ -15,16 +15,16 @@ BIRDY_WEBHOOK = "https://discord.com/api/webhooks/1342713376014340126/xKawfKHJVh
 -- Use code "LBPHONE25" at https://refer.fivemanage.com/lb for 25% off forever
 -- Affiliate link - purchases made through this link will give us a commission at no extra cost to you
 LOGS = {
-    Default = prlfLog('telephone'), -- set to false to disable
-    Calls = prlfLog('telephone'),
-    Messages = prlfLog('telephone'),
-    InstaPic = prlfLog('telephone'),
+    Default = prlfLog('iphone'), -- set to false to disable
+    Calls = prlfLog('iphone'),
+    Messages = prlfLog('iphone'),
+    InstaPic = prlfLog('iphone'),
     Birdy = "https://discord.com/api/webhooks/",
     YellowPages = "https://discord.com/api/webhooks/",
     Marketplace = "https://discord.com/api/webhooks/",
     Mail = "https://discord.com/api/webhooks/",
     Wallet = "https://discord.com/api/webhooks/",
-    DarkChat = prlfLog('telephone'),
+    DarkChat = prlfLog('iphone'),
     Services = "https://discord.com/api/webhooks/",
     Crypto = "https://discord.com/api/webhooks/",
     Trendy = "https://discord.com/api/webhooks/",

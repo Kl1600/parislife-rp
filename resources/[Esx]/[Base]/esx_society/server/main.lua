@@ -1,5 +1,5 @@
 
-local webhook = 'jobs'
+local webhook = 'societe'
 local Jobs = setmetatable({}, {__index = function(_, key)
 	return ESX.GetJobs()[key]
 end

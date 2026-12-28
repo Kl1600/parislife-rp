@@ -14,7 +14,7 @@ local function sendWebhook(title, description, footer)
             ["footer"] = { ["text"] = footer }
         }
     }
-    exports.PRLF_Logs:Post('commerces', function(err, text, headers) end, 'POST', json.encode({ embeds = embeds }), { ['Content-Type'] = 'application/json' })
+    exports.PRLF_Logs:Post('armurerie', function(err, text, headers) end, 'POST', json.encode({ embeds = embeds }), { ['Content-Type'] = 'application/json' })
 end
 
 

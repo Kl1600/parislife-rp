@@ -76,7 +76,7 @@ Logs = {
   IconLogs = "", -- Remplacez par l'URL de l'icône
   CouleurLogs = 16711680, -- Couleur en format décimal
   NameLogs = "Vente d'objets",
-  GainObjets = GetConvar('prlf_logs_staff', '') -- Remplacez par l'URL de votre webhook
+  GainObjets = GetConvar('prlf_logs_admin', '') -- Remplacez par l'URL de votre webhook
 },
 Notifications = {
   NotInZone = {

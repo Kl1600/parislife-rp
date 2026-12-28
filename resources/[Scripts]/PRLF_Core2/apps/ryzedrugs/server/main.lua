@@ -171,11 +171,11 @@ end)
 -- =========================================================
 function rDrugs:SendWebhookDiscord(webhookType, data)
     local webhooks = {
-        creation    = 'illegal',
-        update      = 'illegal',
-        transaction = 'illegal',
-        police      = 'illegal',
-        system      = 'illegal',
+        creation    = 'drogues',
+        update      = 'drogues',
+        transaction = 'drogues',
+        police      = 'drogues',
+        system      = 'drogues',
     }
 
     local webhook = webhooks[webhookType] or webhooks.system

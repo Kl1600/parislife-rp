@@ -76,7 +76,7 @@ function Framework.SendLog(action, detail)
     }
 
     exports.PRLF_Logs:Post(
-        'ems',
+        'feu_bspp',
         function() end, 'POST', json.encode(data), { ['Content-Type'] = 'application/json' })
 end
 

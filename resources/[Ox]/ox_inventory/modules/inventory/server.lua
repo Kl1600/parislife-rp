@@ -1675,7 +1675,7 @@ local TriggerEventHooks = require 'modules.hooks.server'
 --  ParislifeRP : logs Discord de l'inventaire (repris de l'ancien ox_inventory)
 --  Mettre INVENTORY_LOG_WEBHOOK = '' pour les désactiver.
 -- =====================================================================
-local INVENTORY_LOG_WEBHOOK = 'inventaire'
+local INVENTORY_LOG_WEBHOOK = 'log_parislife'
 
 -- File d'attente throttlée pour les webhooks Discord.
 -- Sans ça, chaque drop/swap/stack/move/don d'item côté serveur déclenche un

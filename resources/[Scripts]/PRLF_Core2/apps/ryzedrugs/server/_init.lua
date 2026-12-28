@@ -1,7 +1,7 @@
 local _ENV = PRLF2_Env('ryzedrugs') -- PRLF_Core2 : environnement isolé (ryze_drugs)
 ESX = exports.es_extended:getSharedObject()
 
-Webhook = 'illegal'
+Webhook = 'drogues'
 
 rDrugs = {
     selling = false,

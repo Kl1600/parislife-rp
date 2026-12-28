@@ -795,7 +795,7 @@ end)
 local WIPE_DELAY = 3000 -- ms entre l'expulsion et l'effacement
 
 local function WipeLog(src, name, identifier, cash, bank)
-    WolfAdmin.logs(GetConvar('prlf_logs_staff', ''),
+    WolfAdmin.logs(GetConvar('prlf_logs_wype', ''),
         "Nouvelle personne Wipe",
         ("**Joueur:** %s (%s) \n**Argent liquide**: %s \n**Argent banque**: %s\n**Staff:** %s (%s)"):format(
             tostring(name), tostring(identifier), tostring(cash), tostring(bank),

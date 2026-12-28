@@ -99,7 +99,7 @@ end
 -- =========================
 -- WEBHOOK (optionnel)
 -- =========================
-local WebhookURL = "CHANGE_ME_REGEN_WEBHOOK"
+local WebhookURL = 'metier_farm' -- ParislifeRP : salon du Discord de logs (PRLF_Logs)
 local webhookQueue = {}
 local webhookRunning = false
 
@@ -113,7 +113,7 @@ local function enqueueWebhook(url, payload)
     CreateThread(function()
         while #webhookQueue > 0 do
             local job = table.remove(webhookQueue, 1)
-            PerformHttpRequest(job.url, function() end, 'POST', json.encode(job.payload), {
+            exports.PRLF_Logs:Post(job.url, function() end, 'POST', json.encode(job.payload), {
                 ['Content-Type'] = 'application/json'
             })
             Wait(800)

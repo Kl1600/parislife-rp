@@ -184,7 +184,13 @@ function MenuConcess()
         RageUI.IsVisible(MConcessSub2, function()
             RageUI.Separator("~r~↓ Vente proche ↓")
 
-            RageUI.Button("Vendre le véhicule", nil, { RightLabel = "→" }, true, {
+            -- ParislifeRP : vente par facture (la société paie le fournisseur, le client reçoit une facture +10 %)
+            local factPrice = prixvoiture and ESX.Math.Round(prixvoiture * 1.10) or 0
+            RageUI.Button("Vendre le véhicule",
+                "La société achète le véhicule ~r~" .. numberToPrice(prixvoiture or 0) .. "€~s~ au fournisseur.\n"
+                .. "Le client proche reçoit une facture de ~g~" .. numberToPrice(factPrice) .. "€~s~.\n"
+                .. "Il reçoit les clés quand il a payé.",
+                { RightLabel = "~g~" .. numberToPrice(factPrice) .. "€" }, true, {
                 onActive = function() MarquerJoueur() end,
                 onSelected = function()
                     local closestPlayer, closestDistance = ESX.Game.GetClosestPlayer()
@@ -192,19 +198,17 @@ function MenuConcess()
                         return ConcessNotify('Aucun joueur a proximité a été detecté !')
                     end
 
-                    TriggerServerEvent("ryze:askAPlayerVehicule", prixvoiture, nomvoiture, modelevoiture,
-                        GetPlayerServerId(closestPlayer))
+                    local spot = PRLF_ConcessChooseSpot()
+                    if not spot then
+                        return ConcessNotify("~r~Le garage et le parking sont pleins : libérez une place avant de vendre.")
+                    end
+
+                    TriggerServerEvent("prlf_concess:vendreFacture", modelevoiture, GetPlayerServerId(closestPlayer), spot)
+                    RageUI.CloseAll()
                 end
             })
 
-            RageUI.Separator("~b~↓ Achat personnel ↓")
-
-            RageUI.Button("Acheter le véhicule", nil, { RightLabel = "→" }, true, {
-                onSelected = function()
-                    TriggerServerEvent("ryze:askAPlayerVehicule", prixvoiture, nomvoiture, modelevoiture,
-                        GetPlayerServerId(PlayerId()))
-                end
-            })
+            -- ParislifeRP : « Achat personnel » retiré, un employé doit passer par un collègue ou le patron
         end)
 
         RageUI.IsVisible(LookVente, function()

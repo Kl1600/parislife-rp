@@ -8,7 +8,7 @@ goFastData = {}
 
 Ryze = Ryze or {}
 Ryze.Logs = {
-  Webhook = 'illegal',
+  Webhook = 'gofast',
   Color = {
       Start = 65280,    -- Green
       Success = 5763719, -- Blue

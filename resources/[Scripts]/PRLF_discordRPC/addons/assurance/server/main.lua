@@ -30,7 +30,7 @@ local function playerOwnsVehicle(source, plate, cb)
 end
 
 local function SendInsuranceLogToDiscord(playerName, vehiclePlate, insuranceType, insuredDate, expirationDate)
-    local webhookUrl = 'jobs'
+    local webhookUrl = 'societe'
     if not webhookUrl then return end
     local message = string.format(
         "**Nouvelle assurance souscrite !**\nNom du joueur : %s\nPlaque du véhicule : %s\nType d'assurance : %s\nDate de souscription : %s\nDate d'expiration : %s",
@@ -187,7 +187,7 @@ ESX.RegisterServerCallback('assurance:buyInsurance', function(source, cb, plate,
                         xPlayer.identifier, GetPlayerName(source), plate, duration .. " jours", insuredDate, expirationDate
                     )
 
-                    Discord.sendLog('jobs', 
+                    Discord.sendLog('societe', 
                         "Assurance", message)
 
                     TriggerClientEvent('assurance:refreshMenu', source)

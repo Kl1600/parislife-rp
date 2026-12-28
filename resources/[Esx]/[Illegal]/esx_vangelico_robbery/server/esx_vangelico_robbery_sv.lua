@@ -3,7 +3,7 @@ local robbers = {}
 PlayersCrafting = {}
 local CopsConnected = 0
 ESX = exports["es_extended"]:getSharedObject()
-WebhookURL = 'braquages'
+WebhookURL = 'braquage_bijouterie'
 
 function SendWebHook(webhook, color, title, description, footer)
     local embed = {

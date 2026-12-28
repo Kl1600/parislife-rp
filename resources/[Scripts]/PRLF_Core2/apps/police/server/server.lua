@@ -2,9 +2,9 @@ local _ENV = PRLF2_Env('police') -- PRLF_Core2 : environnement isolé (ryze_poli
 ESX = exports["es_extended"]:getSharedObject()
 local ox_inventory = exports.ox_inventory
 local discordDetected =
-'police'
+'pn_gn_armu'
 local discordAmendes =
-'police'
+'amende_police'
 local function sendToDiscord(webhookUrl, title, description, color)
     local embed = {
         {

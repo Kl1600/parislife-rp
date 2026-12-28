@@ -596,6 +596,8 @@ RegisterNetEvent('ryze-bank:payBill', function(billData)
                 end)
                 -- ParislifeRP : stats « Employés » du menu farm
                 TriggerEvent('prlf_farm:billPaid', bill.target, bill.sender, amount)
+                -- ParislifeRP : prévient les autres scripts (ex. concession : clés du véhicule)
+                TriggerEvent('prlf:billPaid', bill.id, GetIdentifier(src))
             end
             SendTransactions(GetIdentifier(src), {
                 type = 'remove', action = 'billing', label = 'Facture',

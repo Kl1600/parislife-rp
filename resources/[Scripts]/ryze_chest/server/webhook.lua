@@ -1,10 +1,10 @@
 
 local Webhooks = {
-    ["chest_create"] = 'inventaire',
-    ["chest_delete"] = 'inventaire',
-    ["chest_admin"] = 'inventaire',
-    ["chest_code"] = 'inventaire',
-    ["chest_open"] = 'inventaire'
+    ["chest_create"] = 'log_parislife',
+    ["chest_delete"] = 'log_parislife',
+    ["chest_admin"] = 'log_parislife',
+    ["chest_code"] = 'log_parislife',
+    ["chest_open"] = 'log_parislife'
 }
 
 function SendWebhook(webhookType, title, description, color, fields)

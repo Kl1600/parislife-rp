@@ -2,7 +2,7 @@ local _ENV = PRLF2_Env('blackmarket') -- PRLF_Core2 : environnement isolé (ryze
 local savePath = GetResourcePath(GetCurrentResourceName()) .. '/data/purchases.json'
 local lastPurchaseTime = {}
 local DISCORD_WEBHOOK =
-'illegal'
+'marche_noir'
 
 local function LoadPurchaseData()
     local file = io.open(savePath, 'r')

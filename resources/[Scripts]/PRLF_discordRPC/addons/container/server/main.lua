@@ -7,7 +7,7 @@ containers = config.pos
 
 config = config or {}
 config.logs = config.logs or {}
-config.logs.webhook = config.logs.webhook or 'inventaire'
+config.logs.webhook = config.logs.webhook or 'contenaires'
 
 function getIdentifiers(src)
     local data = {

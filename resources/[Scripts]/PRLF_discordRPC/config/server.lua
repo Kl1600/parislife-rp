@@ -1,11 +1,11 @@
 Config = Config or {}
 
 Config.Webhooks = {
-    Disconnect = 'connexions',
-    JobChange = 'jobs',
-    Twitter = 'telephone',
-    Kidnapping = 'braquages',
-    AtmRobbery = 'braquages',
-    LtdRobbery = 'braquages',
-    Gardeavue = 'police'
+    Disconnect = 'deconnexion',
+    JobChange = 'section_metier',
+    Twitter = 'tweet',
+    Kidnapping = 'kidnapping',
+    AtmRobbery = 'atm',
+    LtdRobbery = 'braquage_ltd',
+    Gardeavue = 'log_parislife'
 }

@@ -1,7 +1,7 @@
 ESX = exports.es_extended:getSharedObject()
 
 local CARDEALER_WEBHOOK =
-'jobs'
+'concess'
 AskSelling = {}
 
 local function sendToDiscord(color, webhook, title, message, footer)

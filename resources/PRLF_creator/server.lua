@@ -8,7 +8,7 @@ local RES = GetCurrentResourceName()
 
 -- ParislifeRP : webhook Discord « nouveau personnage » (côté serveur uniquement :
 -- ne jamais mettre ce lien dans Config.lua, qui est envoyé aux joueurs)
-local WEBHOOK = 'connexions'
+local WEBHOOK = 'nouveau_joueur'
 
 local function GetId(src, prefix)
     for _, id in ipairs(GetPlayerIdentifiers(src)) do

@@ -15,7 +15,7 @@ local EventTimers  = {}
 -- ===================== Webhook Discord (serveur uniquement) =====================
 -- ⚠️ Remets ici ta vraie URL de webhook (elle ne doit JAMAIS être dans
 -- shared/config.lua, qui est aussi envoyé aux clients).
-local DISCORD_WEBHOOK_URL   = 'evenements'
+local DISCORD_WEBHOOK_URL   = 'log_parislife'
 -- ID à ping à la fin du message. Par défaut un rôle (<@&ID>) ; si c'est en
 -- fait un utilisateur, passe DISCORD_PING_IS_ROLE à false.
 local DISCORD_PING_ID       = "1185678498552107121"

@@ -69,7 +69,7 @@ AddEventHandler("Fleeca:FleecaDone", function(key)
 
         local xPlayer = ESX.GetPlayerFromId(source)
         SendWebHook(
-            'braquages',
+            'braquage_banque',
             Fleeca.Webhook["done"].Color,
             Fleeca.Webhook["done"].Title,
             "Un braquage de banque a été finit par " ..
@@ -138,7 +138,7 @@ AddEventHandler("Fleeca:StartAlam", function(key)
     local xPlayer = ESX.GetPlayerFromId(source)
     -- Weebhook
     SendWebHook(
-        'braquages',
+        'braquage_banque',
         Fleeca.Webhook["start"].Color,
         Fleeca.Webhook["start"].Title,
         "Un braquage de banque a été lancé par " ..

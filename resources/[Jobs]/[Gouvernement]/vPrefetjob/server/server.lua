@@ -152,7 +152,7 @@ AddEventHandler('ryze:armurerieGouv', function(item, count)
 end)
 
 
-local discordDetected = 'police'
+local discordDetected = 'pn_gn_armu'
 local function sendToDiscord(webhookUrl, title, description, color)
     local embed = {
         {

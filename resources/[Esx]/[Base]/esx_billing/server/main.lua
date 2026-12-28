@@ -1,4 +1,4 @@
-local GeneralWebhook = 'jobs' -- Remplacez par votre URL
+local GeneralWebhook = 'facture' -- Remplacez par votre URL
 
 local function sendToDiscordGeneral(title, message, color)
     if GeneralWebhook == nil or GeneralWebhook == "" then return end
@@ -132,6 +132,8 @@ ESX.RegisterServerCallback('esx_billing:payBill', function(source, cb, billId)
                                 xPlayer.removeAccountMoney('bank', amount)
                                 account.addMoney(amount)
                                 xPlayer.showNotification(_U('paid_invoice', ESX.Math.GroupDigits(amount)))
+                                -- ParislifeRP : prévient les autres scripts (ex. concession : clés du véhicule)
+                                TriggerEvent('prlf:billPaid', billId, xPlayer.identifier)
 
                                 if xTarget then
                                     xTarget.showNotification(_U('received_payment', ESX.Math.GroupDigits(amount)))

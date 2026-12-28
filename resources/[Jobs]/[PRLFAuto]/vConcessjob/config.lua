@@ -52,7 +52,14 @@ Concess.pos = {
 
 	spawnvoiture = {
 		position = {x = -84.1442, y = 84.9000, z = 71.1101, h = 0.3671}
-	}
+	},
+
+	-- ParislifeRP : places du parking à côté de la concession.
+	-- Utilisées quand le petit garage est déjà occupé par un véhicule.
+	-- Une ligne par place : vector4(x, y, z, orientation)
+	parking = {
+		-- vector4(0.0, 0.0, 0.0, 0.0),
+	},
 
 }
 

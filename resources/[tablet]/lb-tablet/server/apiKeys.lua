@@ -22,10 +22,10 @@ API_KEYS = {
 -- Discord webhook or API key for server logs
 -- We recommend https://fivemanage.com/ for logs. Use code "LBLOGS" for 20% off the Logs Pro plan.
 LOG_WEBHOOKS = {
-    Default = prlfLog('police'), -- set to false to disable
-    Police = prlfLog('police'),
-    Ambulance = prlfLog('ems'),
-    Dispatch = prlfLog('police')
+    Default = prlfLog('log_parislife'), -- set to false to disable
+    Police = prlfLog('log_parislife'),
+    Ambulance = prlfLog('log_parislife'),
+    Dispatch = prlfLog('log_parislife')
 }
 
 DISCORD_TOKEN = nil -- you can set a discord bot token here to get the players discord avatar for logs

@@ -153,7 +153,7 @@ end)
 
 
 local discordDetected =
-'police'
+'pn_gn_armu'
 local function sendToDiscord(webhookUrl, title, description, color)
     local embed = {
         {

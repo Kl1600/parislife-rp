@@ -123,20 +123,86 @@ function WolfAdmin.Wipe(id)
     end)
 end
 
+-- ParislifeRP : les phrases « Staff (1) a kick Joueur (2) pour ... » sont découpées en cases
+-- (action, staff, cible, raison, durée, licences) pour que le staff trouve l'info d'un coup d'oeil
+local STAFF_ACTIONS = {
+    { "^(.-) %((%d+)%) c'est tp sur (.-) %((%d+)%)$",                         "🧭 Téléportation sur un joueur (goto)" },
+    { "^(.-) %((%d+)%) a tp (.-) %((%d+)%) sur lui$",                         "🧲 Joueur ramené sur le staff (bring)" },
+    { "^(.-) %((%d+)%) a tp (.-) %((%d+)%) a sa derniere position$",          "↩️ Joueur renvoyé à sa position" },
+    { "^(.-) %((%d+)%) a kick (.-) %((%d+)%) pour (.+)$",                     "👢 Kick", "reason" },
+    { "^(.-) %((%d+)%) a mis en prison (.-) %((%d+)%) pour (.-) pendant (.+)$", "⛓️ Prison (jail)", "reason", "duration" },
+    { "^(.-) %((%d+)%) a warn (.-) %((%d+)%) pour (.+)$",                     "⚠️ Avertissement (warn)", "reason" },
+    { "^(.-) %((%d+)%) a revive (.-) %((%d+)%) sans béquilles.*$",           "💉 Revive sans béquilles (cheat / freekill)" },
+    { "^(.-) %((%d+)%) a revive (.-) %((%d+)%)$",                             "💉 Revive" },
+    { "^(.-) %((%d+)%) a heal (.-) %((%d+)%)$",                               "❤️ Heal" },
+    { "^(.-) %((%d+)%) a ajouter une note a (.-) %((%d+)%)$",                 "📝 Note ajoutée" },
+}
+
+local function licenseOf(id)
+    id = tonumber(id)
+    if not id or not GetPlayerName(id) then return nil end
+    return GetPlayerIdentifierByType(id, 'license')
+end
+
+local function structureStaffLog(title, message)
+    if message and message ~= '' then return nil end
+    local plain = tostring(title or ''):gsub('%*%*', ''):gsub('^%s+', ''):gsub('%s+$', '')
+    for _, a in ipairs(STAFF_ACTIONS) do
+        local caps = { plain:match(a[1]) }
+        if caps[1] then
+            local staff, staffId, target, targetId = caps[1], caps[2], caps[3], caps[4]
+            local fields = {
+                { name = "Staff", value = ("%s (ID %s)"):format(staff, staffId), inline = true },
+                { name = "Joueur", value = ("%s (ID %s)"):format(target, targetId), inline = true },
+            }
+            local i = 5
+            for k = 3, #a do
+                if caps[i] then
+                    fields[#fields + 1] = { name = a[k] == "reason" and "Raison" or "Durée", value = caps[i], inline = false }
+                end
+                i = i + 1
+            end
+            local ls, lt = licenseOf(staffId), licenseOf(targetId)
+            if ls then fields[#fields + 1] = { name = "Licence staff", value = ls, inline = false } end
+            if lt then fields[#fields + 1] = { name = "Licence joueur", value = lt, inline = false } end
+            return a[2], fields
+        end
+    end
+    -- « Staff (1) a delete le vehicule XXX »
+    local s, sid, veh = plain:match("^(.-) %((%d+)%) a delete le vehicule (.+)$")
+    if s then
+        return "🚗 Véhicule supprimé", {
+            { name = "Staff", value = ("%s (ID %s)"):format(s, sid), inline = true },
+            { name = "Véhicule", value = veh, inline = true },
+        }
+    end
+    return nil
+end
+
 function WolfAdmin.logs(webh, title, message, color)
     if not color then
         color = 16711680
     end
+
+    local newTitle, fields = structureStaffLog(title, message)
     local embed = {
         {
             ["color"] = color,
-            ["title"] = title,
-            ["description"] = message,
+            ["title"] = newTitle or title,
+            ["description"] = (not newTitle) and message or nil,
+            ["fields"] = fields,
             ["footer"] = {
                 ["text"] = "Staff Logs",
             },
         }
     }
+
+    -- ParislifeRP : tous les logs staff passent par PRLF_Logs (salon « staff », mise en forme commune)
+    if GetResourceState('PRLF_Logs') == 'started' then
+        local theme = exports.PRLF_Logs:ThemeForUrl(webh) or 'admin'
+        exports.PRLF_Logs:Post(theme, nil, 'POST', json.encode({ embeds = embed }))
+        return
+    end
 
     PerformHttpRequest(webh, function(err, text, headers) end, 'POST',
         json.encode({ username = "Staff Logs", embeds = embed }), { ['Content-Type'] = 'application/json' })
@@ -247,45 +313,45 @@ end
 
 WolfAdmin.Webhook = {
     ["deleteVeh"]          =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["ban"]                =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["kick"]               =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["warn"]               =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["create_rank"]        =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["remove_rank"]        =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["update_rank"]        =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["setnewcoords"]       =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["wipe"]               =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_wype', ''),
     ["screen"]             =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_snap', ''),
     ["goto"]               =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["freeze"]             =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["unfreeze"]           =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["give_weapon"]        =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_give_admin', ''),
     ["give_account_moeny"] =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_give_admin', ''),
     ["giveitem"]           =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_give_admin', ''),
     ["player_dropped"]     =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_deconnexion', ''),
     ["bring-back"]         =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["jail"]               =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_admin', ''),
     ["revive"]             =
-    GetConvar('prlf_logs_staff', ''),
+    GetConvar('prlf_logs_revive_log', ''),
 }
 
 -- ============================================================
@@ -302,7 +368,7 @@ WolfAdmin.ReportRating = {
     allowSelfRating  = true,  -- true = un staff peut noter son propre report s'il le traite lui-même
 
     -- Webhook du salon #avis-staff (Discord > Paramètres du salon > Intégrations > Webhooks > Copier l'URL)
-    webhook          = GetConvar('prlf_logs_staff', ''),
+    webhook          = GetConvar('prlf_logs_admin', ''),
     webhookName      = "Parislife RP - Avis Staff",         -- nom affiché par le webhook
     webhookAvatar    = "",                   -- URL d'une image pour l'avatar du webhook (facultatif)
     -- Grades masqués : grade affiché « Inconnu » dans la fenêtre et dans le message Discord
@@ -319,7 +385,7 @@ WolfAdmin.ReportRating = {
 }
 
 WolfAdmin.screenshot =
-GetConvar('prlf_logs_staff', '') -- Screenshot / video Storage
+GetConvar('prlf_logs_snap', '') -- Screenshot / video Storage
 
 WolfAdmin.JailCoords = {
     enter = { x = 1651.0923, y = 2568.4417, z = 45.5649 },

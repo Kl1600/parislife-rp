@@ -12,19 +12,61 @@
 -- =====================================================================
 
 -- salons du Discord de logs : nom technique = libellé + couleur par défaut
-local THEMES = {
-    connexions = { label = 'Connexions',     color = 0x3498DB, icon = '🔌' },
-    staff      = { label = 'Staff',          color = 0x9B59B6, icon = '🛡️' },
-    jobs       = { label = 'Entreprises',    color = 0x2ECC71, icon = '💼' },
-    boutique   = { label = 'Boutique',       color = 0xF1C40F, icon = '🛒' },
-    inventaire = { label = 'Inventaire',     color = 0x95A5A6, icon = '🎒' },
-    police     = { label = 'Police',         color = 0x2E86DE, icon = '🚓' },
-    ems        = { label = 'EMS / Pompiers', color = 0xE74C3C, icon = '🚑' },
-    illegal    = { label = 'Illégal',        color = 0x8E44AD, icon = '💊' },
-    braquages  = { label = 'Braquages',      color = 0xE67E22, icon = '💰' },
-    commerces  = { label = 'Commerces',      color = 0x1ABC9C, icon = '🏪' },
-    evenements = { label = 'Événements',     color = 0xFF66CC, icon = '🎉' },
-    telephone  = { label = 'Téléphone',      color = 0x7F8C8D, icon = '📱' },
+-- Salons du Discord de logs (ordre = ordre de création par PRLF_LogsSetup)
+-- clé = nom technique (server.cfg : set prlf_logs_<clé> "URL"), name = nom du salon Discord
+local THEMES_ORDER = {
+    { key = 'deconnexion',         name = '❌・déconnexion',              label = 'Déconnexion',          color = 0xE74C3C, icon = '❌' },
+    { key = 'nouveau_joueur',      name = '🆕・nouveau-joueur',           label = 'Nouveau joueur',       color = 0x3498DB, icon = '🆕' },
+    { key = 'log_parislife',       name = '🔰・log-parislife',            label = 'Log Parislife',        color = 0x95A5A6, icon = '🔰' },
+    { key = 'admin',               name = '❗・admin',                    label = 'Admin',                color = 0x9B59B6, icon = '🛡️' },
+    { key = 'give_admin',          name = '❗・give-admin',               label = 'Give admin',           color = 0x9B59B6, icon = '🎁' },
+    { key = 'wype',                name = '👷・wype-detecter',            label = 'Wype',                 color = 0x9B59B6, icon = '👷' },
+    { key = 'snap',                name = '❗・snap',                     label = 'Captures staff',       color = 0x9B59B6, icon = '📸' },
+    { key = 'taze',                name = '🤴・taze',                     label = 'Taze',                 color = 0x9B59B6, icon = '🤴' },
+    { key = 'staffvocal',          name = '🌀・staffvocal',               label = 'Staff vocal',          color = 0x9B59B6, icon = '🌀' },
+    { key = 'ticket_log',          name = '✍️・ticket-log',               label = 'Tickets',              color = 0x9B59B6, icon = '✍️' },
+    { key = 'revive_log',          name = '🔰・revive-log',               label = 'Revive',               color = 0x2ECC71, icon = '💉' },
+    { key = 'mort_log',            name = '🔰・mort-log',                 label = 'Morts',                color = 0xE74C3C, icon = '💀' },
+    { key = 'combat_log',          name = '🔰・combat-log',               label = 'Combats',              color = 0xE67E22, icon = '⚔️' },
+    { key = 'facture',             name = '🔰・facture',                  label = 'Factures',             color = 0x1ABC9C, icon = '🧾' },
+    { key = 'amende_police',       name = '🔰・facture-amende-police',    label = 'Amendes police',       color = 0x2E86DE, icon = '🚨' },
+    { key = 'pn_gn_armu',          name = '🔫・pn-gn-armu',               label = 'Armurerie PN / GN',    color = 0x2E86DE, icon = '🔫' },
+    { key = 'armurerie',           name = '🔫・armurerie',                label = 'Armurerie',            color = 0xE67E22, icon = '🔫' },
+    { key = 'feu_bspp',            name = '🔥・feu-bspp',                 label = 'Feux BSPP',            color = 0xE74C3C, icon = '🔥' },
+    { key = 'societe',             name = '💲・société',                  label = 'Sociétés',             color = 0x2ECC71, icon = '💲' },
+    { key = 'section_metier',      name = '💼・section-métier',           label = 'Métiers',              color = 0x2ECC71, icon = '💼' },
+    { key = 'concess',             name = '🚗・concess',                  label = 'Concession',           color = 0xF39C12, icon = '🚗' },
+    { key = 'agent_immo',          name = '🏠・agent-immo',               label = 'Agence immobilière',   color = 0x2ECC71, icon = '🏠' },
+    { key = 'metier_farm',         name = '🏠・métier-farm',              label = 'Farm',                 color = 0x2ECC71, icon = '🌾' },
+    { key = 'ltd',                 name = '🏠・ltd',                      label = 'LTD',                  color = 0x1ABC9C, icon = '🏪' },
+    { key = 'peche',               name = '❗・pêche',                    label = 'Pêche',                color = 0x1ABC9C, icon = '🎣' },
+    { key = 'rsa',                 name = '❗・rsa',                      label = 'RSA',                  color = 0x1ABC9C, icon = '💶' },
+    { key = 'boutique',            name = '🎁・boutique',                 label = 'Boutique',             color = 0xF1C40F, icon = '🛒' },
+    { key = 'iphone',              name = '📱・iphone',                   label = 'Téléphone',            color = 0x7F8C8D, icon = '📱' },
+    { key = 'tweet',               name = '🔷・tweet',                    label = 'Tweets',               color = 0x1DA1F2, icon = '🔷' },
+    { key = 'section_illegal',     name = '🏴・section-illégal',          label = 'Illégal',              color = 0x8E44AD, icon = '🏴' },
+    { key = 'marche_noir',         name = '💀・marché-noir',              label = 'Marché noir',          color = 0x8E44AD, icon = '💀' },
+    { key = 'drogues',             name = '💊・log-drogues',              label = 'Drogues',              color = 0x8E44AD, icon = '💊' },
+    { key = 'blanchiment',         name = '💸・blanchiment',              label = 'Blanchiment',          color = 0x8E44AD, icon = '💸' },
+    { key = 'demantelement',       name = '👮・démantèlement-blanchiment', label = 'Démantèlement',       color = 0x2E86DE, icon = '👮' },
+    { key = 'gofast',              name = '🚗・gofast-voiture',           label = 'Gofast',               color = 0x8E44AD, icon = '🚗' },
+    { key = 'contenaires',         name = '💀・contenaires',              label = 'Conteneurs',           color = 0x8E44AD, icon = '📦' },
+    { key = 'kidnapping',          name = '💀・kidnapping',               label = 'Kidnapping',           color = 0xE67E22, icon = '💀' },
+    { key = 'atm',                 name = '💸・atm',                      label = 'Braquage ATM',         color = 0xE67E22, icon = '🏧' },
+    { key = 'braquage_ltd',        name = '💸・braquage-ltd',             label = 'Braquage LTD',         color = 0xE67E22, icon = '💰' },
+    { key = 'braquage_banque',     name = '💸・braquage-banque-pop',      label = 'Braquage banque',      color = 0xE67E22, icon = '🏦' },
+    { key = 'braquage_bijouterie', name = '💸・braquage-bijouterie',      label = 'Braquage bijouterie',  color = 0xE67E22, icon = '💎' },
+    { key = 'cambriolage',         name = '🏠・cambriolage',              label = 'Cambriolages',         color = 0xE67E22, icon = '🏠' },
+}
+
+local THEMES = {}
+for _, t in ipairs(THEMES_ORDER) do THEMES[t.key] = t end
+
+-- anciens noms de salons (version à 12 salons) -> nouveau salon, pour ne rien perdre
+local ALIASES = {
+    connexions = 'deconnexion', staff = 'admin', jobs = 'section_metier', inventaire = 'log_parislife',
+    police = 'pn_gn_armu', ems = 'mort_log', illegal = 'section_illegal', braquages = 'log_parislife',
+    commerces = 'ltd', evenements = 'log_parislife', telephone = 'iphone',
 }
 
 -- messages sans intérêt pour le staff (démarrage des scripts) : jamais envoyés
@@ -112,9 +154,10 @@ end
 -- « **Joueur :** Jean » / « Joueur : Jean » -> champs Discord (une info par case)
 local function descriptionToFields(desc, fields)
     local keep = {}
-    for line in (desc .. '\n'):gmatch('(.-)\r?\n') do
+    for rawLine in (desc .. '\n'):gmatch('(.-)\r?\n') do
+        local line = rawLine:gsub('^%s*[%-•]%s+', '') -- puces « - » en début de ligne
         local label, value = line:match('^%s*%*%*(.-)%s*:?%s*%*%*%s*:?%s*(.+)$')
-        if not label then label, value = line:match('^%s*([%wÀ-ÿ%s\'%-]-)%s*:%s+(.+)$') end
+        if not label then label, value = line:match('^%s*([%wÀ-ÿ%s\'%-/%.]-)%s*:%s+(.+)$') end
         if label and value and #label > 0 and #label <= 40 and #fields < 25 then
             label = label:gsub('%*', ''):gsub(':%s*$', '')
             fields[#fields + 1] = { name = label, value = prettyValue(label, value), inline = #value <= 40 }
@@ -134,7 +177,7 @@ local function cleanEmbed(e, theme)
         if description == '' then description = nil end
     end
     local title = e.title and noPings(tostring(e.title)):gsub('%*%*', '') or nil
-    if title and title:byte(1) and title:byte(1) < 0xF0 then title = THEMES[theme].icon .. '  ' .. title end
+    if title and title:byte(1) and title:byte(1) < 0xE2 then title = THEMES[theme].icon .. '  ' .. title end
     local out = {
         title = title and clip(title, 256) or nil,
         description = description and clip(description, 4000) or nil,
@@ -250,6 +293,7 @@ local function Post(theme, cb, method, body, headers)
         return
     end
 
+    theme = ALIASES[theme] or theme
     if not THEMES[theme] then
         print(('^3[PRLF_Logs] Salon inconnu : %s^0'):format(theme))
         return
@@ -282,6 +326,22 @@ local function Send(theme, title, message, color, fields)
 end
 
 exports('Post', Post)
+
+-- retrouve le salon à partir d'un lien de webhook (pour les scripts qui manipulent des liens)
+exports('ThemeForUrl', function(url)
+    if type(url) ~= 'string' or url == '' then return nil end
+    for _, t in ipairs(THEMES_ORDER) do
+        if GetConvar('prlf_logs_' .. t.key, '') == url then return t.key end
+    end
+    return nil
+end)
+
+-- liste des salons (utilisée par PRLF_LogsSetup pour les créer sur Discord)
+exports('GetChannels', function()
+    local list = {}
+    for _, t in ipairs(THEMES_ORDER) do list[#list + 1] = { key = t.key, name = t.name } end
+    return list
+end)
 exports('Send', Send)
 
 -- ----------------------------------------------------------------- démarrage
