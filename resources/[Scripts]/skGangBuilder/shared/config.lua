@@ -7,7 +7,7 @@ Config.Bind = "F7" -- Touche du menu gang
 Config.Notif = "ESX" -- "ESX" ou "OX" our "OKOK"
 Config.NameCommand = "builder" -- Commande pour ouvrir le builder
 
-Config.UseBlips = true -- Si vous souhaitez utilisé les blips pour les gangs
+Config.UseBlips = false -- Si vous souhaitez utilisé les blips pour les gangs
 
 Config.PropsMenotte = { -- Clothe pour les menottes (PV_COMP_TEEF)
     Male = 41, 

@@ -11,7 +11,7 @@ Config.KeyToPlaceSpeaker = 191
 Config.KeyToChangeAnim = 311
 
 Config.Translations = {
-    notEnoughDistance = 'Vous devez réserver un peu plus de distance par rapport à l’autre enceinte à proximité.',
+    notEnoughDistance = "Vous devez réserver un peu plus de distance par rapport à l’autre enceinte à proximité.",
     helpNotify = '~INPUT_CONTEXT~ - accéder à la BoomBox\n~INPUT_FRONTEND_RRIGHT~ - pour le supprimer\n~INPUT_REPLAY_SHOWHOTKEY~ - porter la BoomBox',
     libraryLabel = 'Votre bibliothèque',
     newPlaylistLabel = 'Créer une nouvelle liste de lecture',

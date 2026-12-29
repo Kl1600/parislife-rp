@@ -98,7 +98,7 @@ CreateThread(function()
         end
 
         lastHealth = GetEntityHealth(ped)
-        Wait(0)
+        Wait(200)
     end
 end)
 
