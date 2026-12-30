@@ -360,6 +360,7 @@ WolfAdmin.PedList = {
     { label = 'Sécurité',       model = 's_m_m_security_01' },
     { label = 'Police (Homme)', model = 's_m_y_cop_01' },
     { label = 'Police (Femme)', model = 's_f_y_cop_01' },
+    { label = 'Police (Gros)',  model = 'P1_cop' },
     { label = 'Paramedic',      model = 's_m_m_paramedic_01' },
     { label = 'Freemode Homme', model = 'mp_m_freemode_01' },
     { label = 'Freemode Femme', model = 'mp_f_freemode_01' },
