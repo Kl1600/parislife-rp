@@ -2,7 +2,7 @@ ConfigGarage = {}
 
 ConfigGarage.MarkerDrawDistance = 7.0 -- Distance d'affichage
 
-ConfigGarage.InteractDistance = 1.5   -- Interaction E
+ConfigGarage.InteractDistance = 2.5   -- Interaction E
 
 ConfigGarage.PromptDistance = 15.0  -- ParislifeRP : la bulle « E » se voit jusqu'à 15 m (E marche sur le point)
 
