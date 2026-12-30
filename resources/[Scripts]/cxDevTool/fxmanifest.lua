@@ -13,7 +13,6 @@ files {
 }
 shared_script '@es_extended/imports.lua'
 shared_scripts {
-    '@ox_lib/init.lua',
     'shared/config.lua'
 }
 

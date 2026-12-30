@@ -6,13 +6,6 @@ local RotateX, RotateY, RotateZ = 0.0, 0.0, 0.0
 CamFov = 45.0
 ESX = exports["es_extended"]:getSharedObject()
 
--- ParislifeRP : copie dans le presse-papier via ox_lib (chargé dans le fxmanifest)
-local function CopyToClipboard(text)
-    text = tostring(text)
-    lib.setClipboard(text)
-    ESX.ShowNotification("~g~Copié dans le presse-papier")
-end
-
 DevToolMenu = RageUI.CreateMenu("Dev Tool", "Outils de développement")
 CoordsMenu = RageUI.CreateSubMenu(DevToolMenu, "Dev Tool", "Coordonées")
 DrawMarkerMenu = RageUI.CreateSubMenu(DevToolMenu, "Dev Tool", "Draw Marker")
@@ -58,17 +51,25 @@ function OpenDevToolMenu()
                         end,
                         onSelected = function(Index)
                             if Index == 1 then
-                                CopyToClipboard(""..GetEntityCoords(PlayerPedId()))
+                                SendNUIMessage({
+                                    tool = ""..GetEntityCoords(PlayerPedId())
+                                })
                             elseif Index == 2 then
-                                CopyToClipboard(""..GetEntityCoords(PlayerPedId()).x..", "..GetEntityCoords(PlayerPedId()).y..", "..GetEntityCoords(PlayerPedId()).z)
+                                SendNUIMessage({
+                                    tool = ""..GetEntityCoords(PlayerPedId()).x..", "..GetEntityCoords(PlayerPedId()).y..", "..GetEntityCoords(PlayerPedId()).z
+                                })
                             elseif Index == 3 then
-                                CopyToClipboard("{x = "..GetEntityCoords(PlayerPedId()).x..", y = "..GetEntityCoords(PlayerPedId()).y..", z = "..GetEntityCoords(PlayerPedId()).z.."}")
+                                SendNUIMessage({
+                                    tool = "{x = "..GetEntityCoords(PlayerPedId()).x..", y = "..GetEntityCoords(PlayerPedId()).y..", z = "..GetEntityCoords(PlayerPedId()).z.."}"
+                                })
                             end
                         end
                     })
                     RageUI.Button("Heading", false , {RightLabel = "→"}, true , {
                         onSelected = function()
-                            CopyToClipboard(GetEntityHeading(PlayerPedId()))
+                            SendNUIMessage({
+                                tool = GetEntityHeading(PlayerPedId())
+                            })
                         end
                     })
                 end)
@@ -152,7 +153,9 @@ function OpenDevToolMenu()
                     RageUI.Separator("Couleur du Marker: R: ~r~"..RColor.." ~s~G: ~g~"..GColor.." ~s~B: ~p~"..BColor)
                     RageUI.Button('Copier Marker', false, { RightLabel = "→", Color = {HightLightColor = {235, 18, 15, 150}, BackgroundColor = {38, 85, 150, 160 }}}, true, {
                         onSelected = function()
-                            CopyToClipboard("DrawMarker("..Config.TypeMarker.Index..", "..Pcoord.x..", "..(Pcoord.y + 1.0 *0.01)..", "..(Pcoord.z - 1.0 + Config.HeightMarker.Index /10.0)..", 0.0, 0.0, 0.0, "..RotateX..", "..RotateY..", "..RotateZ..", 1.0, 1.0, 1.0, "..RColor..", "..GColor..", "..BColor..", "..Opacity..")")
+                            SendNUIMessage({
+                                tool = "DrawMarker("..Config.TypeMarker.Index..", "..Pcoord.x..", "..(Pcoord.y + 1.0 *0.01)..", "..(Pcoord.z - 1.0 + Config.HeightMarker.Index /10.0)..", 0.0, 0.0, 0.0, "..RotateX..", "..RotateY..", "..RotateZ..", 1.0, 1.0, 1.0, "..RColor..", "..GColor..", "..BColor..", "..Opacity..")"
+                            })
                         end
                     })
                 end)
@@ -223,14 +226,18 @@ function OpenDevToolMenu()
                     })
                     RageUI.Button('Copier Draw Rect', false, { RightLabel = "→", Color = {HightLightColor = {235, 18, 15, 150}, BackgroundColor = {38, 85, 150, 160 }}}, true, {
                         onSelected = function()
-                            CopyToClipboard("DrawRect("..Config.DrawRectPostion.X..", "..Config.DrawRectPostion.Y..", "..Config.DrawRectWidth..", "..Config.DrawRectHeight..", "..RectRcolor..", "..RectGcolor..", "..RectBcolor..","..RectOpacity..")")
+                            SendNUIMessage({
+                                tool = "DrawRect("..Config.DrawRectPostion.X..", "..Config.DrawRectPostion.Y..", "..Config.DrawRectWidth..", "..Config.DrawRectHeight..", "..RectRcolor..", "..RectGcolor..", "..RectBcolor..","..RectOpacity..")"
+                            })
                         end
                     })
                 end)
                 RageUI.IsVisible(PropsMenu, function()
                     RageUI.Button("Get closest props", "Retourne le ~p~hash~s~ du props se trouvant le plus proche de vous" , {RightLabel = "→"}, true , {
-                        onSelected = function()
-                            CopyToClipboard(""..GetEntityModel(ESX.Game.GetClosestObject()))
+                        onSelected = function() 
+                            SendNUIMessage({
+                                tool = ""..GetEntityModel(ESX.Game.GetClosestObject())
+                            })
                         end
                     })
                     RageUI.Button("Liste des props", false , {RightLabel = "→"}, true , {
@@ -255,7 +262,9 @@ function OpenDevToolMenu()
                     for k,v in pairs(ListOfProps) do
                         RageUI.Button(v.name, false , {RightLabel = "→"}, true , {
                             onSelected = function()
-                                CopyToClipboard(""..v.name)
+                                SendNUIMessage({
+                                    tool = ""..v.name
+                                })
                             end
                         })
                         PropsListMenu.onIndexChange = function(Index)
