@@ -1,16 +1,26 @@
 $(document).ready(function(){
   window.addEventListener('message', function(event) {
-    var node = document.createElement('textarea');
-    var selection = document.getSelection();
+    if (!event.data || !event.data.tool) return;
+    var text = '' + event.data.tool;
 
-    node.textContent = event.data.tool; //edit here
-    document.body.appendChild(node);
-
-    selection.removeAllRanges();
-    node.select();
-    document.execCommand('copy');
-
-    selection.removeAllRanges();
-    document.body.removeChild(node);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function() {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
   });
+
+  function fallbackCopy(text) {
+    var node = document.createElement('textarea');
+    node.value = text;
+    node.style.position = 'fixed';
+    node.style.left = '-9999px';
+    document.body.appendChild(node);
+    node.focus();
+    node.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(node);
+  }
 });
