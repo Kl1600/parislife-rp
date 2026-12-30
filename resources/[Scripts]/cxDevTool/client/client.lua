@@ -6,10 +6,10 @@ local RotateX, RotateY, RotateZ = 0.0, 0.0, 0.0
 CamFov = 45.0
 ESX = exports["es_extended"]:getSharedObject()
 
--- ParislifeRP : copie fiable dans le presse-papier via ox_lib
+-- ParislifeRP : copie dans le presse-papier via NUI invokeNative
 local function CopyToClipboard(text)
     text = tostring(text)
-    lib.setClipboard(text)
+    SendNUIMessage({ action = 'copyClipboard', text = text })
     ESX.ShowNotification("~g~Copié dans le presse-papier")
 end
 
