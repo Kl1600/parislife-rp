@@ -208,73 +208,83 @@ function WolfAdmin.logs(webh, title, message, color)
         json.encode({ username = "Staff Logs", embeds = embed }), { ['Content-Type'] = 'application/json' })
 end
 
--- Log enrichi avec ping de rôle, pour les actions sensibles (donner de
--- l'argent, donner des items) : ajoute ID, nom RP, métier, license FiveM
--- et Discord de la cible, en plus des champs additionnels passés dans `extra`.
-WolfAdmin.SecurityLogRoleId = "1346893661052604490"
+-- Log enrichi pour les actions sensibles (donner de l'argent, des items) :
+-- staff ET joueur avec ID, nom RP, license FiveM et Discord, en plus des champs
+-- additionnels passés dans `extra`. Un give à soi-même est signalé.
+-- ParislifeRP : passe par PRLF_Logs (même mise en forme que les autres logs) ;
+-- l'ancien ping de rôle (rôle de l'ancien Discord, affiché « @rôle inconnu ») est retiré.
+WolfAdmin.SecurityLogRoleId = "1346893661052604490" -- plus utilisé, gardé pour les scripts qui le lisent
+
+local function playerCard(src)
+    local card = { id = src, name = "Inconnu", fivem = "Inconnu", license = "Inconnue", discord = nil, job = "Inconnu" }
+    if not src or not GetPlayerName(src) then return card end
+    card.fivem = GetPlayerName(src) or "Inconnu"
+    for _, id in ipairs(GetPlayerIdentifiers(src) or {}) do
+        if id:find("^license:") then
+            card.license = id
+        elseif id:find("^discord:") then
+            card.discord = id:gsub("^discord:", "")
+        end
+    end
+    local ok, esxData = pcall(getESXdata, src)
+    if ok and esxData then
+        card.name = esxData.rp_name or card.fivem
+        card.job = esxData.job_label or "Inconnu"
+    else
+        card.name = card.fivem
+    end
+    return card
+end
+
+local function discordText(card)
+    return card.discord and ("<@%s> `%s`"):format(card.discord, card.discord) or "Pas de Discord lié"
+end
 
 function WolfAdmin.SecurityLog(webh, title, targetSource, staffSource, extra)
     if not webh then return end
 
-    local license, discordId = "Inconnu", "Inconnu"
-    local ids = GetPlayerIdentifiers(targetSource) or {}
-    for _, id in ipairs(ids) do
-        if id:find("license:") then
-            license = id
-        elseif id:find("discord:") then
-            discordId = id:gsub("discord:", "")
-        end
-    end
-
-    local rpName, jobLabel = "Inconnu", "Inconnu"
-    local ok, esxData = pcall(getESXdata, targetSource)
-    if ok and esxData then
-        rpName = esxData.rp_name or "Inconnu"
-        jobLabel = esxData.job_label or "Inconnu"
-    end
-
-    local staffName = "Inconnu"
-    if staffSource then
-        local okStaff, staffEsx = pcall(getESXdata, staffSource)
-        if okStaff and staffEsx then
-            staffName = staffEsx.rp_name or GetPlayerName(staffSource) or "Inconnu"
-        else
-            staffName = GetPlayerName(staffSource) or "Inconnu"
-        end
-    end
+    targetSource = tonumber(targetSource)
+    staffSource = tonumber(staffSource)
+    local target = playerCard(targetSource)
+    local staff = playerCard(staffSource)
+    local selfGive = staffSource ~= nil and staffSource == targetSource
 
     local fields = {
-        { ["name"] = "Staff", ["value"] = tostring(staffName), ["inline"] = true },
-        { ["name"] = "ID joueur", ["value"] = tostring(targetSource), ["inline"] = true },
-        { ["name"] = "Nom Prénom RP", ["value"] = tostring(rpName), ["inline"] = true },
-        { ["name"] = "Métier", ["value"] = tostring(jobLabel), ["inline"] = true },
-        { ["name"] = "License FiveM", ["value"] = tostring(license), ["inline"] = false },
-        { ["name"] = "Discord", ["value"] = discordId ~= "Inconnu" and ("<@" .. discordId .. ">") or "Inconnu", ["inline"] = false },
+        { ["name"] = "Staff", ["value"] = ("%s (ID %s)"):format(staff.name, tostring(staffSource or "?")), ["inline"] = true },
+        { ["name"] = "Joueur", ["value"] = ("%s (ID %s)"):format(target.name, tostring(targetSource or "?")), ["inline"] = true },
+        { ["name"] = "Give à lui-même", ["value"] = selfGive and "Oui" or "Non", ["inline"] = true },
     }
-
     if extra then
         for _, f in ipairs(extra) do
             table.insert(fields, f)
         end
     end
+    table.insert(fields, { ["name"] = "Métier du joueur", ["value"] = tostring(target.job), ["inline"] = true })
+    table.insert(fields, { ["name"] = "License joueur", ["value"] = tostring(target.license), ["inline"] = false })
+    table.insert(fields, { ["name"] = "Discord joueur", ["value"] = discordText(target), ["inline"] = false })
+    if not selfGive then
+        table.insert(fields, { ["name"] = "License staff", ["value"] = tostring(staff.license), ["inline"] = false })
+        table.insert(fields, { ["name"] = "Discord staff", ["value"] = discordText(staff), ["inline"] = false })
+    end
 
     local embed = {
         {
-            ["color"] = 16711680,
-            ["title"] = title,
+            ["color"] = selfGive and 15105570 or 16711680,
+            ["title"] = selfGive and (title .. " (à lui-même)") or title,
             ["fields"] = fields,
             ["footer"] = { ["text"] = "Staff Logs - Sécurité" },
             ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%S"),
         }
     }
 
+    if GetResourceState('PRLF_Logs') == 'started' then
+        local theme = exports.PRLF_Logs:ThemeForUrl(webh) or 'give_admin'
+        exports.PRLF_Logs:Post(theme, nil, 'POST', json.encode({ embeds = embed }))
+        return
+    end
+
     PerformHttpRequest(webh, function() end, 'POST',
-        json.encode({
-            username = "Staff Logs",
-            content = "<@&" .. WolfAdmin.SecurityLogRoleId .. ">",
-            embeds = embed,
-            allowed_mentions = { parse = { "roles" } }
-        }),
+        json.encode({ username = "Staff Logs", embeds = embed, allowed_mentions = { parse = {} } }),
         { ['Content-Type'] = 'application/json' })
 end
 

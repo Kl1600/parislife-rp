@@ -308,17 +308,23 @@ local function addDiscord(payload)
     local text = embedText(e)
     local low = text:lower()
     local found, seen = {}, {}
-    local function add(discord, label)
+    local function add(discord, label, license)
         if not discord or seen[discord] or #found >= MAX_TAGGED then return end
         if plainFind(text, '<@' .. discord .. '>') then seen[discord] = true return end -- déjà présent
         seen[discord] = true
-        found[#found + 1] = ('<@%s> `%s`%s'):format(discord, discord, label and (' • ' .. label) or '')
+        -- la license est ajoutée pour pouvoir retrouver le joueur par sa license (assistant logs du bot)
+        local lic = (license and not plainFind(low, license)) and (' • license `' .. license .. '`') or ''
+        found[#found + 1] = ('<@%s> `%s`%s%s'):format(discord, discord, label and (' • ' .. label) or '', lic)
     end
 
     -- numéros « ID 12 » / « (ID: 12) » / « Source : 12 » (pas « ID du ban »)
     local ids = {}
     for n in text:gmatch('%f[%w][Ii][Dd]%s*:?%s*`?(%d+)') do ids[tonumber(n)] = true end
     for n in text:gmatch('[Ss]ource%s*:?%s*`?(%d+)') do ids[tonumber(n)] = true end
+    -- « ID joueur : 3 », « ID cible : 3 », « ID serveur : 3 »
+    for n in text:gmatch('%f[%w][Ii][Dd]%s+[Jj]oueur%s*:?%s*`?(%d+)') do ids[tonumber(n)] = true end
+    for n in text:gmatch('%f[%w][Ii][Dd]%s+[Cc]ible%s*:?%s*`?(%d+)') do ids[tonumber(n)] = true end
+    for n in text:gmatch('%f[%w][Ii][Dd]%s+[Ss]erveur%s*:?%s*`?(%d+)') do ids[tonumber(n)] = true end
 
     local matchedIdents = {}
     for _, p in ipairs(onlinePlayers()) do
@@ -330,7 +336,7 @@ local function addDiscord(payload)
         if hit then
             if p.license then matchedIdents[p.license] = true end
             if p.identifier then matchedIdents[p.identifier] = true end
-            if p.discord then add(p.discord, (p.rp or p.name or '?') .. ' (ID ' .. p.src .. ')')
+            if p.discord then add(p.discord, (p.rp or p.name or '?') .. ' (ID ' .. p.src .. ')', p.license)
             else found[#found + 1] = ('Pas de Discord lié • %s (ID %s)'):format(p.rp or p.name or '?', p.src) end
         end
     end
