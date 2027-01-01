@@ -29,7 +29,7 @@ Config = {
     ShootWeponsBlackList = {'WEAPON_PETROLCAN'},
 
     Skills = {
-        SkillMenu = {Label = 'Menu Sport', Command = 'sport', Control = 'Z'},  -- SETTINGS > KEYBINDINGS
+        SkillMenu = {Enabled = false, Label = 'Menu Sport', Command = 'sport', Control = 'Z'},  -- ParislifeRP : Enabled = false désactive la commande /sport et sa touche (les exercices restent actifs)  -- SETTINGS > KEYBINDINGS
         SkillNotifyTime = 5000, -- in milisec | 1000 = 1 sec
         SaveFrequency = 5, -- in minutes | Save in the SQL after that time
         RemoveTime = 60,  -- in munites | Remove one skill from player after that time

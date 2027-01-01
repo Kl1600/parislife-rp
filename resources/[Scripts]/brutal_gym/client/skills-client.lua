@@ -135,6 +135,7 @@ function SetSkills()
 end
 
 Citizen.CreateThread(function()
+    if Config.Skills.SkillMenu.Enabled == false then return end -- ParislifeRP : Menu Sport désactivé
     RegisterCommand(Config.Skills.SkillMenu.Command, function(source, args, rawCommand)
         if DataArrived then
             Citizen.Wait(10)
