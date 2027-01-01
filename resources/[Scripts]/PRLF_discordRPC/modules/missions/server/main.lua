@@ -401,3 +401,67 @@ end)
 AddEventHandler('playerDropped', function()
     lastState[source] = nil
 end)
+
+-- =====================================================================
+--  ParislifeRP : GPS retiré du menu illégal (carte Trello « Menu illégal »).
+--  prlf_positions_illegal (console uniquement) : sort la liste de toutes les
+--  positions, prête à coller dans le salon référent illégal, et l'enregistre
+--  dans PRLF_discordRPC/positions_illegal.txt
+-- =====================================================================
+RegisterCommand('prlf_positions_illegal', function(source)
+    if source ~= 0 then
+        print('^1[Missions] Commande refusée : console serveur uniquement.^7')
+        return
+    end
+    staticCache = nil -- relit les configs à jour
+    local S = getStatic()
+    local out = {}
+    local function add(s) out[#out + 1] = s end
+    local function fmt(p) return ('%.2f, %.2f, %.2f'):format(p.x, p.y, p.z) end
+    local function section(title, pts, label)
+        if not pts or #pts == 0 then return end
+        add('')
+        add('**' .. title .. '** (' .. #pts .. ')')
+        for i, p in ipairs(pts) do add(('- %s %d : `%s`'):format(label, i, fmt(p))) end
+    end
+
+    add('# Positions illégales - ParisLife RP')
+    add('_Le GPS a été retiré du menu illégal (F7). Toutes les positions sont ici._')
+
+    add('')
+    add('**Points de blanchiment** (2)')
+    add('- Blanchiment 1 : `551.19, -2043.13`')
+    add('- Blanchiment 2 : `2193.31, 5596.78`')
+
+    if S.atm then
+        add('')
+        add('**Braquage ATM** : n\'importe quel distributeur de la ville.')
+    end
+    section('Braquage LTD (caisses)', S.superette and S.superette.pts, 'Caisse')
+    section('Kidnapping (contact)', S.kidnapping and S.kidnapping.pts, 'Contact')
+
+    local C = PRLF_CONTAINER_ENV
+    if C and C.config and C.config.pos then
+        local pts = {}
+        for _, v in ipairs(C.config.pos) do if v.pos and v.pos[1] then pts[#pts + 1] = vec(v.pos[1]) end end
+        section('Conteneurs', pts, 'Conteneur')
+    end
+
+    if houseStarted() then
+        local info = safe(function() return exports['skHouseRobbery']:GetMissionInfo(-1) end, nil)
+        local pts = {}
+        for _, p in ipairs((info and info.points) or {}) do
+            if p.x then pts[#pts + 1] = vec(p) end
+        end
+        section('Cambriolages (maisons)', pts, 'Maison')
+    end
+
+    section('Go Fast Voiture (départ)', S.gofast and S.gofast.pts, 'Départ')
+    section('Go Fast Bateau (départ)', S.gofast_bateau and S.gofast_bateau.pts, 'Départ')
+
+    local text = table.concat(out, '\n')
+    SaveResourceFile(GetCurrentResourceName(), 'positions_illegal.txt', text, -1)
+    print('^3========== POSITIONS ILLÉGALES (à copier) ==========^7')
+    print(text)
+    print(('^2[Missions] %d lignes, enregistrées dans %s/positions_illegal.txt^7'):format(#out, GetCurrentResourceName()))
+end, true)
