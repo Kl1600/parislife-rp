@@ -878,6 +878,7 @@ exports("WolfAdminStateStaffMode", function()
 end)
 
 local function applyStaffSkin()
+    if WolfAdmin.DisableStaffOutfit then return end -- ParislifeRP : plus de tenue staff
     if WolfAdmin.DoYouUseESX == "yes" then
         local player_rank = my_data.group
         if player_rank == nil or not player_rank or (WolfAdmin.TenuStaff[player_rank] == nil) then
@@ -1173,7 +1174,7 @@ function RunStaffMenu()
                             desactivate_reportsInfo = true
                         end,
                         onUnChecked = function()
-                            resetPlayerSkin()
+                            if not WolfAdmin.DisableStaffOutfit then resetPlayerSkin() end -- ParislifeRP : tenue inchangée
                             staff_mode = false
                             chow_name = false
                             chow_blips_1 = false
@@ -2371,7 +2372,7 @@ function RunStaffMenu()
                         RageUI.Checkbox("Désactiver la tenue staff", nil, desactivate_clothes, {}, {
                             onChecked = function()
                                 desactivate_clothes = true
-                                resetPlayerSkin()
+                                if not WolfAdmin.DisableStaffOutfit then resetPlayerSkin() end -- ParislifeRP
                             end,
                             onUnChecked = function()
                                 desactivate_clothes = false

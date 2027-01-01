@@ -279,6 +279,7 @@ end
 
 function ApplyStaffClothes()
     if not WolfAdmin or not WolfAdmin.TenuStaff then return end
+    if WolfAdmin.DisableStaffOutfit then return end -- ParislifeRP : plus de tenue staff
     if not my_data or not my_data.group then return end
 
     local player_rank = my_data.group
@@ -299,7 +300,7 @@ local clothingCheckActive = false
 
 RegisterNetEvent("WolfAdmin:player:staff_mode")
 AddEventHandler("WolfAdmin:player:staff_mode", function(bool)
-    if bool == 1 then
+    if bool == 1 and not WolfAdmin.DisableStaffOutfit then -- ParislifeRP : pas de surveillance de tenue
         Citizen.SetTimeout(1000, function()
             lastStaffClothes = GetCurrentClothes()
             if not clothingCheckActive then

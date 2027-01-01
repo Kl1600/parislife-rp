@@ -65,6 +65,13 @@ local FILE_CHECKS = {
     { label = 'Agence : prix mis à jour (Maison luxe 2 à 15000, Grand entrepôt 10000)', res = 'PRLF_Core2', file = 'apps/agence/main_config.lua',
       has = { 'price = 15000', 'price = 10000' } },
 
+    -- Police
+    { label = 'Garage PM : plus de banalisées (Bana 2026, Ubermacht Bana)', res = 'PRLF_Core2', file = 'apps/police/config.lua',
+      hasNot = { 'PM - Bana 2026', 'PM - Ubermacht Bana', '22.8469), 450.9582' } },
+    -- Tenue staff
+    { label = 'Mode staff : plus de tenue staff', res = 'wolf-admin', file = 'shared/client.lua',
+      has = { 'WolfAdmin.DisableStaffOutfit = true' } },
+
     -- Menu illégal
     { label = 'Menu illégal : plus aucun point GPS', res = 'resource', file = 'client/nui.lua',
       has = { 'Le GPS n\'est plus disponible' }, hasNot = { 'SetNewWaypoint' } },

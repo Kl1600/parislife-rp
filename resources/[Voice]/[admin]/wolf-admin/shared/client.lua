@@ -56,6 +56,10 @@ else
     end
 end
 
+-- ParislifeRP : true = le mode STAFF ne change plus la tenue (le personnage garde la sienne).
+-- Mettre false pour réactiver les tenues ci-dessous.
+WolfAdmin.DisableStaffOutfit = true
+
 WolfAdmin.TenuStaff = {
     ["m"] = {     -- Si la tenue du grade n'est pas détecté !
         ["h"] = { -- Homme

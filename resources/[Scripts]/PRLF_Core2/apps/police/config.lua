@@ -355,7 +355,7 @@ Config.Jobs    = {
 
 		garage = {
 			Menu = {
-				vector3(450.9582, -967.6270, 22.8469), 450.9582, -967.6270, 22.8469, 177.0031
+				vector3(450.9582, -967.6270, 22.8469), -- ParislifeRP : nombres en trop retirés (copier-coller)
 			},
 			Rentrer = {
 				vector3(472.4555, -966.3654, 22.6501),
@@ -769,10 +769,8 @@ Config.Jobs    = {
 						{ label = "PM - Meg.",       id = "Parislife_Vhl29", pos = vector4(71.4289, -412.4070, 40.7785, 253.8909) },
 						{ label = "PM - Tuc.",       id = "Parislife_Vhl16", pos = vector4(71.4289, -412.4070, 40.7785, 253.8909) },
 						{ label = "PM - Z.",         id = "Parislife_Vhl14", pos = vector4(71.4289, -412.4070, 40.7785, 253.8909) },
-						{ label = "PM - Bana 2026",  id = "DBvc_polgolf8r", pos = vector4(71.4289, -412.4070, 40.7785, 253.8909) },
 						{ label = "PM - Motorisé.",  id = "police2mc23", pos = vector4(71.4289, -412.4070, 40.7785, 253.8909) },
 						{ label = "PM - Motorisé. II",  id = "police2mc36", pos = vector4(71.4289, -412.4070, 40.7785, 253.8909) },
-						{ label = "PM - Ubermacht Bana",  id = "DBpd_mh3", pos = vector4(71.4289, -412.4070, 40.7785, 253.8909) },
 					}
 				},
 			},
