@@ -1651,12 +1651,34 @@ function RunStaffMenu()
                         })
                     end
 
-                    -- Quantity
-                    local quantities = {}
-                    for i = 1, 100 do quantities[i] = tostring(i) end
-                    RageUI.List("Quantité", quantities, giveItemCount, "Nombre d'items à se give", {}, true, {
-                        onListChange = function(i, item)
-                            giveItemCount = i
+                    -- ParislifeRP : quantité rapide (liste) ou saisie libre (1 à 1000, limite du serveur)
+                    local presets = { 1, 5, 10, 25, 50, 100, 250, 500, 1000 }
+                    local labels, presetIndex = {}, nil
+                    for i, v in ipairs(presets) do
+                        labels[i] = tostring(v)
+                        if v == giveItemCount then presetIndex = i end
+                    end
+                    if not presetIndex then
+                        labels[#labels + 1] = tostring(giveItemCount) .. " (saisi)"
+                        presetIndex = #labels
+                    end
+                    RageUI.List("Quantité", labels, presetIndex, "Quantité rapide (flèches gauche / droite)", { RightLabel = "~g~x" .. giveItemCount }, true, {
+                        onListChange = function(i)
+                            if presets[i] then giveItemCount = presets[i] end
+                        end
+                    })
+                    RageUI.Button("Saisir une quantité", "Taper la quantité exacte (1 à 1000)", { RightLabel = "~g~x" .. giveItemCount }, true, {
+                        onSelected = function()
+                            local input = KeyboardInput("Quantité (1 à 1000)", tostring(giveItemCount), 4)
+                            local n = tonumber(input)
+                            if n then
+                                n = math.floor(n)
+                                if n < 1 then n = 1 end
+                                if n > 1000 then n = 1000 end
+                                giveItemCount = n
+                            else
+                                ShowNotification("~r~Quantité invalide.")
+                            end
                         end
                     })
 
