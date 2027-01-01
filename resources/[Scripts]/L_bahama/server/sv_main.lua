@@ -20,7 +20,7 @@ AddEventHandler('ryze:buyNewItem', function(name)
     end
 
     if price ~= nil then
-        TriggerEvent("esx_addonaccount:getSharedAccount", "society_bahama", function(account)
+        TriggerEvent("esx_addonaccount:getSharedAccount", "society_"..xPlayer.job.name, function(account) -- ParislifeRP : argent pris dans la société du joueur (Bahamas ou Paradise), avant toujours society_bahama
             if account then
                 if account.money >= price then
                     account.removeMoney(price) -- ParislifeRP : retire le prix affiché en entier (avant : price / 2)

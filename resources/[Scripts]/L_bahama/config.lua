@@ -98,7 +98,7 @@ DJPositions = {
         name = 'paradise',
         pos = vector3(-2006.633789, -584.896240, 9.534971),
         requiredJob = 'paradise', 
-        range = 30.0, 
+        range = 60.0, -- ParislifeRP : portée du son doublée (avant 30.0)
         volume = 1.0 --[[ Ne pas toucher le volume! --]]
     }
 

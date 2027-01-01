@@ -79,7 +79,7 @@ function comptoir()
                                     if result then
                                         montant = result
                                         result = nil
-                                        TriggerServerEvent('esx_billing:sendBill', GetPlayerServerId(closestPlayer), 'society_bahama', raison, tonumber(montant))
+                                        TriggerServerEvent('esx_billing:sendBill', GetPlayerServerId(closestPlayer), 'society_'..job.name, raison, tonumber(montant)) -- ParislifeRP : facture pour la société du joueur (avant toujours society_bahama)
                                     end
                                 end
                             end
