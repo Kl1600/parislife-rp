@@ -6,12 +6,12 @@ local RotateX, RotateY, RotateZ = 0.0, 0.0, 0.0
 CamFov = 45.0
 ESX = exports["es_extended"]:getSharedObject()
 
-DevToolMenu = RageUI.CreateMenu("Dev Tool", "Outils de développement")
-CoordsMenu = RageUI.CreateSubMenu(DevToolMenu, "Dev Tool", "Coordonées")
-DrawMarkerMenu = RageUI.CreateSubMenu(DevToolMenu, "Dev Tool", "Draw Marker")
-DrawRectMenu = RageUI.CreateSubMenu(DevToolMenu, "Dev Tool", "Draw Rect")
-PropsMenu = RageUI.CreateSubMenu(DevToolMenu, "Dev Tool", "Props")
-PropsListMenu = RageUI.CreateSubMenu(PropsMenu, "Dev Tool", "Props")
+DevToolMenu = RageUI.CreateMenu("Outil Dév", "Outils de développement")
+CoordsMenu = RageUI.CreateSubMenu(DevToolMenu, "Outil Dév", "Coordonnées")
+DrawMarkerMenu = RageUI.CreateSubMenu(DevToolMenu, "Outil Dév", "Marqueur au sol")
+DrawRectMenu = RageUI.CreateSubMenu(DevToolMenu, "Outil Dév", "Rectangle à l'écran")
+PropsMenu = RageUI.CreateSubMenu(DevToolMenu, "Outil Dév", "Objets")
+PropsListMenu = RageUI.CreateSubMenu(PropsMenu, "Outil Dév", "Objets")
 DrawRectMenu.EnableMouse = true
 
 DevToolMenu.Closed = function()  
@@ -34,11 +34,11 @@ function OpenDevToolMenu()
         Citizen.CreateThread(function ()
             while open do 
                 RageUI.IsVisible(DevToolMenu, function()
-                    RageUI.Button("Coordonées", false , {RightLabel = "→"}, true , {}, CoordsMenu)
-                    RageUI.Button("Draw Marker", false , {RightLabel = "→"}, true , {}, DrawMarkerMenu)
-                    RageUI.Button("Draw Rect", false , {RightLabel = "→"}, true , {}, DrawRectMenu)
-                    RageUI.Button("Props", false , {RightLabel = "→"}, true , {}, PropsMenu)
-                    RageUI.Button("TP Marker", false , {RightLabel = "→"}, true , {
+                    RageUI.Button("Coordonnées", false , {RightLabel = "→"}, true , {}, CoordsMenu)
+                    RageUI.Button("Marqueur au sol", false , {RightLabel = "→"}, true , {}, DrawMarkerMenu)
+                    RageUI.Button("Rectangle à l'écran", false , {RightLabel = "→"}, true , {}, DrawRectMenu)
+                    RageUI.Button("Objets", false , {RightLabel = "→"}, true , {}, PropsMenu)
+                    RageUI.Button("Aller au point GPS", false , {RightLabel = "→"}, true , {
                         onSelected = function()
                             TeleportBlips()
                         end
@@ -65,7 +65,7 @@ function OpenDevToolMenu()
                             end
                         end
                     })
-                    RageUI.Button("Heading", false , {RightLabel = "→"}, true , {
+                    RageUI.Button("Direction (heading)", false , {RightLabel = "→"}, true , {
                         onSelected = function()
                             SendNUIMessage({
                                 tool = GetEntityHeading(PlayerPedId())
@@ -76,17 +76,17 @@ function OpenDevToolMenu()
                 RageUI.IsVisible(DrawMarkerMenu, function()
                     local Pcoord = GetEntityCoords(PlayerPedId())
                     DrawMarker(Config.TypeMarker.Index, Pcoord.x, Pcoord.y+1.0, Pcoord.z - 1.0 + Config.HeightMarker.Index /10.0, 0.0, 0.0, 0.0, RotateX, RotateY, RotateZ, 1.0, 1.0, 1.0, RColor, GColor, BColor, Opacity)
-                    RageUI.List("Type de Marker", Config.TypeMarker, Config.TypeMarker.Index , nil, {}, true, {
+                    RageUI.List("Type de marqueur", Config.TypeMarker, Config.TypeMarker.Index , nil, {}, true, {
                         onListChange = function(Index)
                             Config.TypeMarker.Index = Index
                         end
                     })
-                    RageUI.List("Hauteur du Marker", Config.HeightMarker, Config.HeightMarker.Index , nil, {}, true, {
+                    RageUI.List("Hauteur du marqueur", Config.HeightMarker, Config.HeightMarker.Index , nil, {}, true, {
                         onListChange = function(Index)
                             Config.HeightMarker.Index = Index
                         end
                     })
-                    RageUI.List("Rotation du Marker [X]", Config.RotateMarker, Config.RotateMarker.IndexX , nil, {}, true, {
+                    RageUI.List("Rotation du marqueur [X]", Config.RotateMarker, Config.RotateMarker.IndexX , nil, {}, true, {
                         onListChange = function(Index)
                             Config.RotateMarker.IndexX = Index
                             if Index > 1 then
@@ -94,7 +94,7 @@ function OpenDevToolMenu()
                             end
                         end
                     })
-                    RageUI.List("Rotation du Marker [Y]", Config.RotateMarker, Config.RotateMarker.IndexY , nil, {}, true, {
+                    RageUI.List("Rotation du marqueur [Y]", Config.RotateMarker, Config.RotateMarker.IndexY , nil, {}, true, {
                         onListChange = function(Index)
                             Config.RotateMarker.IndexY = Index
                             if Index > 1 then
@@ -102,7 +102,7 @@ function OpenDevToolMenu()
                             end
                         end
                     })
-                    RageUI.List("Rotation du Marker [Z]", Config.RotateMarker, Config.RotateMarker.IndexZ , nil, {}, true, {
+                    RageUI.List("Rotation du marqueur [Z]", Config.RotateMarker, Config.RotateMarker.IndexZ , nil, {}, true, {
                         onListChange = function(Index)
                             Config.RotateMarker.IndexZ = Index
                             if Index > 1 then
@@ -110,13 +110,13 @@ function OpenDevToolMenu()
                             end
                         end
                     })
-                    RageUI.List("Couleur du Marker", Config.ListColor, Config.ListColor.IndexMarker , nil, {}, true, {
+                    RageUI.List("Couleur du marqueur", Config.ListColor, Config.ListColor.IndexMarker , nil, {}, true, {
                         onListChange = function(Index)
                             Config.ListColor.IndexMarker = Index
                         end, 
                         onSelected = function(Index)
                             if Index == 1 then
-                                local RedColor = KeyboardInput("Color", "Rouge / 255", "", 3)
+                                local RedColor = KeyboardInput("Couleur", "Rouge / 255", "", 3)
                                 if RedColor ~= nil then
                                     RedColor = tonumber(RedColor)
                                     if type(RedColor) == 'number' then
@@ -124,7 +124,7 @@ function OpenDevToolMenu()
                                     end
                                 end
                             elseif Index == 2 then
-                                local GreenColor = KeyboardInput("Color", "Vert / 255", "", 3)
+                                local GreenColor = KeyboardInput("Couleur", "Vert / 255", "", 3)
                                 if GreenColor ~= nil then
                                     GreenColor = tonumber(GreenColor)
                                     if type(GreenColor) == 'number' then
@@ -132,7 +132,7 @@ function OpenDevToolMenu()
                                     end
                                 end
                             elseif Index == 3 then
-                                local BlueColor = KeyboardInput("Color", "Bleu / 255", "", 3)
+                                local BlueColor = KeyboardInput("Couleur", "Bleu / 255", "", 3)
                                 if BlueColor ~= nil then
                                     BlueColor = tonumber(BlueColor)
                                     if type(BlueColor) == 'number' then
@@ -140,7 +140,7 @@ function OpenDevToolMenu()
                                     end
                                 end
                             elseif Index == 4 then
-                                local Alpha = KeyboardInput("Color", "Opacité / 255", "", 3)
+                                local Alpha = KeyboardInput("Couleur", "Opacité / 255", "", 3)
                                 if Alpha ~= nil then
                                     Alpha = tonumber(Alpha)
                                     if type(Alpha) == 'number' then
@@ -150,8 +150,8 @@ function OpenDevToolMenu()
                             end
                         end
                     })
-                    RageUI.Separator("Couleur du Marker: R: ~r~"..RColor.." ~s~G: ~g~"..GColor.." ~s~B: ~p~"..BColor)
-                    RageUI.Button('Copier Marker', false, { RightLabel = "→", Color = {HightLightColor = {235, 18, 15, 150}, BackgroundColor = {38, 85, 150, 160 }}}, true, {
+                    RageUI.Separator("Couleur du marqueur : R ~r~"..RColor.." ~s~G: ~g~"..GColor.." ~s~B: ~p~"..BColor)
+                    RageUI.Button('Copier le marqueur', false, { RightLabel = "→", Color = {HightLightColor = {235, 18, 15, 150}, BackgroundColor = {38, 85, 150, 160 }}}, true, {
                         onSelected = function()
                             SendNUIMessage({
                                 tool = "DrawMarker("..Config.TypeMarker.Index..", "..Pcoord.x..", "..(Pcoord.y + 1.0 *0.01)..", "..(Pcoord.z - 1.0 + Config.HeightMarker.Index /10.0)..", 0.0, 0.0, 0.0, "..RotateX..", "..RotateY..", "..RotateZ..", 1.0, 1.0, 1.0, "..RColor..", "..GColor..", "..BColor..", "..Opacity..")"
@@ -183,14 +183,14 @@ function OpenDevToolMenu()
                             Config.DrawRectHeight = IndexY
                         end
                     }, 3)
-                    RageUI.Separator("Couleur du Draw Rect: R: ~r~"..RectRcolor.." ~s~G: ~g~"..RectGcolor.." ~s~B: ~p~"..RectBcolor)
-                    RageUI.List("Couleur du DrawRect", Config.ListColor, Config.ListColor.IndexRect , nil, {}, true, {
+                    RageUI.Separator("Couleur du rectangle : R ~r~"..RectRcolor.." ~s~G: ~g~"..RectGcolor.." ~s~B: ~p~"..RectBcolor)
+                    RageUI.List("Couleur du rectangle", Config.ListColor, Config.ListColor.IndexRect , nil, {}, true, {
                         onListChange = function(Index)
                             Config.ListColor.IndexRect = Index
                         end, 
                         onSelected = function(Index)
                             if Index == 1 then
-                                local RedColor = KeyboardInput("Color", "Rouge / 255", "", 3)
+                                local RedColor = KeyboardInput("Couleur", "Rouge / 255", "", 3)
                                 if RedColor ~= nil then
                                     RedColor = tonumber(RedColor)
                                     if type(RedColor) == 'number' then
@@ -198,7 +198,7 @@ function OpenDevToolMenu()
                                     end
                                 end
                             elseif Index == 2 then
-                                local GreenColor = KeyboardInput("Color", "Vert / 255", "", 3)
+                                local GreenColor = KeyboardInput("Couleur", "Vert / 255", "", 3)
                                 if GreenColor ~= nil then
                                     GreenColor = tonumber(GreenColor)
                                     if type(GreenColor) == 'number' then
@@ -206,7 +206,7 @@ function OpenDevToolMenu()
                                     end
                                 end
                             elseif Index == 3 then
-                                local BlueColor = KeyboardInput("Color", "Bleu / 255", "", 3)
+                                local BlueColor = KeyboardInput("Couleur", "Bleu / 255", "", 3)
                                 if BlueColor ~= nil then
                                     BlueColor = tonumber(BlueColor)
                                     if type(BlueColor) == 'number' then
@@ -214,7 +214,7 @@ function OpenDevToolMenu()
                                     end
                                 end
                             elseif Index == 4 then
-                                local Alpha = KeyboardInput("Color", "Opacité / 255", "", 3)
+                                local Alpha = KeyboardInput("Couleur", "Opacité / 255", "", 3)
                                 if Alpha ~= nil then
                                     Alpha = tonumber(Alpha)
                                     if type(Alpha) == 'number' then
@@ -224,7 +224,7 @@ function OpenDevToolMenu()
                             end
                         end
                     })
-                    RageUI.Button('Copier Draw Rect', false, { RightLabel = "→", Color = {HightLightColor = {235, 18, 15, 150}, BackgroundColor = {38, 85, 150, 160 }}}, true, {
+                    RageUI.Button('Copier le rectangle', false, { RightLabel = "→", Color = {HightLightColor = {235, 18, 15, 150}, BackgroundColor = {38, 85, 150, 160 }}}, true, {
                         onSelected = function()
                             SendNUIMessage({
                                 tool = "DrawRect("..Config.DrawRectPostion.X..", "..Config.DrawRectPostion.Y..", "..Config.DrawRectWidth..", "..Config.DrawRectHeight..", "..RectRcolor..", "..RectGcolor..", "..RectBcolor..","..RectOpacity..")"
@@ -233,14 +233,14 @@ function OpenDevToolMenu()
                     })
                 end)
                 RageUI.IsVisible(PropsMenu, function()
-                    RageUI.Button("Get closest props", "Retourne le ~p~hash~s~ du props se trouvant le plus proche de vous" , {RightLabel = "→"}, true , {
+                    RageUI.Button("Objet le plus proche", "Copie le ~p~hash~s~ de l'objet le plus proche de toi" , {RightLabel = "→"}, true , {
                         onSelected = function() 
                             SendNUIMessage({
                                 tool = ""..GetEntityModel(ESX.Game.GetClosestObject())
                             })
                         end
                     })
-                    RageUI.Button("Liste des props", false , {RightLabel = "→"}, true , {
+                    RageUI.Button("Liste des objets", false , {RightLabel = "→"}, true , {
                         onSelected = function()
                             TeleportIPLProps()
                         end
@@ -258,7 +258,7 @@ function OpenDevToolMenu()
                             SetCamFov(camera, CamFov)
                         end
                     end
-                    Visual.Subtitle("Appuyez sur [~p~+~s~] / [~p~-~s~] pour Zoom / Dézoom", 1000)
+                    Visual.Subtitle("Appuie sur [~p~+~s~] / [~p~-~s~] pour zoomer / dézoomer", 1000)
                     for k,v in pairs(ListOfProps) do
                         RageUI.Button(v.name, false , {RightLabel = "→"}, true , {
                             onSelected = function()
@@ -288,7 +288,7 @@ function OpenDevToolMenu()
 end 
 
 
-Keys.Register('F11','F11', 'Dev Tool', function()
+Keys.Register('F11','F11', 'Outil de développement', function()
     TriggerServerEvent("cxDevTool:GetGroups")
 end)
 
