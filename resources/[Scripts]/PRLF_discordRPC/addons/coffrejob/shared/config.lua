@@ -47,17 +47,7 @@ CoffresJob = {
         weight = 100000,        -- en grammes (1 000 000 = 1000 kg)
     },
 
-    {
-        id = 'coffre_hornys',
-        label = 'Coffre Hornys',
-        job = 'hornys',
-        grades = false,          
-        requireDuty = false,     
-        coords = vector3(1253.6495361328, -354.09997558594, 69.184585571289),
-        radius = 2.0,
-        slots = 70,
-        weight = 100000,        -- en grammes (1 000 000 = 1000 kg)
-    },
+    -- ParislifeRP : coffre Hornys supprimé (job retiré du serveur)
 
     {
         id = 'coffre_fruitik',

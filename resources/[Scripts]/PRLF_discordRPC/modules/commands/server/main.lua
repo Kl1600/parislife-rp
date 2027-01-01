@@ -80,7 +80,6 @@ local NOTIF_LOGOS = {
 
 local jobCommands = {
     { cmd = "pizz", job = "pizza", cmdLen = 6, title = "Pizzeria", subtitle = "~b~Annonce", char = "CHAR_PROPERTY_BAR_CAFE_ROJO" },
-    { cmd = "horn", job = "hornys", cmdLen = 6, title = "~r~Hornys ", subtitle = "~b~Annonce", char = "CHAR_HORNYS" },
     { cmd = "burg", job = "burgershot", cmdLen = 6, title = "~b~BurgerShot ", subtitle = "~b~Annonce", char = "CHAR_BS" },
     { cmd = "poli", job = "police", cmdLen = 6, title = "Police", subtitle = "~r~Informations ", char = "CHAR_PN" },
     { cmd = "gn", job = "gn", cmdLen = 4, title = "GENDARMERIE", subtitle = "~r~Informations ", char = "CHAR_GN" },

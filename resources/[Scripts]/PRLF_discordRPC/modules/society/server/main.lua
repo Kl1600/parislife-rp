@@ -3,7 +3,6 @@ Core.RegisterModule("society", "server")
 local societies = {
     { name = 'cardealer',    label = 'cardealer',    account = 'society_cardealer'    },
     { name = 'cafe',         label = 'cafe',         account = 'society_cafe'         },
-    { name = 'hornys',       label = 'hornys',       account = 'society_hornys'       },
     { name = 'kebab',        label = 'kebab',        account = 'society_kebab'        },
     { name = 'pizza',        label = 'pizza',        account = 'society_pizza'        },
     { name = 'burgershot',   label = 'burgershot',   account = 'society_burgershot'   },

@@ -52,19 +52,7 @@ ConfigGarage.ImageUrl = "https://docs.fivem.net/vehicles/%s.webp"
 
 ConfigGarage.Garages = {
 
-	--  HORNYS
-
-	{
-		job        = "hornys",
-		label      = "Hornys",
-		spawnPoint = vector4(1245.8331, -334.9568, 69.0823, 173.6884),
-		markerPos  = vector3(1237.2872, -332.0739, 69.0821),
-		storePos   = vector3(1250.0785, -334.4140, 69.0822),
-		vehicles   = {
-			{ label = "Hornys - Bison", model = "bison" },
-		}
-	},
-
+	-- ParislifeRP : garage Hornys supprimé (job retiré du serveur)
 
 	--  TAXI
 

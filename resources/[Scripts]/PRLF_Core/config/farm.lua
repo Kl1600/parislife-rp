@@ -200,7 +200,8 @@ Config.Jobs = {
                 coords       = vector3(-2947.680420, 483.390167, 15.452772),
                 sellItem     = "sacbillets",
                 count        = 1,
-                price        = 350,
+                price        = 400,   -- ParislifeRP : prix du sac de billets (avant 350)
+                Share        = { Employee = 0, Society = 100 }, -- ParislifeRP : tout va à la société, rien à l'employé
                 WaitPerItem  = 750,
                 MarkerColor  = { r = 0,   g = 200, b = 255, a = 140 },
                 Animation = { dict = "pickup_object", name = "pickup_low", flag = 0, duration = 1500 },

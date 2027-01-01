@@ -72,3 +72,107 @@ RegisterCommand('prlf_vehicule', function(source, args)
         if #rows == 0 then print('  (aucun véhicule)') end
     end)
 end, true)
+
+-- =====================================================================
+-- Suppression du job Hornys (carte Trello « Horny's »)
+-- prlf_hornys            : affiche ce qui sera supprimé (lecture seule)
+-- prlf_hornys_supprimer OUI : sauvegarde puis supprime
+-- =====================================================================
+local HORNYS_LIKE = '%horny%'
+
+local function safeQuery(sql, params)
+    local ok, res = pcall(MySQL.query.await, sql, params or {})
+    if ok then return res end
+    return nil
+end
+
+local function safeScalar(sql, params)
+    local ok, res = pcall(MySQL.scalar.await, sql, params or {})
+    if ok then return res end
+    return nil
+end
+
+local function safeExec(sql, params)
+    local ok, res = pcall(MySQL.update.await, sql, params or {})
+    if ok then return res or 0 end
+    print(('^1[PRLF_DBTools]   échec : %s^7'):format(sql))
+    return nil
+end
+
+local function getESX()
+    local ok, obj = pcall(function() return exports['es_extended']:getSharedObject() end)
+    return ok and obj or nil
+end
+
+local function hornysOnline(ESX)
+    local list = {}
+    if not ESX then return list end
+    for _, xPlayer in pairs(ESX.GetExtendedPlayers('job', 'hornys') or {}) do
+        list[#list + 1] = xPlayer
+    end
+    return list
+end
+
+local function hornysBars()
+    return safeQuery('SELECT id, LEFT(infobar, 150) AS info FROM bar_builder WHERE infobar LIKE ? OR blipsinfo LIKE ? OR data LIKE ?',
+        { HORNYS_LIKE, HORNYS_LIKE, HORNYS_LIKE })
+end
+
+RegisterCommand('prlf_hornys', function(source)
+    if not consoleOnly(source) then return end
+    CreateThread(function()
+        print('^3[PRLF_DBTools] Job Hornys : ce qui sera supprimé (rien n\'est modifié ici)^7')
+        print(('  Job (table jobs)          : %s'):format(tostring(safeScalar('SELECT COUNT(*) FROM jobs WHERE name = ?', { 'hornys' }))))
+        print(('  Grades (table job_grades) : %s'):format(tostring(safeScalar('SELECT COUNT(*) FROM job_grades WHERE job_name = ?', { 'hornys' }))))
+        print(('  Joueurs avec ce job       : %s (ils passeront chômeurs)'):format(tostring(safeScalar('SELECT COUNT(*) FROM users WHERE job = ?', { 'hornys' }))))
+        local job2 = safeScalar('SELECT COUNT(*) FROM users WHERE job2 = ?', { 'hornys' })
+        if job2 and job2 > 0 then print(('  Joueurs avec hornys en job2 : %s (non modifiés, à voir)'):format(job2)) end
+        print(('  Joueurs connectés avec ce job : %s'):format(#hornysOnline(getESX())))
+        print(('  Argent société society_hornys : %s€'):format(tostring(safeScalar("SELECT money FROM addon_account_data WHERE account_name = 'society_hornys'"))))
+        local bars = hornysBars()
+        if bars == nil then
+            print('  Bar (BarBuilder) : table bar_builder introuvable')
+        else
+            print(('  Bar (BarBuilder, crée le blip) : %s ligne(s)'):format(#bars))
+            for _, b in ipairs(bars) do print(('    id %s : %s'):format(b.id, tostring(b.info))) end
+        end
+        print('^3  Si tout est correct : prlf_hornys_supprimer OUI^7')
+    end)
+end, true)
+
+RegisterCommand('prlf_hornys_supprimer', function(source, args)
+    if not consoleOnly(source) then return end
+    if args[1] ~= 'OUI' then
+        print('^1[PRLF_DBTools] Vérifie d\'abord avec prlf_hornys, puis tape : prlf_hornys_supprimer OUI^7')
+        return
+    end
+    CreateThread(function()
+        print('^3[PRLF_DBTools] Sauvegarde avant suppression...^7')
+        safeExec("CREATE TABLE IF NOT EXISTS hornys_backup_users AS SELECT identifier, job, job_grade FROM users WHERE job = 'hornys'")
+        safeExec("CREATE TABLE IF NOT EXISTS hornys_backup_jobs AS SELECT * FROM jobs WHERE name = 'hornys'")
+        safeExec("CREATE TABLE IF NOT EXISTS hornys_backup_job_grades AS SELECT * FROM job_grades WHERE job_name = 'hornys'")
+        safeExec("CREATE TABLE IF NOT EXISTS hornys_backup_account AS SELECT * FROM addon_account_data WHERE account_name = 'society_hornys'")
+        safeExec('CREATE TABLE IF NOT EXISTS hornys_backup_bar AS SELECT * FROM bar_builder WHERE infobar LIKE ? OR blipsinfo LIKE ? OR data LIKE ?',
+            { HORNYS_LIKE, HORNYS_LIKE, HORNYS_LIKE })
+
+        -- joueurs connectés : passés chômeurs tout de suite (sinon leur sauvegarde remettrait hornys)
+        local online = hornysOnline(getESX())
+        for _, xPlayer in ipairs(online) do
+            pcall(function() xPlayer.setJob('unemployed', 0) end)
+        end
+
+        local users  = safeExec("UPDATE users SET job = 'unemployed', job_grade = 0 WHERE job = 'hornys'")
+        local bars   = safeExec('DELETE FROM bar_builder WHERE infobar LIKE ? OR blipsinfo LIKE ? OR data LIKE ?', { HORNYS_LIKE, HORNYS_LIKE, HORNYS_LIKE })
+        local grades = safeExec("DELETE FROM job_grades WHERE job_name = 'hornys'")
+        local jobs   = safeExec("DELETE FROM jobs WHERE name = 'hornys'")
+        local accD   = safeExec("DELETE FROM addon_account_data WHERE account_name = 'society_hornys'")
+        local acc    = safeExec("DELETE FROM addon_account WHERE name = 'society_hornys'")
+
+        local ESX = getESX()
+        if ESX and ESX.RefreshJobs then pcall(ESX.RefreshJobs) end
+
+        print(('^2[PRLF_DBTools] Hornys supprimé : %s joueur(s) connecté(s) et %s en base passés chômeurs, %s bar, %s grade(s), %s job, compte société %s/%s.^7')
+            :format(#online, tostring(users), tostring(bars), tostring(grades), tostring(jobs), tostring(acc), tostring(accD)))
+        print('^3[PRLF_DBTools] Sauvegardes : tables hornys_backup_*. Fais maintenant : restart BarBuilder (retire le blip).^7')
+    end)
+end, true)
