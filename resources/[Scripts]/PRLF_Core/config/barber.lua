@@ -32,3 +32,7 @@ Barber.Pos = {
     vector3(-278.7602, 6227.632, 31.69552),
     vector3(1931.614, 3730.442, 32.84442),
 }
+
+-- ParislifeRP : caméra du coiffeur
+Barber.CameraShift    = 0.15 -- décale le visage vers la droite (menu à gauche). 0 = milieu de l'écran, 0.42 = ancien réglage (collé au bord)
+Barber.CameraDistance = 0.75 -- distance de la caméra devant le perso (ancien réglage : 0.45, trop près)

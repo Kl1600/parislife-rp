@@ -221,7 +221,7 @@ local function OpenBarber()
     local categories, palettes, values = BuildMenuData()
 
     local headCoords = GetPedBoneCoords(ped, 0x796e, 0.0, 0.0, 0.0)
-    local camCoords = GetOffsetFromEntityInWorldCoords(ped, 0.35, 0.45, 0.65)
+    local camCoords = GetOffsetFromEntityInWorldCoords(ped, 0.35, Barber.CameraDistance or 0.45, 0.65)
     cam = CreateCam("DEFAULT_SCRIPTED_CAMERA", true)
     SetCamCoord(cam, camCoords.x, camCoords.y, camCoords.z)
     -- Le menu est à gauche : on vise à gauche de la tête pour que le visage
