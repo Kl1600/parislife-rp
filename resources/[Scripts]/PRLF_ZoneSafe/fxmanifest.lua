@@ -22,6 +22,7 @@ files {
 
 shared_scripts {
     'Unlocked/config.lua',
+    'Unlocked/zones_custom.lua', -- ParislifeRP : zones créées avec /zonesafe (PRLF_ZoneTools)
     'Unlocked/locale/strings.lua',
     'Locked/custom.lua',
 }
