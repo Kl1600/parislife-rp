@@ -53,3 +53,22 @@ RegisterCommand('prlf_drugs_recolte', function(source, args)
         print('^3[PRLF_DBTools] Pense à faire "restart PRLF_Core2" pour appliquer en jeu.^7')
     end)
 end, true)
+
+-- prlf_vehicule <texte> : cherche un véhicule du catalogue concess (table vehicles), lecture seule
+RegisterCommand('prlf_vehicule', function(source, args)
+    if not consoleOnly(source) then return end
+    local q = table.concat(args, ' ')
+    if q == '' then
+        print('^1[PRLF_DBTools] Usage : prlf_vehicule <texte>  (ex. prlf_vehicule pagotte)^7')
+        return
+    end
+    CreateThread(function()
+        local like = '%' .. q .. '%'
+        local rows = MySQL.query.await('SELECT name, model, price, category FROM vehicles WHERE name LIKE ? OR model LIKE ? ORDER BY price LIMIT 30', { like, like }) or {}
+        print(('^3[PRLF_DBTools] Véhicules trouvés pour "%s" (nom | modèle à spawn | prix | catégorie) :^7'):format(q))
+        for _, r in ipairs(rows) do
+            print(('  %s | %s | %s€ | %s'):format(tostring(r.name), tostring(r.model), tostring(r.price), tostring(r.category)))
+        end
+        if #rows == 0 then print('  (aucun véhicule)') end
+    end)
+end, true)
