@@ -64,6 +64,9 @@ menu_gestion_grade = createSubMenu(main_menu, Lang['main_title_create_rank'], La
 Menu_report = createSubMenu(main_menu, Lang['main_title_report'], Lang['sous_title_report'])
 Menu_report2 = createSubMenu(Menu_report, Lang['main_title_report'], Lang['sous_title_report'])
 menu_staff_objects = createSubMenu(menu_staff_tools, "Objets", "Liste des objets")
+-- ParislifeRP : zones safe (PRLF_ZoneTools)
+menu_staff_zonesafe = createSubMenu(menu_staff_tools, "Zones safe", "Création et liste des zones safe")
+menu_staff_zonesafe_detail = createSubMenu(menu_staff_zonesafe, "Zone safe", "Détail de la zone")
 menu_give_items = createSubMenu(main_menu, "Give Items", "Se donner des items")
 menu_gestion_player_sort = createSubMenu(menu_gestion_player, "Filtres & Tri", "Options de tri et filtres")
 menu_vehicle_catalogue = createSubMenu(main_menu, Lang['main_title_vehicle_catalogue'] or "Catalogue Véhicules", "Catégories")
@@ -75,6 +78,8 @@ StaffTools.setup({
     offline = menu_staff_offline,
     objects = menu_staff_objects,
     offlineDetail = menu_staff_offline_detail,
+    zonesafe = menu_staff_zonesafe,
+    zonesafeDetail = menu_staff_zonesafe_detail,
 })
 
 WorldTools.setup({
@@ -111,6 +116,7 @@ RegisterCommand("adminmenu_pos", function(source, args)
             menu_gestion_groups, menu_gestion_groups_players,
             menu_staff_leaderboard, menu_gestion_veh, menu_gestion_veh_custom, menu_gestion_veh_troll,
             menu_gestion_grade, Menu_report, Menu_report2, menu_staff_objects, menu_give_items, menu_gestion_player_sort,
+            menu_staff_zonesafe, menu_staff_zonesafe_detail,
             menu_vehicle_catalogue, menu_vehicle_catalogue_list
         }
         for _, menu in pairs(allMenus) do

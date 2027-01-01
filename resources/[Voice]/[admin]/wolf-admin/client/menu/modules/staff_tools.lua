@@ -134,6 +134,60 @@ StaffTools.menus.peds = menu_staff_ped
 StaffTools.menus.offline = menu_staff_offline
 StaffTools.menus.objects = menu_staff_objects
 StaffTools.menus.offlineDetail = menu_staff_offline_detail
+StaffTools.menus.zonesafe = menu_staff_zonesafe
+StaffTools.menus.zonesafeDetail = menu_staff_zonesafe_detail
+
+-- =====================================================================
+-- ParislifeRP : zones safe (création en 4 points + liste), données fournies par PRLF_ZoneTools
+-- =====================================================================
+StaffTools.zones = {}
+StaffTools.zoneCanEdit = false
+StaffTools.zonePoints = {}
+StaffTools.zoneSelected = nil
+StaffTools.zonesLoaded = false
+
+RegisterNetEvent('prlf_zonetools:list', function(list, canEdit, points)
+    StaffTools.zones = type(list) == 'table' and list or {}
+    StaffTools.zoneCanEdit = canEdit == true
+    if type(points) == 'table' then StaffTools.zonePoints = points end
+    StaffTools.zonesLoaded = true
+    if StaffTools.zoneSelected then
+        local keep = nil
+        for _, z in ipairs(StaffTools.zones) do
+            if z.source == StaffTools.zoneSelected.source and z.name == StaffTools.zoneSelected.name and z.id == StaffTools.zoneSelected.id then keep = z end
+        end
+        StaffTools.zoneSelected = keep
+    end
+end)
+
+RegisterNetEvent('prlf_zonetools:points', function(points)
+    StaffTools.zonePoints = type(points) == 'table' and points or {}
+end)
+
+local function drawZoneOutline(zone)
+    if not zone or not zone.center then return end
+    local z = zone.center.z
+    if zone.points and #zone.points >= 2 then
+        for i, p in ipairs(zone.points) do
+            local n = zone.points[i + 1] or zone.points[1]
+            DrawLine(p.x, p.y, z, n.x, n.y, z, 0, 200, 80, 255)
+            DrawLine(p.x, p.y, z + 2.0, n.x, n.y, z + 2.0, 0, 200, 80, 255)
+            DrawLine(p.x, p.y, z, p.x, p.y, z + 2.0, 0, 200, 80, 255)
+        end
+    elseif zone.radius then
+        DrawMarker(1, zone.center.x, zone.center.y, z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, zone.radius * 2.0, zone.radius * 2.0, 3.0, 0, 200, 80, 60, false, false, 2, false, nil, nil, false)
+    end
+end
+
+local function teleportToZone(zone)
+    if not zone or not zone.center then return end
+    local ped = PlayerPedId()
+    local x, y, z = zone.center.x, zone.center.y, zone.center.z
+    SetEntityCoords(ped, x, y, z + 1.0, false, false, false, false)
+    Citizen.Wait(500)
+    local found, groundZ = GetGroundZFor_3dCoord(x, y, z + 50.0, false)
+    if found then SetEntityCoords(ped, x, y, groundZ + 1.0, false, false, false, false) end
+end
 
 
 function StaffTools.render()
@@ -226,7 +280,117 @@ function StaffTools.render()
                 StaffTools.refreshOffline()
             end
         }, StaffTools.menus.offline)
+
+        -- ParislifeRP : création de portes (ox_doorlock), grade vérifié par PRLF_ZoneTools
+        RageUI.Button("Portes (doorlock)", "Créer ou modifier une porte verrouillable (outil ox_doorlock)", { RightLabel = '→' }, Cperm:can('open.outils.staff'), {
+            onSelected = function()
+                TriggerServerEvent('prlf_doorlock:open')
+            end
+        })
+
+        -- ParislifeRP : zones safe
+        if StaffTools.menus.zonesafe then
+            RageUI.Button("Zones safe", "Créer une zone safe en 4 points et voir la liste des zones", { RightLabel = '→→' }, Cperm:can('open.outils.staff'), {
+                onSelected = function()
+                    StaffTools.zonesLoaded = false
+                    TriggerServerEvent('prlf_zonetools:requestList')
+                end
+            }, StaffTools.menus.zonesafe)
+        end
     end)
+
+    if StaffTools.menus.zonesafe then
+        RageUI.IsVisible(StaffTools.menus.zonesafe, function()
+            local n = #StaffTools.zonePoints
+            for _, p in ipairs(StaffTools.zonePoints) do
+                DrawMarker(28, p.x, p.y, p.z, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.4, 0.4, 0, 200, 80, 180, false, false, 2, false, nil, nil, false)
+            end
+
+            RageUI.Separator("~b~Création")
+            if not StaffTools.zoneCanEdit then
+                RageUI.Separator("~o~Création réservée aux Fondateurs et G.S")
+            end
+            RageUI.Button(("Placer un point (%d/4)"):format(n), "Place un point à ta position. Fais le tour de la zone dans l'ordre.", { RightLabel = n < 4 and "→" or "~g~OK" }, StaffTools.zoneCanEdit and n < 4, {
+                onSelected = function()
+                    TriggerServerEvent('prlf_zonetools:addPoint')
+                end
+            })
+            RageUI.Button("Créer la zone", "Donne un nom à la zone pour la créer (4 points nécessaires)", { RightLabel = "→" }, StaffTools.zoneCanEdit and n >= 4, {
+                onSelected = function()
+                    local name = KeyboardInput('Nom de la zone safe', '', 40)
+                    if name and name ~= '' then
+                        TriggerServerEvent('prlf_zonetools:create', name)
+                    else
+                        ShowNotification("~r~Il faut un nom pour créer la zone.")
+                    end
+                end
+            })
+            if n > 0 then
+                RageUI.Button("~r~Annuler les points", nil, {}, true, {
+                    onSelected = function()
+                        TriggerServerEvent('prlf_zonetools:cancel')
+                    end
+                })
+            end
+
+            if not StaffTools.zonesLoaded then
+                RageUI.Separator("Chargement des zones...")
+                return
+            end
+
+            local custom, config = {}, {}
+            for _, z in ipairs(StaffTools.zones) do
+                if z.source == 'custom' then custom[#custom + 1] = z else config[#config + 1] = z end
+            end
+
+            RageUI.Separator(("~b~Zones créées en jeu (%d)"):format(#custom))
+            if #custom == 0 then RageUI.Separator("Aucune") end
+            for _, z in ipairs(custom) do
+                RageUI.Button(z.name, ("Zone n°%d"):format(z.id), { RightLabel = "→→" }, true, {
+                    onActive = function() drawZoneOutline(z) end,
+                    onSelected = function() StaffTools.zoneSelected = z end
+                }, StaffTools.menus.zonesafeDetail)
+            end
+
+            RageUI.Separator(("~b~Zones de la config (%d)"):format(#config))
+            for _, z in ipairs(config) do
+                RageUI.Button(z.name, "Zone définie dans la config PRLF_ZoneSafe", { RightLabel = "~c~config →→" }, true, {
+                    onActive = function() drawZoneOutline(z) end,
+                    onSelected = function() StaffTools.zoneSelected = z end
+                }, StaffTools.menus.zonesafeDetail)
+            end
+        end)
+    end
+
+    if StaffTools.menus.zonesafeDetail then
+        RageUI.IsVisible(StaffTools.menus.zonesafeDetail, function()
+            local z = StaffTools.zoneSelected
+            if not z then
+                RageUI.Separator("Zone introuvable (supprimée ?)")
+                return
+            end
+            drawZoneOutline(z)
+            RageUI.Separator("~b~" .. z.name)
+            RageUI.Separator(z.source == 'custom' and ("Créée en jeu, n°%d"):format(z.id) or "Config PRLF_ZoneSafe")
+            RageUI.Button("Se téléporter à la zone", nil, { RightLabel = "→" }, true, {
+                onSelected = function() teleportToZone(z) end
+            })
+            if z.source == 'custom' then
+                RageUI.Button("~r~Supprimer la zone", "Supprime la zone pour tout le monde", { RightLabel = "→" }, StaffTools.zoneCanEdit, {
+                    onSelected = function()
+                        local confirm = KeyboardInput('Tapez OUI pour supprimer : ' .. z.name, '', 3)
+                        if confirm and confirm:upper() == 'OUI' then
+                            TriggerServerEvent('prlf_zonetools:delete', z.id)
+                            StaffTools.zoneSelected = nil
+                            RageUI.GoBack()
+                        end
+                    end
+                })
+            else
+                RageUI.Separator("~c~Les zones de la config se modifient dans le fichier")
+            end
+        end)
+    end
 
     if StaffTools.menus.peds then
         RageUI.IsVisible(StaffTools.menus.peds, function()

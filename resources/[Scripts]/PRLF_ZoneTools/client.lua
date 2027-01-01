@@ -21,3 +21,8 @@ CreateThread(function()
         end
     end
 end)
+
+-- ouverture de l'outil de création de portes d'ox_doorlock (après vérification du grade côté serveur)
+RegisterNetEvent('prlf_doorlock:openMenu', function()
+    ExecuteCommand('doorlock')
+end)
