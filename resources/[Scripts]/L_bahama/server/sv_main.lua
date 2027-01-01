@@ -8,6 +8,7 @@ RegisterNetEvent('ryze:buyNewItem')
 AddEventHandler('ryze:buyNewItem', function(name)
     local source = source
     local xPlayer = ESX.GetPlayerFromId(source)
+    if not xPlayer or not Jobs[xPlayer.job.name] then return end -- ParislifeRP : évite une erreur si le joueur n'a pas un job de bar
     local itemData = Jobs[xPlayer.job.name].frigo
     local price = nil
     if itemData then
@@ -22,7 +23,7 @@ AddEventHandler('ryze:buyNewItem', function(name)
         TriggerEvent("esx_addonaccount:getSharedAccount", "society_bahama", function(account)
             if account then
                 if account.money >= price then
-                    account.removeMoney(price / 2)
+                    account.removeMoney(price) -- ParislifeRP : retire le prix affiché en entier (avant : price / 2)
                     xPlayer.addInventoryItem(name, 1)
                     TriggerClientEvent('esx:showNotification', source, "Vous avez bien reçu votre ~o~"..ESX.GetItemLabel(name).." ~s~!")
                 else
