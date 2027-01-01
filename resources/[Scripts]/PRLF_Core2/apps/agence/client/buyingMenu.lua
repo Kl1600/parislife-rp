@@ -28,7 +28,6 @@ Cfg_Property.openBuyingMenu = function(propertyID, pNumber)
       while Cfg_Property.ryze_property_buying.menuIsOpen do
         Citizen.Wait(0)
 
-        -- license:244137cd529afc0c1fbf29dce2f9fa05377191e2
         local pos = json.decode(findProperties.pEnterPos) 
         local distance = #(GetEntityCoords(PlayerPedId(), false) - vector3(pos.x, pos.y, pos.z))
         if distance >= 3.0 then

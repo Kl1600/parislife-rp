@@ -2,8 +2,9 @@ Config = {}
 
 Config = {
     AllowedLicences = {
-        ["license:fab0128e07f5a6239fe3d62b7517fb63c8d9ed5a"] = true,
-        ["license:f816329934fcdd18fbf279668f8c977eaf440b22"] = true -- votre license
+        ["license:71c02a485915c8b6669fe0f48f99cfbbe4396167"] = true, -- Iro
+        ["license:2d1f158fd287cc5ec1d6783451ac122c36252e40"] = true, -- Ilyas
+        ["license:6ae355ee2bdb5209a87ab51e3365cbf60e9b1dbd"] = true, -- ajoutée le 01/01
     },
     TypeMarker = {Index = 1},
     HeightMarker = {Index = 1},

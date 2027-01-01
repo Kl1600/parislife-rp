@@ -87,7 +87,9 @@ Config = {
     },
 
     PermissionAllowed = {--Pour les commands
-        ["license:282df765f91c0e4170c34ef98d1e3d4383d85431"] = true
+        ["license:71c02a485915c8b6669fe0f48f99cfbbe4396167"] = true, -- Iro
+        ["license:2d1f158fd287cc5ec1d6783451ac122c36252e40"] = true, -- Ilyas
+        ["license:6ae355ee2bdb5209a87ab51e3365cbf60e9b1dbd"] = true, -- ajoutée le 01/01
     },
 
     RageUI = {
