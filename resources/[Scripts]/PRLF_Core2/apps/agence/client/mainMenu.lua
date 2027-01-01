@@ -428,8 +428,25 @@ AddEventHandler("ryze:openMainMenu", function()
                                                 Cfg_Property.Popup(
                                                     "L'itinéraire vers la ~b~propriété~s~ a été mis sur votre GPS !")
                                             elseif Cfg_Property.main_Menu.pIndex == 4 then
-                                                ESX.ShowNotification(
-                                                    "Si vous voulez Supprimer cette propriété vous devez faire un ticket sur discord en précisant la raison !")
+                                                -- ParislifeRP : le patron peut supprimer la propriété si le propriétaire est en face de lui
+                                                local pJob = ESX.GetPlayerData().job
+                                                if pJob and pJob.name == "realestateagent" and pJob.grade_name == "boss" then
+                                                    if not v.owner then
+                                                        ESX.ShowNotification("~r~Cette propriété n'a pas de propriétaire.")
+                                                    elseif player ~= -1 and distance <= 3.0 then
+                                                        local confirm = PRLF_KeyboardInput("Tapez OUI pour supprimer : " .. v.label, "", 3)
+                                                        if confirm and string.upper(confirm) == "OUI" then
+                                                            TriggerServerEvent("ryze:deletePropertyOwnerFront", v.propertyID, GetPlayerServerId(player))
+                                                        else
+                                                            ESX.ShowNotification("~r~Suppression annulée.")
+                                                        end
+                                                    else
+                                                        ESX.ShowNotification("~r~Le propriétaire doit être en face de vous (moins de 3 m).")
+                                                    end
+                                                else
+                                                    ESX.ShowNotification(
+                                                        "Si vous voulez Supprimer cette propriété vous devez faire un ticket sur discord en précisant la raison !")
+                                                end
                                             elseif Cfg_Property.main_Menu.pIndex == 5 then
                                                 ESX.ShowNotification(
                                                     "Si vous voulez expulser cette personne vous devez faire un ticket sur discord en précisant la raison !")

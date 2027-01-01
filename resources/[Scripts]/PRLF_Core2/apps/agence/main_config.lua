@@ -28,7 +28,7 @@ Cfg_Property = {
         garagePlacesList = { 4 },
         propertyList = {
             {
-                price = 3500,
+                price = 1000,
                 label = "Petite maison",
                 interiorEntry = { pos = vector3(151.30, -1007.70, -98.99), heading = 357.0 },
                 interiorExit = { pos = vector3(151.30, -1007.70, -98.99), colorsMarker = { r = 0, g = 255, b = 0 } },
@@ -39,7 +39,7 @@ Cfg_Property = {
                 }
             },
             {
-                price = 5000,
+                price = 2000,
                 label = "Petite maison 2",
                 interiorEntry = { pos = vector3(266.05, -1007.20, -101.00), heading = 16.52 },
                 interiorExit = { pos = vector3(266.05, -1007.20, -101.00), colorsMarker = { r = 0, g = 255, b = 0 } },
@@ -50,7 +50,7 @@ Cfg_Property = {
                 }
             },
             {
-                price = 6000,
+                price = 4000,
                 label = "Petite maison 3",
                 interiorEntry = { pos = vector3(346.52, -1012.61, -99.19), heading = 0.7 },
                 interiorExit = { pos = vector3(346.52, -1012.61, -99.19), colorsMarker = { r = 0, g = 255, b = 0 } },
@@ -62,7 +62,7 @@ Cfg_Property = {
                 }
             },
             {
-                price = 50000,
+                price = 8000,
                 label = "Maison luxe",
                 interiorEntry = { pos = vector3(-18.53, -591.68, 90.11), heading = 347.98 },
                 interiorExit = { pos = vector3(-18.53, -591.68, 90.11), colorsMarker = { r = 0, g = 255, b = 0 } },
@@ -73,7 +73,7 @@ Cfg_Property = {
                 }
             },
             {
-                price = 50000,
+                price = 15000,
                 label = "Maison luxe 2",
                 interiorEntry = { pos = vector3(-859.85, 691.153, 152.86), heading = 207.98 },
                 interiorExit = { pos = vector3(-859.85, 691.153, 152.86), colorsMarker = { r = 0, g = 255, b = 0 } },
@@ -84,6 +84,7 @@ Cfg_Property = {
                 }
             },
             {
+                price = 10000, -- ParislifeRP : prix provisoire (en attente du fichier économie), sans prix la création échouait
                 label = "Entrepot (Grand)",
                 interiorEntry = { pos = vector3(1026.5056, -3099.8320, -38.99), heading = 101.65 },
                 interiorExit = { pos = vector3(1026.5056, -3099.8320, -38.99), colorsMarker = { r = 0, g = 255, b = 0 } },

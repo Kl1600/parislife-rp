@@ -819,6 +819,65 @@ AddEventHandler("ryze:deleteProperty", function(pID)
     end
 end)
 
+-- =====================================================================
+--  ParislifeRP : suppression d'une propriété par le PATRON de l'agence,
+--  uniquement si le propriétaire est en face de lui. Tout est revérifié ici.
+-- =====================================================================
+RegisterNetEvent("ryze:deletePropertyOwnerFront")
+AddEventHandler("ryze:deletePropertyOwnerFront", function(pID, targetId)
+    local src = source
+    local xPlayer = ESX.GetPlayerFromId(src)
+    if not xPlayer then return end
+
+    local job = xPlayer.getJob()
+    if not job or job.name ~= "realestateagent" or job.grade_name ~= "boss" then
+        print(("[PL-Agence] Securite : suppression refusee (pas patron agence) - %s"):format(xPlayer.identifier))
+        return
+    end
+
+    pID = tonumber(pID)
+    targetId = tonumber(targetId)
+    if not pID or not targetId or targetId == src then return end
+
+    local xTarget = ESX.GetPlayerFromId(targetId)
+    if not xTarget then
+        return TriggerClientEvent("esx:showNotification", src, "~r~Le joueur en face n'est plus connecté.")
+    end
+
+    local dist = #(GetEntityCoords(GetPlayerPed(src)) - GetEntityCoords(GetPlayerPed(targetId)))
+    if dist > 5.0 then
+        return TriggerClientEvent("esx:showNotification", src, "~r~Le propriétaire doit être en face de vous.")
+    end
+
+    local rows = MySQL.query.await("SELECT propertyID, label, price, owner FROM property_created WHERE propertyID = ?", { pID }) or {}
+    local p = rows[1]
+    if not p then
+        return TriggerClientEvent("esx:showNotification", src, "~r~Cette propriété n'existe plus.")
+    end
+    if p.owner ~= xTarget.identifier then
+        return TriggerClientEvent("esx:showNotification", src, "~r~La personne en face n'est pas le propriétaire de cette propriété.")
+    end
+
+    MySQL.update.await("DELETE FROM property_created WHERE propertyID = ? AND owner = ?", { pID, xTarget.identifier })
+
+    local actualityProperty = MySQL.query.await("SELECT * FROM property_created") or {}
+    TriggerClientEvent("ryze:requestProperty", -1, actualityProperty, nil)
+
+    TriggerClientEvent("esx:showNotification", src, ("~g~Propriété « %s » supprimée."):format(p.label or "?"))
+    TriggerClientEvent("esx:showNotification", targetId, ("~r~Votre propriété « %s » a été supprimée par l'agence immobilière."):format(p.label or "?"))
+
+    SendWebhook("property_delete", "Propriété Supprimée (patron)",
+        "Le patron de l'agence a supprimé une propriété en présence du propriétaire",
+        {
+            {name = "🏠 Propriété supprimée", value = p.label or "?", inline = false},
+            {name = "👤 Propriétaire", value = xTarget.getName() .. " - (" .. xTarget.identifier .. ")", inline = true},
+            {name = "👨‍💼 Patron", value = xPlayer.getName() .. " - (" .. xPlayer.identifier .. ")", inline = true},
+            {name = "🏠 ID Propriété", value = tostring(pID), inline = true}
+        },
+        webhookConfig.color.delete
+    )
+end)
+
 function SexyTime(seconds)
     local days = math.floor(seconds / 86400)
     local hours = math.floor((seconds % 86400) / 3600)

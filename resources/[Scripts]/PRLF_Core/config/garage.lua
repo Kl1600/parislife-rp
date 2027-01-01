@@ -168,6 +168,7 @@ ConfigGarage.Garages = {
 		storePos   = vector3(-716.4748, 281.0395, 84.53631),
 		vehicles   = {
 			{ label = "A.Imm - Revolter", model = "revolter" },
+			{ label = "A.Imm - Pagotte Z", model = "pagotte" },
 		}
 	},
 
