@@ -369,6 +369,13 @@ function Splayer:set_online(id)
         local fivemName = GetPlayerName(id)
         if fivemName and fivemName ~= '' then player_data[identifier].name = fivemName end
     end
+    -- ParislifeRP : un joueur n'a qu'un seul ID en ligne. On retire une ancienne entrée laissée
+    -- par une session précédente (crash puis reconnexion avec un nouvel ID).
+    for oldId, entryOnline in pairs(online) do
+        if oldId ~= id and entryOnline and entryOnline.identifier == identifier then
+            online[oldId] = nil
+        end
+    end
     online[id] = player_data[identifier]
     player_data[identifier].last_connection = os.date("%Y-%m-%d %H:%M:%S")
     player_data[identifier].last_id = id
@@ -429,11 +436,18 @@ AddEventHandler("esx:playerLoaded", function(source)
     end)
 end)
 
-function Splayer:set_offline(data)
+function Splayer:set_offline(data, src)
+    -- ParislifeRP : on libère l'ID qui se déconnecte vraiment (src), pas le dernier ID connu du joueur
+    if src then online[src] = nil end
     if not data then
         return
     end
-    online[data.last_id] = nil
+    src = src or data.last_id
+    online[src] = nil
+    -- reconnecté entre-temps avec un autre ID (crash puis reconnexion) : il reste en ligne sous ce nouvel ID
+    if data.last_id and data.last_id ~= src and online[data.last_id] and online[data.last_id].identifier == data.identifier then
+        return
+    end
     data.last_connection = os.date("%Y-%m-%d %H:%M:%S")
     Splayer:save(data.identifier)
     for sourceStaff, _ in pairs(staffOnline) do
@@ -520,13 +534,12 @@ end)
 
 AddEventHandler("playerDropped", function(reason)
     local src = source
-    local xPlayer = ESX.GetPlayerFromId(src)
-    if not xPlayer then
-        print("Error Save Disconnect Player")
-        return
-    end
+    -- ParislifeRP : avant, si ESX avait déjà retiré le joueur, on abandonnait ici sans libérer son ID :
+    -- le joueur suivant qui recevait ce numéro apparaissait sous le nom de l'ancien dans le menu staff.
+    local entryOnline = online[src]
+    local identifier = (entryOnline and entryOnline.identifier) or extrac(src)
 
-    if isStaff(src) then
+    if staffOnline[src] then
         staffOnline[src] = nil
         syncRealStaffStatus()
     end
@@ -550,8 +563,8 @@ AddEventHandler("playerDropped", function(reason)
         end
     end
 
-    local data = player_data[extrac(src)]
-    Splayer:set_offline(data)
+    local data = identifier and player_data[identifier] or entryOnline
+    Splayer:set_offline(data, src)
 end)
 
 function checkIsOnTheTable(src)
