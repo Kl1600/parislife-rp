@@ -394,6 +394,8 @@ function StartTaxiMission()
 					return
 				end
 
+				TriggerServerEvent("taxi:MissionPickup") -- ParislifeRP : le serveur note la prise en charge (prix selon la distance)
+
 				local posToGo = GetRandomPos()
 				while posToGo == pos do
 					posToGo = GetRandomPos()

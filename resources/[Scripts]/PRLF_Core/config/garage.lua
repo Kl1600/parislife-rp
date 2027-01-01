@@ -155,7 +155,6 @@ ConfigGarage.Garages = {
 		markerPos  = vector3(-716.8821, 273.996, 84.68497),
 		storePos   = vector3(-716.4748, 281.0395, 84.53631),
 		vehicles   = {
-			{ label = "A.Imm - Revolter", model = "revolter" },
 			{ label = "A.Imm - Pagotte III", model = "troistrois" },
 		}
 	},
@@ -412,7 +411,6 @@ ConfigGarage.Garages = {
 		markerPos  = vector3(-1896.350586, 2039.650879, 140.857666),
 		storePos   = vector3(-1900.100220, 2035.668579, 140.628357),
 		vehicles   = {
-			{ label = "Vigneron - BF", model = "bf400", spawn = vector4(-1900.1002, 2035.6686, 140.6284, 161.1258) },
 			{ label = "Vigneron - Box", model = "box", spawn = vector4(-1900.1002, 2035.6686, 140.6284, 161.1258) },
 		}
 	},

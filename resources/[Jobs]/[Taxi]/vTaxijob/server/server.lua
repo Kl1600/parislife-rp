@@ -36,6 +36,22 @@ RegisterNetEvent('taxi:close', function()
         'CHAR_TAXI', 8)
 end)
 
+-- ParislifeRP : prise en charge du client PNJ (position relevée côté serveur, pas envoyée par le client)
+local TAXI_MIN_FARE   = 80    -- prix minimum d'une course
+local TAXI_MAX_FARE   = 500   -- prix maximum d'une course
+local TAXI_PER_METER  = 0.10  -- euros par mètre parcouru (à vol d'oiseau, prise en charge -> dépose)
+local TAXI_MAX_SPEED  = 70.0  -- m/s : au-delà la distance est plafonnée (anti téléportation)
+local taxi_pickup     = {}
+
+RegisterNetEvent("taxi:MissionPickup", function()
+    local src = source
+    local xPlayer = ESX.GetPlayerFromId(src)
+    if not xPlayer or not (xPlayer.job and xPlayer.job.name == "taxi") then return end
+    local ped = GetPlayerPed(src)
+    if not ped or ped == 0 then return end
+    taxi_pickup[src] = { coords = GetEntityCoords(ped), time = GetGameTimer() }
+end)
+
 -- Finish mission protection
 local FINISH_COOLDOWN_MS    = 5000
 local FINISH_WINDOW_MS      = 60000
@@ -74,28 +90,36 @@ RegisterNetEvent("taxi:FinishMission", function(bonus)
         return
     end
 
-    local gain = math.random(100, 150)
-    if bonus and type(bonus) == 'number' and bonus > 0 then
-        gain = math.floor(bonus)
+    -- ParislifeRP : prix de la course selon la distance (80 à 500 €), 100 % pour l'entreprise
+    local gain = TAXI_MIN_FARE
+    local pick = taxi_pickup[src]
+    taxi_pickup[src] = nil
+    local ped = GetPlayerPed(src)
+    if pick and ped and ped ~= 0 then
+        local dist = #(GetEntityCoords(ped) - pick.coords)
+        local maxDist = ((now - pick.time) / 1000.0) * TAXI_MAX_SPEED
+        if dist > maxDist then dist = maxDist end
+        gain = math.floor(TAXI_MIN_FARE + dist * TAXI_PER_METER + 0.5)
     end
-
-    xPlayer.addAccountMoney('bank', gain)
+    if gain < TAXI_MIN_FARE then gain = TAXI_MIN_FARE end
+    if gain > TAXI_MAX_FARE then gain = TAXI_MAX_FARE end
 
     TriggerEvent('esx_addonaccount:getSharedAccount', 'society_taxi', function(account)
         if account then
-            account.addMoney(gain * 2)
+            account.addMoney(gain)
         else
             print("[Taxi] Error: Society account 'society_taxi' not found during FinishMission.")
         end
     end)
 
     TriggerClientEvent("esx:showNotification", src,
-        ("Vous avez terminé votre mission.\nGain: ~g~%d~s~€\nGain entreprise: ~g~%d~s~€"):format(gain, gain * 2)
+        ("Course terminée.\nGain entreprise: ~g~%d~s~€"):format(gain)
     )
 end)
 
 AddEventHandler('playerDropped', function()
     finish_state[source] = nil
+    taxi_pickup[source] = nil
 end)
 
 RegisterNetEvent('taxi:personnalise', function(msg)
