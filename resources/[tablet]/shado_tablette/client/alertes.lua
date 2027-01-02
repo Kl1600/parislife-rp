@@ -8,19 +8,29 @@ local function send(kind)
     TriggerServerEvent(RES .. ':alerte:send', kind, GetStreetNameFromHashKey(GetStreetNameAtCoord(c.x, c.y, c.z)))
 end
 
-local function toast(text, kind, title, key, duration, silent)
-    TriggerEvent('shado_pv:notify', { cat = 'alerte', kind = kind or 'info', title = title or 'Alerte', text = text, key = key, duration = duration, silent = silent })
+local function toast(text, kind, title, key, duration, silent, dispatch)
+    TriggerEvent('shado_pv:notify', { cat = 'alerte', kind = kind or 'info', title = title or 'Alerte', text = text, key = key, duration = duration, silent = silent, dispatch = dispatch })
 end
 
+-- ParislifeRP : carte d'alerte façon lb-tablet (priorité, compteur, heure, touches)
 local function draw(silent)
     local a = list[index]
     if not a then
         return TriggerEvent('shado_pv:notify', { key = 'alerte', remove = true })
     end
-    toast(('%s%s · En route : %d%s · [%s] Prendre (GPS)  [%s] Ignorer'):format(
-        a.street, a.author and (' · ' .. a.author) or '', a.count or 0, a.mine and ' (toi aussi)' or '',
-        C.keys.gps, C.keys.ignorer),
-        a.urgent and 'danger' or 'warn', ('%s (%d/%d)'):format(a.label, index, #list), 'alerte', (a.time or C.blipSeconds) * 1000, silent ~= false)
+    local badges = {}
+    if #list > 1 then badges[#badges + 1] = ('%d/%d'):format(index, #list) end
+    if (a.count or 0) > 0 then badges[#badges + 1] = ('En route : %d'):format(a.count) end
+    if a.mine then badges[#badges + 1] = 'Tu es en route' end
+    local keys = {
+        { key = C.keys.ignorer, label = 'Ignorer' },
+        { key = C.keys.gps, label = a.mine and 'Remettre le GPS' or 'Prendre (GPS)' },
+    }
+    if #list > 1 then keys[#keys + 1] = { key = C.keys.precedent .. '/' .. C.keys.suivant, label = 'Autres alertes' } end
+    local text = ('Signalé à %s.'):format(a.street or 'un lieu inconnu')
+    if a.author then text = text .. ' Source : ' .. a.author .. '.' end
+    toast(text, a.urgent and 'danger' or 'warn', a.label, 'alerte', (a.time or C.blipSeconds) * 1000, silent ~= false,
+        { priority = a.urgent and 'urgente' or 'moyenne', badges = badges, keys = keys, at = a.at })
 end
 
 local remove
@@ -35,6 +45,7 @@ function remove(id)
 end
 
 RegisterNetEvent(RES .. ':alerte:show', function(a)
+    a.at = a.at or GetCloudTimeAsInt()
     list[#list + 1] = a
     index = #list
     draw()

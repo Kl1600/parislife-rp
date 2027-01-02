@@ -2397,10 +2397,33 @@ const Notif = (() => {
             setTimeout(() => el.remove(), 280);
         };
         const acts = actions(n, dismiss);
-        el.append(
+        // ParislifeRP : alerte au format « dispatch » (badges, heure, touches), inspirée de lb-tablet
+        const d = n.dispatch;
+        if (d && typeof d === 'object') {
+            el.classList.add('dsp');
+            const prio = ['urgente', 'moyenne', 'basse'].includes(d.priority) ? d.priority : 'moyenne';
+            const at = Number(d.at) || Math.floor(Date.now() / 1000);
+            const timeEl = h('time', { class: 'dsp-time' }, relTime(at).replace(/^./, (c) => c.toUpperCase()));
+            const keyLabel = (k) => ({ UP: '\u2191', DOWN: '\u2193', LEFT: '\u2190', RIGHT: '\u2192' }[String(k).toUpperCase()] || String(k));
+            el.append(
+                h('div', { class: 'dsp-top' },
+                    h('span', { class: `dsp-b p-${prio}` }, prio.charAt(0).toUpperCase() + prio.slice(1)),
+                    ...(Array.isArray(d.badges) ? d.badges : []).filter(Boolean).map((b) => h('span', { class: 'dsp-b' }, String(b))),
+                    timeEl),
+                h('div', { class: 'dsp-title' }, n.title || 'Alerte'),
+                h('div', { class: 'dsp-text' }, n.text || ''),
+                Array.isArray(d.keys) && d.keys.length ? h('div', { class: 'dsp-keys' },
+                    ...d.keys.filter((k) => k && k.key).map((k) => h('span', { class: 'dsp-k' },
+                        ...String(k.key).split('/').map((x) => h('kbd', { class: 'dsp-kc' }, keyLabel(x))), String(k.label || '')))) : null,
+                h('i', { class: 'nt-bar', style: `animation-duration:${ms}ms` }));
+            const tick = setInterval(() => {
+                if (!el.isConnected) return clearInterval(tick);
+                timeEl.textContent = relTime(at).replace(/^./, (c) => c.toUpperCase());
+            }, 15000);
+        } else el.append(
             h('div', { class: 'nt-ic' }, icon(NOTIF_ICON[kind])),
             h('div', { class: 'nt-body' },
-                h('div', { class: 'nt-app' }, h('span', {}, catLabel(n.cat)), h('time', {}, 'maintenant')),
+                h('div', { class: 'nt-app' }, h('span', {}, catLabel(n.cat)), h('time', {}, '\u00c0 l\u2019instant')),
                 h('div', { class: 'nt-title' }, n.title || 'Notification'),
                 h('div', { class: 'nt-text' }, n.text || ''),
                 n.at ? h('div', { class: 'nt-when' }, icon('calendar'), whenText(n.at)) : null,

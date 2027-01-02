@@ -3746,8 +3746,6 @@ function RunStaffMenu()
                             )
                         end
                     end
-
-                    RageUI.Button("Autre joueurs en Jails et Autre", "Cette option est uniquement reservé au fondateur et au développeur", {RightLabel = "→"}, false, {})
                 end)
 
                 RageUI.IsVisible(menu_gestion_player_sort, function()
