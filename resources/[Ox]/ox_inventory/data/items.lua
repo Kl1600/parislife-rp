@@ -1450,6 +1450,17 @@ return {
 		stack = false,
 	},
 
+	["tablette"] = {
+		label = "Tablette",
+		weight = 800,
+		stack = false,
+		close = true,
+		description = "Tablette de service : police, gendarmerie, secours, justice et préfecture",
+		client = {
+			export = "shado_tablette.useTablet",
+		}
+	},
+
 	["phone"] = {
 		label = "Phone",
 		weight = 1000,

@@ -115,7 +115,10 @@ Config.TypeGrades = {
 }
 
 Config.Command = 'tablette'
-Config.OpenKey = 'HOME' -- touche ORIGINE (F9 = menu staff, toutes les touches F sont prises)
+Config.OpenKey = false -- plus de touche : la tablette s'ouvre avec l'objet (inventaire ou touches 1 à 5)
+Config.AllowCommand = false -- false : pas de /tablette, /justice, /pointeuse (ouverture uniquement par l'objet)
+Config.Item = 'tablette' -- objet à avoir sur soi pour ouvrir la tablette (mettre false pour ne plus l'exiger)
+Config.ItemMissing = 'Il vous faut une tablette sur vous (en vente au LTD).'
 
 Config.Animation = {
     enabled = true,

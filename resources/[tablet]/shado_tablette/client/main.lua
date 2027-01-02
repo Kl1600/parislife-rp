@@ -164,21 +164,55 @@ local function openArchive(module)
     showUI(res)
 end
 
-RegisterCommand(Config.Command, function()
+-- ParislifeRP : il faut avoir l'objet tablette sur soi (acheté au LTD) pour ouvrir la tablette.
+-- Elle s'ouvre en utilisant l'objet dans l'inventaire ou avec les raccourcis 1 à 5.
+local function hasTabletItem()
+    local item = Config.Item
+    if not item or item == '' then return true end
+    if GetResourceState('ox_inventory') ~= 'started' then return true end
+    local ok, count = pcall(function() return exports.ox_inventory:Search('count', item) end)
+    if not ok then return true end -- en cas de souci avec l'inventaire, on ne bloque pas le service
+    return (tonumber(count) or 0) > 0
+end
+
+local function needTablet()
+    if hasTabletItem() then return false end
+    notifyTablet(Config.ItemMissing or 'Il vous faut une tablette sur vous (en vente au LTD).', 'warn')
+    return true
+end
+
+local function openMainTablet()
     CreateThread(function()
         if not isOpen and UrssafTryOpen() then return end
         if not isOpen and not SecoursTryOpen() then openArchive() end
     end)
-end, false)
+end
 
-if Config.Justice and Config.Justice.enabled and Config.Justice.command then
+-- ParislifeRP : plus de commande ni de touche, la tablette s'ouvre uniquement avec l'objet
+-- (Config.AllowCommand = true pour remettre /tablette, /justice et /pointeuse)
+if Config.AllowCommand then
+    RegisterCommand(Config.Command, function()
+        if needTablet() then return end
+        openMainTablet()
+    end, false)
+end
+
+-- utilisation de l'objet tablette (clic dans l'inventaire ou touches 1 à 5)
+exports('useTablet', function()
+    if isOpen then return end
+    openMainTablet()
+end)
+
+if Config.AllowCommand and Config.Justice and Config.Justice.enabled and Config.Justice.command then
     RegisterCommand(Config.Justice.command, function()
+        if needTablet() then return end
         CreateThread(function() openArchive('dossiers') end)
     end, false)
 end
 
-if Config.Duty and Config.Duty.enabled ~= false and Config.Duty.command then
+if Config.AllowCommand and Config.Duty and Config.Duty.enabled ~= false and Config.Duty.command then
     RegisterCommand(Config.Duty.command, function()
+        if needTablet() then return end
         CreateThread(function() openArchive('pointeuse') end)
     end, false)
 end

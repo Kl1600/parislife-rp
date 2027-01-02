@@ -39,7 +39,7 @@ local function load()
         table.insert(logosByPlate[plate], {
             id = r.id, logo = r.logo,
             ox = d.ox or 0.0, oy = d.oy or 0.0, oz = d.oz or 0.0,
-            yaw = d.yaw or 0.0, pitch = d.pitch or 90.0, size = d.size or 0.6, mirror = d.mirror == true,
+            yaw = d.yaw or 0.0, pitch = d.pitch or 90.0, roll = d.roll or 0.0, size = d.size or 0.6, mirror = d.mirror == true,
         })
     end
     publish()
@@ -59,6 +59,14 @@ MySQL.ready(function()
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4]])
     load()
 end)
+
+local function cleanData(l)
+    return {
+        ox = num(l.ox, -4.0, 4.0, 0.0), oy = num(l.oy, -8.0, 8.0, 0.0), oz = num(l.oz, -2.0, 3.0, 0.0),
+        yaw = num(l.yaw, -720.0, 720.0, 0.0), pitch = num(l.pitch, -360.0, 360.0, 90.0), roll = num(l.roll, -360.0, 360.0, 0.0),
+        size = num(l.size, 0.1, 3.0, 0.6), mirror = l.mirror == true,
+    }
+end
 
 lib.callback.register('prlf_vehlogos:canUse', function(src)
     return isStaff(src)
@@ -82,11 +90,7 @@ lib.callback.register('prlf_vehlogos:add', function(src, plate, list)
 
     local name = GetPlayerName(src) or '?'
     for _, l in ipairs(list) do
-        local d = {
-            ox = num(l.ox, -4.0, 4.0, 0.0), oy = num(l.oy, -8.0, 8.0, 0.0), oz = num(l.oz, -2.0, 3.0, 0.0),
-            yaw = num(l.yaw, -720.0, 720.0, 0.0), pitch = num(l.pitch, -360.0, 360.0, 90.0),
-            size = num(l.size, 0.1, 3.0, 0.6), mirror = l.mirror == true,
-        }
+        local d = cleanData(l)
         local id = MySQL.insert.await('INSERT INTO `prlf_vehlogos` (`plate`, `logo`, `data`, `created_by`) VALUES (?, ?, ?, ?)',
             { plate, l.logo, json.encode(d), name })
         if id then
@@ -123,4 +127,22 @@ lib.callback.register('prlf_vehlogos:remove', function(src, plate, id)
     publish()
     print(('[VehLogos] %s a retiré un logo de %s'):format(GetPlayerName(src) or '?', plate))
     return true
+end)
+
+-- déplacement / modification d'un logo déjà posé
+lib.callback.register('prlf_vehlogos:update', function(src, plate, id, l)
+    if not isStaff(src) then return false, 'Réservé au staff.' end
+    plate = cleanPlate(plate)
+    id = tonumber(id)
+    if type(l) ~= 'table' then return false, 'Données invalides.' end
+    for _, cur in ipairs(logosByPlate[plate] or {}) do
+        if cur.id == id then
+            local d = cleanData(l)
+            MySQL.update.await('UPDATE `prlf_vehlogos` SET `data` = ? WHERE `id` = ?', { json.encode(d), id })
+            for k, v in pairs(d) do cur[k] = v end
+            publish()
+            return true
+        end
+    end
+    return false, 'Logo introuvable.'
 end)
