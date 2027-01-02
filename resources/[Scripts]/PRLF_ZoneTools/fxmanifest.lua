@@ -9,10 +9,12 @@ server_scripts {
     '@oxmysql/lib/MySQL.lua',
     'server.lua',
     'doorlock.lua',
+    'tpc.lua',
 }
 
 client_scripts {
     'client.lua',
+    'tpc_client.lua',
 }
 
 dependencies {
