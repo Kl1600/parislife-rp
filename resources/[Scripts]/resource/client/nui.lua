@@ -144,10 +144,17 @@ end)
 
 -- GPS pour l'onglet "Informations" : coordonnées brutes fournies directement
 -- par le NUI (points venant d'autres scripts, ex: esx_labo pour le blanchiment).
--- ParislifeRP : GPS retiré du menu illégal, les positions sont sur le salon référent illégal (Discord).
+-- ParislifeRP : GPS remis pour l'onglet Informations (retiré seulement des Revendications).
 RegisterNuiCallback("informations/waypoint", function(data, cb)
-    IllegalNotify("Le GPS n'est plus disponible : les positions sont dans le salon ~b~référent illégal~s~ sur Discord.")
-    cb(false)
+    local x, y = data and data.x, data and data.y
+    if not x or not y then
+        cb(false)
+        return
+    end
+
+    SetNewWaypoint(x, y)
+    IllegalNotify(("📍 GPS activé : ~b~%s"):format(data.label or "Point d'intérêt"))
+    cb(true)
 end)
 
 -- =====================================================================
@@ -164,8 +171,10 @@ RegisterNuiCallback("missions:mine", function(_, cb)
     cb({ missions = res.list or {}, challenge = res.challenge })
 end)
 
--- ParislifeRP : plus de point GPS pour les missions (positions sur le salon référent illégal).
+-- ParislifeRP : GPS remis pour les missions (retiré seulement des Revendications).
 RegisterNuiCallback("missions:gps", function(data, cb)
     cb({ ok = true })
-    IllegalNotify("Le GPS n'est plus disponible : les positions sont dans le salon ~b~référent illégal~s~ sur Discord.")
+    if not data or type(data.gps) ~= "table" then return end
+    setNuiOpen(false)
+    TriggerEvent("prlf:missions:gps", data.label, data.gps)
 end)

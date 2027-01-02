@@ -73,8 +73,8 @@ local FILE_CHECKS = {
       has = { 'WolfAdmin.DisableStaffOutfit = true' } },
 
     -- Menu illégal
-    { label = 'Menu illégal : plus aucun point GPS', res = 'resource', file = 'client/nui.lua',
-      has = { 'Le GPS n\'est plus disponible' }, hasNot = { 'SetNewWaypoint' } },
+    { label = 'Menu illégal : GPS missions/infos actif, revendications sans GPS', res = 'resource', file = 'client/nui.lua',
+      has = { 'TriggerEvent("prlf:missions:gps"', 'GPS retiré du menu Revendications' } },
     { label = 'Menu illégal : commande prlf_positions_illegal', res = 'PRLF_discordRPC', file = 'modules/missions/server/main.lua',
       has = { "RegisterCommand('prlf_positions_illegal'" } },
 
