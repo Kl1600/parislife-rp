@@ -1,6 +1,7 @@
 shared_script '@WaveShield/resource/include.lua'
 
 fx_version "cerulean"
+client_script '@PRLF_Markers/marker.lua' -- ParislifeRP : style unique des points d'interaction
 game "gta5"
 author "Malizniak - 17Movement"
 lua54 "yes"

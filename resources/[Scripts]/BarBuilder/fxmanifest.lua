@@ -1,4 +1,5 @@
 shared_script '@WaveShield/resource/include.lua'
+client_script '@PRLF_Markers/marker.lua' -- ParislifeRP : style unique des points d'interaction
 
 fx_version 'adamant'
 game 'gta5'
