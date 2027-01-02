@@ -141,7 +141,7 @@ AddEventHandler("Fleeca:CallCops", function(key, name, coords)
     local pos = vector3(coords.x, coords.y, coords.z)
     if Fleeca.Main[key].electrical.done then
         for _, jobName in ipairs({"police", "gn"}) do
-            exports["lb-tablet"]:AddDispatch({
+            exports["PRLF_discordRPC"]:AddDispatch({ -- ParislifeRP : appels vers la tablette shado (via le dispatch ParisLife)
                 job = jobName,
                 priority = "high",
                 title = "Braquage de banque",

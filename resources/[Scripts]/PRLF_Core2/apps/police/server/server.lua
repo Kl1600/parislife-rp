@@ -609,7 +609,7 @@ AddEventHandler("ryze:AskRenfort", function(reason, system)
                 end
 
                 for _, jobName in ipairs(jobsToAlert) do
-                    exports["lb-tablet"]:AddDispatch({
+                    exports["PRLF_discordRPC"]:AddDispatch({ -- ParislifeRP : appels vers la tablette shado (via le dispatch ParisLife)
                         job = jobName,
                         priority = "high",
                         title = "Demande de renfort",

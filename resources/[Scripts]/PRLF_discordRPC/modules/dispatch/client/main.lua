@@ -90,13 +90,15 @@ RegisterNetEvent('prlf_dispatch:accepted', function(id)
 end)
 
 -- quelqu'un l'a déjà pris (ou l'appel est terminé)
-RegisterNetEvent('prlf_dispatch:refused', function(id, takenBy)
+RegisterNetEvent('prlf_dispatch:refused', function(id, takenBy, reason)
     local call = waiting[id]
     waiting[id] = nil
     removePending(id)
     local job = call and call.job or myJob()
     local subtitle = call and call.title or 'Appel'
-    if takenBy then
+    if reason then
+        notif(job, service(job), subtitle, '~r~' .. tostring(reason))
+    elseif takenBy then
         notif(job, service(job), subtitle, ('~r~Appel déjà pris~s~ par ~y~%s~s~.'):format(takenBy))
     else
         notif(job, service(job), subtitle, '~r~Cet appel est terminé.')

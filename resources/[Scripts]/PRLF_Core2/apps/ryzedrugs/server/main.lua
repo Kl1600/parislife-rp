@@ -547,7 +547,7 @@ RegisterNetEvent("rDrugs:AlertPolice", function(zoneName, coords)
     end
 
     for _, jobName in ipairs({"police", "gn"}) do
-        exports["lb-tablet"]:AddDispatch({
+        exports["PRLF_discordRPC"]:AddDispatch({ -- ParislifeRP : appels vers la tablette shado (via le dispatch ParisLife)
             job = jobName,
             priority = "medium",
             title = "Vente de stupéfiants",

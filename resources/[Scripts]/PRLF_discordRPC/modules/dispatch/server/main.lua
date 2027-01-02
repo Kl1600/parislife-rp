@@ -36,11 +36,25 @@ local function AddDispatch(data)
         nextId = nextId + 1
         id = nextId
         call = { title = title, jobs = {}, coords = { x = c.x + 0.0, y = c.y + 0.0, z = c.z + 0.0 },
-                 createdAt = os.time(), expires = os.time() + duration, takenBy = nil }
+                 createdAt = os.time(), expires = os.time() + duration, takenBy = nil,
+                 priority = data.priority or 'medium' }
         calls[id] = call
     end
     if call.jobs[data.job] then return id end
     call.jobs[data.job] = true
+
+    -- ParislifeRP : l'appel arrive aussi dans la tablette shado
+    -- (police / gendarmerie / municipale, sinon secours : pompiers, SAMU)
+    if GetResourceState('shado_tablette') == 'started' then
+        local info = { title = title, description = data.description or '', priority = data.priority or 'medium',
+            coords = call.coords, address = loc.label or '' }
+        local ok, err = pcall(function()
+            if not exports['shado_tablette']:DispatchCall(id, data.job, info) then
+                exports['shado_tablette']:DispatchSecours(id, data.job, info)
+            end
+        end)
+        if not ok then print(('[dispatch] envoi vers shado_tablette impossible : %s'):format(err)) end
+    end
 
     local payload = {
         id = id,
@@ -85,8 +99,21 @@ RegisterNetEvent('prlf_dispatch:accept', function(id)
         return TriggerClientEvent('prlf_dispatch:refused', src, id, call.takenBy)
     end
 
+    -- ParislifeRP : la tablette shado valide la prise de l'appel (service, intervention en cours...)
+    if GetResourceState('shado_tablette') == 'started' then
+        local ok, canTake, reason = pcall(function()
+            return exports['shado_tablette']:PrendreAppel(src, { id = id, title = call.title, coords = call.coords, priority = call.priority })
+        end)
+        if ok and canTake == false then
+            return TriggerClientEvent('prlf_dispatch:refused', src, id, nil, reason or 'Impossible de prendre cet appel.')
+        end
+    end
+
     call.takenBy = ('%s (%s)'):format(xPlayer.getName(), xPlayer.job.label or xPlayer.job.name)
     TriggerClientEvent('prlf_dispatch:accepted', src, id)
+    if GetResourceState('shado_tablette') == 'started' then
+        pcall(function() exports['shado_tablette']:DispatchTaken(id, call.takenBy) end)
+    end
 
     for job in pairs(call.jobs) do
         for _, other in pairs(ESX.GetExtendedPlayers('job', job)) do

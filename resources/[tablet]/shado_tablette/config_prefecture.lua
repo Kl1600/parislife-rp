@@ -1,6 +1,6 @@
 ConfigUrssaf = {
-    Job = 'prefecture',
-    Societe = 'society_prefecture',
+    Job = 'gouv', -- ParislifeRP : le métier préfecture du serveur s'appelle gouv (vPrefetjob)
+    Societe = 'society_gouv',
     ItemDocument = 'releve_prefecture', -- objet ox_inventory des documents de la préfecture
     MontantMax = 1000000,
 

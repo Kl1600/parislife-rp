@@ -577,7 +577,7 @@ RegisterNetEvent('smartfires:server:returnStreetName', function(reqId, streetNam
     end
 
     pcall(function()
-        exports["lb-tablet"]:AddDispatch({
+        exports["PRLF_discordRPC"]:AddDispatch({ -- ParislifeRP : appels vers la tablette shado (via le dispatch ParisLife)
             job = "pompier",
             priority = dispatchPriority,
             title = dispatchTitle,
