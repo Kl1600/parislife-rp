@@ -115,7 +115,7 @@ Config.TypeGrades = {
 }
 
 Config.Command = 'tablette'
-Config.OpenKey = 'F9'
+Config.OpenKey = 'HOME' -- touche ORIGINE (F9 = menu staff, toutes les touches F sont prises)
 
 Config.Animation = {
     enabled = true,
