@@ -1,0 +1,42 @@
+#app.sk { overflow: hidden; }
+#app.sk .sk-app { height: calc(100% - 5px); }
+#app.sk .sk-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#app.sk .sk-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px 18px 20px; }
+#app.sk .sk-body > * { flex: none; }
+#app.sk .sk-nav { flex: 1; min-height: 0; overflow: auto; }
+#app.sk .sk-body > .u-bar > .u-btn:first-child + .tb-brand { font-size: 18px; }
+.u-nb { margin-left: auto; min-width: 18px; padding: 1px 5px; border-radius: 99px; background: #c8102e; color: #fff; font: 800 10px var(--ui); font-style: normal; text-align: center; }
+#app.u-classic { bottom: 56px; }
+#app.u-classic + .ubar, .desk > .u-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; flex-direction: row; justify-content: space-between; padding: 0 16px; z-index: 25; }
+.desk > .u-bottom .ub-who { display: flex; }
+#app.u-classic .tb-wrap { padding-bottom: 20px; }
+#app.u-classic .tb-me .tb-tools { display: none; }
+.u-card { overflow: visible; }
+.u-card-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+#app .u-card-h h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.u-duty { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.u-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.u-form label { font: 700 11.5px var(--ui); display: flex; flex-direction: column; gap: 5px; }
+.desk > #app .sk-app { height: calc(100% - 5px); }
+.u-card .sk-pline { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.u-card .sk-pline small { display: block; color: var(--muted); font-size: 11px; }
+.u-who { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.u-who img, .u-who .avatar { width: 64px; height: 64px; border-radius: 18px; object-fit: cover; font-size: 20px; }
+.desk > .ubar.side.u-bottom { width: auto; right: 0; height: 56px; justify-content: space-between; }
+.desk > .ubar.side.u-bottom .ub-who { display: flex; flex: none; }
+.desk > .ubar.side.u-bottom .ub-tools { flex: none; }
+.u-rh { grid-template-columns: 250px 1fr; }
+.u-seg { margin: 10px 0; } .u-seg .u-btn { flex: 1; justify-content: center; padding: 6px; }
+.u-rh .u-pane > .u-in { width: 100%; }
+.u-rh .rh-row { flex-wrap: wrap; }
+.u-rh .rh-acts { margin-left: auto; }
+
+.u-section { margin: 6px 0 0; font: 800 13px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.u-clockbig { font: 800 34px var(--ui); font-variant-numeric: tabular-nums; }
+/* Même police d’écriture que la tablette police, champs et boutons compris. */
+body, button, input, select, textarea { font-family: var(--ui); }
+
+/* Bleu, blanc, rouge sur tous les écrans de la préfecture. */
+.desk::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 7px; z-index: 40; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(90deg, #000091 0 33.3%, #fff 33.3% 66.6%, #e1000f 66.6%); box-shadow: 0 1px 0 rgba(16, 24, 40, .18); }
+#app .tb-top { visibility: hidden; }

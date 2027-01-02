@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script>if (window.parent !== window && typeof GetParentResourceName !== 'function' && typeof window.parent.GetParentResourceName === 'function') window.GetParentResourceName = window.parent.GetParentResourceName;</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Parislife — Procès-verbaux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Caveat:wght@500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tablette.css">
+    <link rel="stylesheet" href="theme.css">
+    <style>html, html[data-theme] { color-scheme: normal !important; }</style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+            <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+            <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
+            <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6v4a1 1 0 0 1-1 1h-2v-2H6v2H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/><path d="M5 11h14"/></symbol>
+            <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+            <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+            <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+            <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+            <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+            <symbol id="i-list-plus" viewBox="0 0 24 24"><path d="M4 6h11M4 12h7M4 18h7M17 14v6M14 17h6"/></symbol>
+            <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+            <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+            <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+            <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+            <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+            <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+            <symbol id="i-user-check" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4"/></symbol>
+            <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="2.5"/><path d="M8 16c.6-1.8 2-2.5 4-2.5s3.4.7 4 2.5"/></symbol>
+            <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+            <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></symbol>
+            <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+            <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 8 5 4-5 4M13 17h6"/></symbol>
+            <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+            <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+            <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></symbol>
+            <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+            <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+            <symbol id="i-radio" viewBox="0 0 24 24"><path d="M5 9a9 9 0 0 1 14 0M8 12a5 5 0 0 1 8 0"/><circle cx="12" cy="16" r="1.8"/><path d="M9 21h6"/></symbol>
+            <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/></symbol>
+            <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1 3h6l1-3h5M5 5h14l2 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6z"/></symbol>
+            <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+            <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-4.3A8 8 0 1 1 21 12z"/></symbol>
+            <symbol id="i-user-search" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 9-6.7"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+            <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+            <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a3 3 0 0 0 4.2 4.2M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.2 6.2A16.7 16.7 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4-.9"/></symbol>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+            <symbol id="i-handcuffs" viewBox="0 0 24 24"><circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><path d="M10 12.5 14 12M7 11V6a2 2 0 0 1 4 0M17 11V6a2 2 0 0 0-4 0"/></symbol>
+            <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+            <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></symbol>
+            <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+            <symbol id="i-badge" viewBox="0 0 24 24"><path d="M6 3h12v8c0 4-3 7-6 9-3-2-6-5-6-9z"/><path d="M12 8v4M10 10h4"/></symbol>
+            <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+        </defs>
+    </svg>
+
+    <div id="notifs" aria-live="polite"></div>
+    <audio id="notif-snd" src="notification.mp3" preload="auto"></audio>
+
+    <div id="app" class="hidden">
+        <div class="tablet"><div class="screen"><div class="desk">
+            <div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div>
+            <aside class="archive" id="archive">
+                <header class="brand">
+                    <div class="brand-logo"><img src="logo.png" alt="Parislife"></div>
+                    <div class="brand-txt">
+                        <div class="brand-name">Parislife</div>
+                        <div class="brand-sub" id="brand-sub">Tablette de service</div>
+                    </div>
+                </header>
+
+                <div class="me-card">
+                    <div class="avatar" id="me-avatar">?</div>
+                    <div class="me-txt">
+                        <div class="me-name" id="archive-me"></div>
+                        <div class="me-role" id="archive-role"></div>
+                    </div>
+                    <div class="me-actions">
+                    <div class="me-org" id="archive-org"></div>
+                    <div class="spacer"></div>
+                    <button type="button" class="btn icon" id="btn-home" title="Accueil" aria-label="Accueil"><svg class="ic"><use href="#i-home"/></svg></button>
+                    <button type="button" class="btn icon" id="btn-bell" title="Notifications" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><span class="bell-n hidden" id="bell-n">0</span></button>
+                    <button type="button" class="btn icon" id="btn-settings" title="Paramètres" aria-label="Paramètres"><svg class="ic"><use href="#i-sliders"/></svg></button>
+                    </div>
+                </div>
+
+                <nav class="modnav hidden" id="modnav" aria-label="Modules"></nav>
+
+                <div class="side-pane" id="side-pv">
+                <div class="archive-filters">
+                    <label class="search">
+                        <svg class="ic"><use href="#i-search"/></svg>
+                        <input type="text" id="f-q" placeholder="N°, nom, procédure" maxlength="80" autocomplete="off">
+                    </label>
+                    <div class="seg" id="f-status" role="group" aria-label="Statut">
+                        <button type="button" class="on" data-v="">Tous</button>
+                        <button type="button" data-v="draft">Brouillons</button>
+                        <button type="button" data-v="closed">Clôturés</button>
+                    </div>
+                    <div class="row">
+                        <div class="select-wrap"><select id="f-type"><option value="">Tous les types</option></select></div>
+                        <label class="switch" title="Afficher uniquement mes procès-verbaux">
+                            <input type="checkbox" id="f-mine">
+                            <span class="track"><span class="thumb"></span></span>
+                            <span class="switch-lbl">Mes PV</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn primary block" id="btn-new">
+                    <svg class="ic"><use href="#i-plus"/></svg>
+                    Nouveau procès-verbal
+                </button>
+
+                <div class="list-head"><span>Classeur</span><span class="count" id="list-count">0</span></div>
+                <div class="archive-list" id="list"></div>
+                </div>
+                <div class="side-pane hidden" id="side-j"></div>
+            </aside>
+
+            <main class="workspace">
+                <div class="toolbar" id="toolbar"></div>
+                <div class="sheet-scroll" id="sheet-scroll">
+                    <div class="empty" id="empty">
+                        <div class="empty-art" aria-hidden="true"><div class="brand-logo big"><img src="logo.png" alt=""></div></div>
+                        <h2>Aucun procès-verbal ouvert</h2>
+                        <p>Sélectionnez un dossier dans le classeur<br>ou rédigez-en un nouveau.</p>
+                        <button class="btn primary" id="btn-new-2">
+                            <svg class="ic"><use href="#i-plus"/></svg>
+                            Nouveau procès-verbal
+                        </button>
+                        <div class="jtips"><div class="jtip"><svg class="ic"><use href="#i-user"/></svg><b>Vérifier l’identité</b><small>Contrôlez le nom et la date de naissance avant d’enregistrer.</small></div><div class="jtip"><svg class="ic"><use href="#i-info"/></svg><b>Noter l’heure et le lieu</b><small>Des repères précis évitent de reprendre la saisie.</small></div><div class="jtip"><svg class="ic"><use href="#i-eye"/></svg><b>Relire avant de valider</b><small>Vérifiez les faits et l’orthographe avant de clôturer.</small></div></div>
+                    </div>
+                    <div class="sheet-holder" id="sheet-holder"></div>
+                </div>
+                <div class="jws hidden" id="jws">
+                    <div class="toolbar" id="jtoolbar"></div>
+                    <div class="jscroll" id="jscroll"></div>
+                </div>
+            </main>
+
+            <div class="tb hidden" id="tb"></div>
+            <div class="modal-layer hidden" id="modal-layer"></div>
+            <div class="toasts" id="toasts"></div>
+        </div></div></div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="justice.js"></script>
+    <script src="tablette.js"></script>
+<script>window.addEventListener('message', (e) => { if (e.data && e.data.escape) (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });</script>
+</body>
+</html>
