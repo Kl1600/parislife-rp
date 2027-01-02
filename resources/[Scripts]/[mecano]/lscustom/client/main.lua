@@ -764,6 +764,39 @@ end
 --                THREAD PRINCIPAL : GESTION DU MARKER ET DU MENU
 --------------------------------------------------------------------------------
 
+-- ParislifeRP : réparation directement sur les points custom (touche G), pour les 3 garages
+local lscRepairing = false
+local function RepairAtPoint(veh)
+    if lscRepairing or not veh or veh == 0 or not DoesEntityExist(veh) then return end
+    lscRepairing = true
+    local core = GetResourceState('PRLF_Core') == 'started'
+    if core then pcall(function() exports['PRLF_Core']:PauseHold(veh, 15000) end) end
+    FreezeEntityPosition(veh, true)
+    MecaNotify('~b~Réparation en cours...', 'Mécano')
+    local done = GetGameTimer() + 5000
+    while GetGameTimer() < done do
+        DisableControlAction(0, 71, true) -- accélérer
+        DisableControlAction(0, 72, true) -- freiner
+        DisableControlAction(0, 75, true) -- sortir
+        Wait(0)
+    end
+    if not NetworkHasControlOfEntity(veh) then
+        NetworkRequestControlOfEntity(veh)
+        local t = GetGameTimer()
+        while not NetworkHasControlOfEntity(veh) and GetGameTimer() - t < 2000 do Wait(50) end
+    end
+    SetVehicleFixed(veh)
+    SetVehicleDeformationFixed(veh)
+    SetVehicleEngineHealth(veh, 1000.0)
+    SetVehicleBodyHealth(veh, 1000.0)
+    SetVehicleUndriveable(veh, false)
+    FreezeEntityPosition(veh, false)
+    if core then pcall(function() exports['PRLF_Core']:NotifyRepaired(veh) end) end
+    TriggerServerEvent('vMecano:actionDone', 'repair')
+    MecaNotify('~g~Véhicule réparé !', 'Mécano')
+    lscRepairing = false
+end
+
 CreateThread(function()
     while true do
         local Timer = 500
@@ -785,6 +818,7 @@ CreateThread(function()
                             -- bulle « E Custom » Parislife au-dessus du point
                             if not lsMenuIsShowed and distance <= 10.0 then
                                 DrawPill(v.Pos + vector3(0.0, 0.0, 0.6), 'E', 'Custom')
+                                DrawPill(v.Pos + vector3(0.0, 0.0, 0.35), 'G', 'Réparer')
                             end
                             Timer = 0
                             DrawMarker(v.MarkerType, v.Pos.x, v.Pos.y, v.Pos.z - 0.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
@@ -800,6 +834,12 @@ CreateThread(function()
                 CloseCustomUI(true)
             end
 
+
+            -- ParislifeRP : G sur un point custom = réparation du véhicule
+            if IsControlJustReleased(0, 47) and not lsMenuIsShowed and isInLSMarker and service and not lscRepairing then
+                local vehRep = GetVehiclePedIsIn(playerPed, false)
+                CreateThread(function() RepairAtPoint(vehRep) end)
+            end
 
             if IsControlJustReleased(0, 38) and not lsMenuIsShowed and isInLSMarker and service then
                 Timer      = 0
