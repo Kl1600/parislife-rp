@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="../web/style.css">
+<link rel="stylesheet" href="../web/tablette.css">
+<link rel="stylesheet" href="../web/theme.css">
+<link rel="stylesheet" href="prefecture.css">
+<link rel="stylesheet" href="plus.css">
+</head>
+<body>
+<div id="tab" class="tablet">
+  <div class="screen">
+    <div class="desk">
+      <div class="tb" id="app"></div>
+      <div id="modal"></div>
+      <div id="toast" role="status"></div>
+    </div>
+  </div>
+</div>
+<script src="prefecture.js"></script>
+<script src="plus.js"></script>
+<script src="services.js"></script>
+<script src="civil.js"></script>
+<script>window.addEventListener('message', (e) => { if (e.data && e.data.escape) (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });</script>
+</body>
+</html>

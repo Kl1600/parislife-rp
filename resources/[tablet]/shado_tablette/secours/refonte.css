@@ -1,0 +1,60 @@
+/* Interface « poste de régulation » : barre sombre, onglets en haut, pleine largeur. */
+body { --paper: #eef1f5; --paper-2: #e3e8ef; --card: #ffffff; --card-2: #f6f8fb; --line: #d8dee8; --line-2: #c4ccd9;
+    --ink: #101a2b; --ink-2: #39465c; --muted: #6b778c; --side: #ffffff; --bar: #0d1b2e; --bar-2: #1a2c46; --bar-ink: #a9b8d0; }
+body.dark { --paper: #0b1220; --paper-2: #1b2638; --card: #131d2e; --card-2: #19253a; --line: #243249; --line-2: #314262;
+    --ink: #e8eefa; --ink-2: #bcc8de; --muted: #8392ad; --side: #101929; --bar: #070d18; --bar-2: #16233a; --bar-ink: #93a3bf; }
+
+.screen::before { display: none; }
+.statusbar, body.dark .statusbar { background: var(--bar); color: var(--bar-ink); }
+
+/* Barre principale */
+#header, body.dark #header { background: var(--bar); height: auto; min-width: 0; justify-content: flex-end; border: 0; padding: 0 calc(16 * var(--px)); }
+#header .h-right { display: flex; gap: calc(7 * var(--px)); align-items: center; }
+#header .hb-pill { background: var(--bar-2); color: #fff; border: 0; border-radius: calc(5 * var(--px)); box-shadow: none; }
+#header .affect-pill { border-radius: calc(5 * var(--px)); }
+
+body[data-skin="secours"] .app { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-rows: calc(58 * var(--px)) calc(46 * var(--px)) minmax(0, 1fr);
+    grid-template-areas: "city brand groups right" "nav nav nav user" "content content content content"; }
+body[data-skin="secours"] :is(#sidebar, .main) { display: contents; }
+body[data-skin="secours"] :is(.sb-city, .sb-brand, .rf-groups, #header) { background: var(--bar); color: #fff; }
+body[data-skin="secours"] .sb-city { grid-area: city; border: 0; padding: 0 calc(12 * var(--px)) 0 calc(16 * var(--px)); }
+body[data-skin="secours"] .sb-city img { width: calc(40 * var(--px)); height: calc(40 * var(--px)); filter: drop-shadow(0 0 2px #fff); }
+body[data-skin="secours"] .sb-city b { font-size: calc(14 * var(--px)); }
+body[data-skin="secours"] .sb-brand { grid-area: brand; padding: 0 calc(18 * var(--px)); border-left: 1px solid var(--bar-2); }
+body[data-skin="secours"] .sb-brand .emblem { width: calc(32 * var(--px)); height: calc(32 * var(--px)); background: #fff; box-shadow: none; border-radius: calc(6 * var(--px)); }
+body[data-skin="secours"] .sb-brand .txt small { color: var(--bar-ink); }
+body[data-skin="secours"] #header { grid-area: right; }
+body[data-skin="secours"] #content { grid-area: content; min-height: 0; }
+.rf-groups { grid-area: groups; display: flex; align-items: stretch; gap: calc(4 * var(--px)); padding-left: calc(10 * var(--px)); }
+.rf-group { position: relative; padding: 0 calc(20 * var(--px)); background: none; border: 0; border-bottom: calc(3 * var(--px)) solid transparent; border-top: calc(3 * var(--px)) solid transparent;
+    color: var(--bar-ink); font: 700 calc(11.5 * var(--px)) 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.rf-group:hover { color: #fff; }
+.rf-group.on { color: #fff; border-bottom-color: var(--main); background: var(--bar-2); }
+.rf-group i { position: absolute; top: calc(13 * var(--px)); right: calc(8 * var(--px)); width: calc(6 * var(--px)); height: calc(6 * var(--px)); border-radius: 50%; background: #ff5a5f; }
+
+/* Onglets de page */
+body[data-skin="secours"] .sb-nav { grid-area: nav; display: flex; align-items: stretch; gap: calc(2 * var(--px)); overflow: hidden; padding: 0 calc(12 * var(--px)); background: var(--side); border-bottom: 1px solid var(--line); }
+body[data-skin="secours"] .sb-item { width: auto; height: auto; flex: none; gap: calc(7 * var(--px)); padding: 0 calc(12 * var(--px)); border-radius: 0; background: none; box-shadow: none; color: var(--ink-2);
+    border-bottom: calc(3 * var(--px)) solid transparent; border-top: calc(3 * var(--px)) solid transparent; }
+body[data-skin="secours"] .sb-item i { color: var(--muted); }
+body[data-skin="secours"] .sb-item.on { color: var(--ink); font-weight: 800; border-bottom-color: var(--main); }
+body[data-skin="secours"] .sb-item.on i { color: var(--main); }
+body[data-skin="secours"] .sb-item.on em { background: var(--main); color: #fff; }
+body[data-skin="secours"] .sb-user { grid-area: user; flex-direction: row; align-items: center; border: 0; border-bottom: 1px solid var(--line); background: var(--side); padding: 0 calc(14 * var(--px)); }
+body[data-skin="secours"] .sb-who .who { display: none; }
+
+/* Contenu : blocs plats à angles nets */
+.page :is(.card, .panel, .kpi2, .inter-item, .call-item, .veh-mini, .eng-row, .gcard, .tile, .sv-col, .svc, .ann, .cat-card, .calc-card), .modal { border-radius: calc(5 * var(--px)); box-shadow: none; }
+.page :is(.btn, .inp, .chip, .badge, .seg, .seg button), .modal :is(.btn, .inp) { border-radius: calc(4 * var(--px)); }
+.page .kpi2 { border-top: calc(3 * var(--px)) solid var(--main); }
+.page .kpi2::after { display: none; }
+.page .kpi2:hover { transform: none; }
+.page-head h2 { text-transform: none; letter-spacing: 0; font-size: calc(19 * var(--px)); }
+body[data-skin="secours"] .sb-user { flex-wrap: nowrap; gap: calc(12 * var(--px)); justify-content: flex-end; }
+body[data-skin="secours"] .sb-who { flex: none; padding: 0; }
+body[data-skin="secours"] .sb-tools { display: flex; flex-wrap: nowrap; gap: calc(5 * var(--px)); margin: 0; width: auto; }
+body[data-skin="secours"] .sb-theme { flex: none; width: calc(26 * var(--px)); }
+body.dark .table th { background: var(--card-2); }
+body.dark .btn:not(.primary):not(.soft-red):not(.soft) { background: var(--card-2); }
+body[data-skin="secours"] #sidebar .sb-user { flex-direction: row; align-items: center; }
+body[data-skin="classic"] #header { min-height: calc(44 * var(--px)); }

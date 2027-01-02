@@ -1,0 +1,16 @@
+['pv_copy'] = {
+    label = 'Copie de PV',
+    weight = 10,
+    stack = false,
+    close = true,
+    description = 'Copie ou impression d’un document de la tablette',
+    client = { export = 'shado_tablette.useCopy' },
+},
+['releve_prefecture'] = {
+    label = 'Relevé préfecture',
+    weight = 10,
+    stack = false,
+    close = true,
+    description = 'Document imprimé par la préfecture',
+    client = { export = 'shado_tablette.useCopy' },
+},

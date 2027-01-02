@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script>if (window.parent !== window && typeof GetParentResourceName !== 'function' && typeof window.parent.GetParentResourceName === 'function') window.GetParentResourceName = window.parent.GetParentResourceName;</script>
+    <meta charset="UTF-8">
+    <title>Tablette Secours</title>
+    <link rel="stylesheet" href="libs/fonts/fonts.css">
+    <link rel="stylesheet" href="libs/fa/css/fontawesome.min.css">
+    <link rel="stylesheet" href="libs/fa/css/solid.min.css">
+    <link rel="stylesheet" href="libs/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_v3.css">
+    <link rel="stylesheet" href="reglages.css">
+    <link rel="stylesheet" href="refonte.css">
+</head>
+<body>
+    <div id="tablet-wrap" class="hidden">
+        <div id="tablet">
+            <div class="bezel">
+                <div class="cam"></div>
+                <div class="screen">
+                    <div class="statusbar">
+                        <span class="sb-left" id="sb-left"></span>
+                        <span class="sb-right"><i class="fa-solid fa-signal"></i> RÉSEAU SÉCURITÉ CIVILE <span id="sb-clock">--:--</span> <i class="fa-solid fa-battery-three-quarters"></i> 87%</span>
+                    </div>
+                    <div class="app">
+                        <aside id="sidebar"></aside>
+                        <section class="main">
+                            <header id="header"></header>
+                            <main id="content"></main>
+                        </section>
+                    </div>
+                    <div id="modal-root"></div>
+                    <div id="toasts"></div>
+                </div>
+                <div class="signature">SHADO STUDIOS</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pager" class="hidden">
+        <div class="pager-body">
+            <div class="pager-led"></div>
+            <div class="pager-brand">ALPHA<span>PAGE</span><small id="pager-count"></small></div>
+            <div class="pager-lcd">
+                <div class="lcd-top"><span id="pager-title">BIP</span><span id="pager-time">--:--</span></div>
+                <div class="lcd-msg" id="pager-msg"></div>
+            </div>
+            <div class="pager-keys"><span></span><span class="pad"><i></i><i></i><i></i><i></i></span><span></span></div>
+        </div>
+    </div>
+
+    <div id="inter-pop"></div>
+
+    <div id="call-banner" class="hidden"></div>
+
+    <script src="libs/leaflet.js"></script>
+    <script src="app.js"></script>
+    <script src="reglages.js"></script>
+    <script src="pages_ops.js"></script>
+    <script src="pages_inter.js"></script>
+    <script src="pages_incendie.js"></script>
+    <script src="pages_gestion.js"></script>
+    <script src="pages_medical.js"></script>
+    <script src="pages_protocoles.js"></script>
+<script>window.addEventListener('message', (e) => { if (e.data && e.data.escape) (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });</script>
+</body>
+</html>
