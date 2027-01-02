@@ -29,8 +29,6 @@ TriggerEvent('esx_society:registerSociety', 'police', 'police', 'society_police'
 TriggerEvent('esx_society:registerSociety', 'gn', 'gn', 'society_gn', 'society_gn', 'society_gn', { type = 'public' })
 TriggerEvent('esx_society:registerSociety', 'municipale', 'municipale', 'society_municipale', 'society_municipale',
     'society_municipale', { type = 'public' })
-TriggerEvent('esx_society:registerSociety', 'douane', 'douane', 'society_douane', 'society_douane', 'society_douane',
-    { type = 'public' })
 TriggerEvent('esx_society:registerSociety', 'gruppe', 'gruppe', 'society_gruppe', 'society_gruppe', 'society_gruppe',
     { type = 'public' })
 TriggerEvent('esx_society:registerSociety', 'unicorn', 'unicorn', 'society_unicorn', 'society_unicorn', 'society_unicorn',
@@ -81,22 +79,6 @@ AddEventHandler('onServerResourceStart', function(resourceName)
         Wait(0)
         exports.ox_inventory:RegisterStash('coffre_municipale2', '(Tout abus sera sanctionné, chaque dépot est retracé)',
             80, 90000000, 'steam:')
-    end
-end)
-
-AddEventHandler('onServerResourceStart', function(resourceName)
-    if resourceName == 'ox_inventory' or resourceName == GetCurrentResourceName() then
-        Wait(0)
-        exports.ox_inventory:RegisterStash('coffre_douane', '(Tout abus sera sanctionné, chaque dépot est retracé)', 80,
-            90000000, 'steam:')
-    end
-end)
-
-AddEventHandler('onServerResourceStart', function(resourceName)
-    if resourceName == 'ox_inventory' or resourceName == GetCurrentResourceName() then
-        Wait(0)
-        exports.ox_inventory:RegisterStash('coffre_douane2', '(Tout abus sera sanctionné, chaque dépot est retracé)', 80,
-            90000000, 'steam:')
     end
 end)
 

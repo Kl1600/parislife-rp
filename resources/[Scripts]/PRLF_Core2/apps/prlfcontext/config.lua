@@ -17,7 +17,6 @@ ContextCfg.MigratedJobs = {
     ['police']      = true, -- forces de l'ordre (identité, menottes, amende, permis, fourrière… dans le menu contextuel)
     ['gn']          = true,
     ['municipale']  = true,
-    ['douane']      = true,
 }
 
 -- Mettre true quand TOUT le serveur passe au menu contextuel (ox_target coupé pour tout le monde)

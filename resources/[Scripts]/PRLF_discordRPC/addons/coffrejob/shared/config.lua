@@ -231,18 +231,6 @@ CoffresJob = {
     },
 
     {
-        id = 'coffre_douanee',
-        label = '(Directeur) Coffre Douane',
-        job = 'douane',
-        grades = {7},          -- true si tu veux limiter par grade
-        requireDuty = false,     
-        coords = vector3(1549.504028, 832.754639, 82.018005),
-        radius = 2.0,
-        slots = 70,
-        weight = 100000,        -- en grammes (1 000 000 = 1000 kg)
-    },
-
-    {
         id = 'coffre_pompierr',
         label = '(Colonel) Coffre Pompier',
         job = 'pompier',

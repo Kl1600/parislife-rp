@@ -110,7 +110,7 @@ Config.Livraison = { -- Livraison des items et récompenses
 
 -- ===== ParislifeRP =====
 Config.PoliceMin  = 0                   -- policiers (police + gn) en service minimum pour lancer un go fast
-Config.PoliceJobs = { "police", "gn", "douane" }  -- métiers qui reçoivent l'appel
+Config.PoliceJobs = { "police", "gn" }  -- métiers qui reçoivent l'appel
 Config.CallTitle   = "Gofast"
 Config.CallMessage = "Un indic vient de repérer un départ de GoFast en voiture !"
 Config.NotifTitle  = "Gofast"           -- sous-titre des notifications dNotif

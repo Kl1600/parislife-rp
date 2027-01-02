@@ -37,7 +37,6 @@ Ryze.Cops = {
   jobs = {
     "police",
     "gn",
-    "douane",
   }
 }
 

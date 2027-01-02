@@ -19,7 +19,7 @@ RF5 = {
   Props = {
 
     ["POLICE/GN 👮"] = {
-      job = {"police", "gn", "municipale", "douane"}, -- job = {"police", "ambulance"}
+      job = {"police", "gn", "municipale"}, -- job = {"police", "ambulance"}
       job2 = false, -- job2 = {"ballas", "vagos"}
       isCategory = true,
       data = {

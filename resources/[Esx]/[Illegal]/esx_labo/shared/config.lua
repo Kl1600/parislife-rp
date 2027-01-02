@@ -3,12 +3,12 @@ DrugsHandler = {}
 Config = Config or {}
 
 -- Jobs autorisés à démanteler un point de blanchiment
-Config.PoliceJobs = { "police", "gn", "municipale", "douane" }
+Config.PoliceJobs = { "police", "gn", "municipale" } -- ParislifeRP : douane supprimée
 -- Durée d'indisponibilité du point après un démantèlement (en heures)
 Config.DismantleDurationHours = 24
 -- Nombre minimum requis EN LIGNE, POUR CHACUN des jobs ci-dessus (pas un
 -- total cumulé) : ex. 1 = il faut au moins 1 policier ET 1 gn ET
--- 1 municipale ET 1 douane en ligne pour pouvoir démanteler.
+-- 1 municipale en ligne pour pouvoir démanteler.
 Config.MinPerPoliceJob = 1
 -- En plus de la condition ci-dessus, nombre minimum TOTAL (tous ces jobs
 -- confondus) requis en ligne pour pouvoir démanteler.

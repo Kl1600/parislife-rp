@@ -26,7 +26,6 @@ ConfigPeage.ExemptJobs = {
     "gn",
     "pompier",
     "municipale",
-    "douane",
 }
 
 -- Jobs qui reçoivent une notification sur leur tablette (lb-tablet) quand une
@@ -35,7 +34,6 @@ ConfigPeage.TabletNotifyJobs = {
     "police",
     "gn",
     "municipale",
-    "douane",
 }
 
 -- Distance à laquelle le prompt d'interaction ("Appuyez sur E") apparaît.

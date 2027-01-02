@@ -4,7 +4,7 @@
 --    bannissements   : bans / débans txAdmin (les bans wolf-admin y vont aussi)
 --  Les détections WaveShield (spoofer, aimbot...) se règlent dans le panel WaveShield.
 -- =====================================================================
-local POLICE_JOBS = { police = true, gn = true, municipale = true, douane = true }
+local POLICE_JOBS = { police = true, gn = true, municipale = true }
 local TAZE_COOLDOWN = 3        -- secondes : un seul log par tireur/cible (le taser envoie plusieurs coups)
 local SPAM_COUNT, SPAM_WINDOW = 4, 60 -- au-delà de 4 tazes en 60 s : alerte spam
 

@@ -176,3 +176,69 @@ RegisterCommand('prlf_hornys_supprimer', function(source, args)
         print('^3[PRLF_DBTools] Sauvegardes : tables hornys_backup_*. Fais maintenant : restart BarBuilder (retire le blip).^7')
     end)
 end, true)
+
+-- =====================================================================
+-- Suppression du job Douane (02/01/2027)
+-- prlf_douane              : affiche ce qui sera supprimé (lecture seule)
+-- prlf_douane_supprimer OUI : sauvegarde (tables douane_backup_*) puis supprime
+-- =====================================================================
+local DOUANE_STASHES = { 'coffre_douane', 'coffre_douane2', 'coffre_douanee' }
+
+local function douaneOnline(ESX)
+    local list = {}
+    if not ESX then return list end
+    for _, xPlayer in pairs(ESX.GetExtendedPlayers('job', 'douane') or {}) do
+        list[#list + 1] = xPlayer
+    end
+    return list
+end
+
+RegisterCommand('prlf_douane', function(source)
+    if not consoleOnly(source) then return end
+    CreateThread(function()
+        print('^3[PRLF_DBTools] Job Douane : ce qui sera supprimé (rien n\'est modifié ici)^7')
+        print(('  Job (table jobs)          : %s'):format(tostring(safeScalar('SELECT COUNT(*) FROM jobs WHERE name = ?', { 'douane' }))))
+        print(('  Grades (table job_grades) : %s'):format(tostring(safeScalar('SELECT COUNT(*) FROM job_grades WHERE job_name = ?', { 'douane' }))))
+        print(('  Joueurs avec ce job       : %s (ils passeront chômeurs)'):format(tostring(safeScalar('SELECT COUNT(*) FROM users WHERE job = ?', { 'douane' }))))
+        print(('  Joueurs connectés avec ce job : %s'):format(#douaneOnline(getESX())))
+        print(('  Argent société society_douane : %s€'):format(tostring(safeScalar("SELECT money FROM addon_account_data WHERE account_name = 'society_douane'"))))
+        print(('  Coffres (ox_inventory)    : %s'):format(tostring(safeScalar('SELECT COUNT(*) FROM ox_inventory WHERE name IN (?, ?, ?)', DOUANE_STASHES))))
+        print('^3  Si tout est correct : prlf_douane_supprimer OUI^7')
+    end)
+end, true)
+
+RegisterCommand('prlf_douane_supprimer', function(source, args)
+    if not consoleOnly(source) then return end
+    if args[1] ~= 'OUI' then
+        print('^1[PRLF_DBTools] Vérifie d\'abord avec prlf_douane, puis tape : prlf_douane_supprimer OUI^7')
+        return
+    end
+    CreateThread(function()
+        print('^3[PRLF_DBTools] Sauvegarde avant suppression...^7')
+        safeExec("CREATE TABLE IF NOT EXISTS douane_backup_users AS SELECT identifier, job, job_grade FROM users WHERE job = 'douane'")
+        safeExec("CREATE TABLE IF NOT EXISTS douane_backup_jobs AS SELECT * FROM jobs WHERE name = 'douane'")
+        safeExec("CREATE TABLE IF NOT EXISTS douane_backup_job_grades AS SELECT * FROM job_grades WHERE job_name = 'douane'")
+        safeExec("CREATE TABLE IF NOT EXISTS douane_backup_account AS SELECT * FROM addon_account_data WHERE account_name = 'society_douane'")
+        safeExec('CREATE TABLE IF NOT EXISTS douane_backup_stash AS SELECT * FROM ox_inventory WHERE name IN (?, ?, ?)', DOUANE_STASHES)
+
+        -- joueurs connectés : passés chômeurs tout de suite (sinon leur sauvegarde remettrait douane)
+        local online = douaneOnline(getESX())
+        for _, xPlayer in ipairs(online) do
+            pcall(function() xPlayer.setJob('unemployed', 0) end)
+        end
+
+        local users  = safeExec("UPDATE users SET job = 'unemployed', job_grade = 0 WHERE job = 'douane'")
+        local grades = safeExec("DELETE FROM job_grades WHERE job_name = 'douane'")
+        local jobs   = safeExec("DELETE FROM jobs WHERE name = 'douane'")
+        local accD   = safeExec("DELETE FROM addon_account_data WHERE account_name = 'society_douane'")
+        local acc    = safeExec("DELETE FROM addon_account WHERE name = 'society_douane'")
+        local stash  = safeExec('DELETE FROM ox_inventory WHERE name IN (?, ?, ?)', DOUANE_STASHES)
+
+        local ESX = getESX()
+        if ESX and ESX.RefreshJobs then pcall(ESX.RefreshJobs) end
+
+        print(('^2[PRLF_DBTools] Douane supprimée : %s joueur(s) connecté(s) et %s en base passés chômeurs, %s grade(s), %s job, compte société %s/%s, %s coffre(s).^7')
+            :format(#online, tostring(users), tostring(grades), tostring(jobs), tostring(acc), tostring(accD), tostring(stash)))
+        print('^3[PRLF_DBTools] Sauvegardes : tables douane_backup_*.^7')
+    end)
+end, true)

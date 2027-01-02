@@ -20,14 +20,14 @@ ac = {
 	RestrictedChannels = {
 		-- ParislifeRP : fréquences réservées reprises de l'ancienne radio (tgiann)
 		-- [17] = fréquences 17.00 à 17.99
-		[15] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
-		[17] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
-		[18] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
-		[19] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
-		[20] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
-		[25] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
-		[90] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
-		[99] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "douane", "ambulance", "pompier", "avocat" } },
+		[15] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
+		[17] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
+		[18] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
+		[19] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
+		[20] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
+		[25] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
+		[90] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
+		[99] = { name = { "police", "gn", "municipale", "gruppe6", "gruppe", "gouv", "ambulance", "pompier", "avocat" } },
 	},
 	radioEffect = true,
 	-- effet lors de prise de parole
@@ -55,7 +55,6 @@ ac = {
 		["18"] = "SAPEURS-POMPIERS 🧯",
 		["19"] = "GENDARMERIE 👮",
 		["20"] = "MUNICIPALE 👮",
-		["25"] = "DOUANE 👮",
 		["90"] = "GRUPPE 6",
 		["99"] = "PRÉFECTURE",
 	}

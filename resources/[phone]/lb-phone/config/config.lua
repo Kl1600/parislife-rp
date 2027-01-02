@@ -234,25 +234,6 @@ Config.Companies.Services = {
         -- end
     },
     {
-        job = "douane",
-        name = "Douane",
-        icon = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrbyD1BZ-LtuNy85Y_8I2RJrDV5wPu6y_OBzsC_zbGU9ebynfbJQOdchxA&s=10",
-        canCall = true, -- if true, players can call the company
-        canMessage = true, -- if true, players can message the company
-        bossRanks = {"boss"}, -- ranks that can manage the company
-        location = {
-            name = "Douane",
-            coords = {
-                x = 428.9,
-                y = -984.5,
-            }
-        }
-        -- customIcon = "IoShield", -- if you want to use a custom icon for the company, set it here: https://react-icons.github.io/react-icons/icons?name=io5
-        -- onCustomIconClick = function()
-        --    print("Clicked")
-        -- end
-    },
-    {
         job = "ambulance",
         name = "Hopital CHU",
         icon = "https://st5.depositphotos.com/86196798/70823/v/450/depositphotos_708232686-stock-illustration-star-life-medical-logo-ambulance.jpg",

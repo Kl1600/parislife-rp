@@ -475,28 +475,4 @@ ConfigGarage.Garages = {
 			{ label = "BSPP - Bateau 2", model = "dinghy", spawn = vector4(-812.6304, -1498.5177, 0.0843, 108.2064) },
 		}
 	},
-
-	{
-		job        = "douane",
-		label      = "Douane - Hélico",
-		spawnPoint = vector4(1557.8729, 863.9382, 77.4873, 242.1731),
-		markerPos  = vector3(1566.224976, 856.887024, 77.503853),
-		storePos   = vector3(1557.8729, 863.9382, 77.4873),
-		isHeli     = true,
-		vehicles   = {
-			{ label = "Douane - Hélico", model = "doudounae", spawn = vector4(1557.8729, 863.9382, 77.4873, 242.1731) },
-		}
-	},
-
-		{
-		job        = "douane",
-		label      = "Douane - Bateau",
-		spawnPoint = vector4(-727.2852, -1326.6902, 0.1635, 231.9180),
-		markerPos  = vector3(-720.398865, -1325.310181, 1.596289),
-		storePos   = vector3(-727.2852, -1326.6902, 0.1635),
-		isHeli     = true,
-		vehicles   = {
-			{ label = "Douane - Hélico", model = "douanemc24", spawn = vector4(-727.2852, -1326.6902, 0.1635, 231.9180) },
-		}
-	},
 }

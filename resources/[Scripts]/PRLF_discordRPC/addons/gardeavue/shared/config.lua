@@ -3,7 +3,6 @@ GAV = {
         "police",
         "gn",
         "municipale",
-        "douane",
     }, 
     MaxMinuteGardeAvue = 180,
     OfflineExpireHours = 48, -- ParislifeRP : GAV d'un joueur absent depuis plus de 48 h supprimée

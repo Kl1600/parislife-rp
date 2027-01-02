@@ -1479,6 +1479,29 @@ body.dev #notifs { top: 66px; }
 .nt .nt-x .ic { width: 14px; height: 14px; }
 .nt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--k); transform-origin: left; animation: nt-bar linear forwards; }
 .nt.hold .nt-bar { animation-play-state: paused; }
+/* ParislifeRP : notifications sobres et épurées (toutes les notifications de la tablette) */
+.nt { gap: 10px; padding: 10px 12px 12px; border-radius: 12px; background: rgba(13, 16, 22, .94); border: 1px solid rgba(255, 255, 255, .06);
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .7); }
+.nt-ic { width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--k) 16%, transparent); box-shadow: none; }
+.nt-ic .ic { width: 15px; height: 15px; color: var(--k2); }
+.nt.k-danger .nt-ic { animation: none; }
+.nt-app { font-size: 9.5px; letter-spacing: .1em; }
+.nt-title { margin-top: 2px; font: 700 13.5px var(--display); }
+.nt-text { font-size: 12px; color: rgba(236, 240, 248, .72); }
+.nt-bar { height: 2px; opacity: .55; }
+/* ParislifeRP : alertes au format dispatch, version sobre */
+.nt.dsp { display: block; padding: 10px 12px 12px; border-left: 2px solid var(--k); }
+.dsp-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dsp-b { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 5px; background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .7); font: 700 10.5px var(--ui); }
+.dsp-b.p-urgente { background: transparent; color: #f87171; box-shadow: inset 0 0 0 1px rgba(248, 113, 113, .45); }
+.dsp-b.p-moyenne { background: transparent; color: #fbbf24; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .4); }
+.dsp-b.p-basse { background: transparent; color: #93c5fd; box-shadow: inset 0 0 0 1px rgba(147, 197, 253, .4); }
+.dsp-time { margin-left: auto; font: 600 10.5px var(--ui); color: rgba(255, 255, 255, .45); }
+.dsp-title { margin-top: 6px; font: 700 14px var(--display); }
+.dsp-text { margin-top: 2px; font-size: 12px; line-height: 1.4; color: rgba(236, 240, 248, .7); overflow-wrap: anywhere; }
+.dsp-keys { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font: 600 11px var(--ui); color: rgba(255, 255, 255, .62); }
+.dsp-k { display: inline-flex; align-items: center; gap: 5px; }
+.dsp-kc { min-width: 18px; height: 18px; padding: 0 4px; border-radius: 5px; background: transparent; color: rgba(255, 255, 255, .9); font: 700 10.5px var(--ui); display: inline-grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
 @keyframes nt-in { from { opacity: 0; transform: translateX(48px) scale(.96); } }
 @keyframes nt-out { to { opacity: 0; transform: translateX(48px) scale(.96); } }
 @keyframes nt-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }

@@ -22,8 +22,7 @@ Config = {
         jobs = { -- Job for which the grab ped can be used
             'police',
             'municipale',
-            'gn',
-            'douane'
+            'gn'
         },
         exceptionJobs = false -- Do not take people with the above jobs (Config.ESX.jobs)
     },
@@ -33,8 +32,7 @@ Config = {
         jobs = { -- Job for which the grab ped can be used
             'police',
             'municipale',
-            'gn',
-            'douane'
+            'gn'
         }
     },
 

@@ -68,7 +68,7 @@ ConfigStaffdash.Referents = {
                 { key = 'meca',     label = 'Paris Meca - Paris Custom',            emoji = '🚘' , esxJobs = { 'mechanic' } },
                 { key = 'taxi',     label = 'Taxi Paris',                           emoji = '🚕' , esxJobs = { 'taxi' } },
                 { key = 'immo',     label = 'Agence Immobilière de Paris',          emoji = '🏡' , esxJobs = { 'realestateagent' } },
-                { key = 'gruppe6',  label = 'Gruppe6 - Douane',                     emoji = '🚚' , esxJobs = { 'gruppe', 'douane' } },
+                { key = 'gruppe6',  label = 'Gruppe6',                              emoji = '🚚' , esxJobs = { 'gruppe' } },
                 { key = 'vigneron', label = 'Vigneron',                             emoji = '🍸' , esxJobs = { 'vigneron' } },
                 { key = 'ltd',      label = 'LTD Centre, Sud',                      emoji = '🛒' , esxJobs = { 'ltd', 'ltdsud', 'ltdnord' } },
                 { key = 'bahamas',  label = 'Bahamas / Paradise Club',              emoji = '🍷' , esxJobs = { 'bahamas' } },
